@@ -1,7 +1,7 @@
 {
-  "name": "Spendbook",
+  "name": "Spendbook: Money Tracker",
   "short_name": "Spendbook",
-  "description": "Personal expense, income and investment tracker",
+  "description": "Track expenses, income, investments and budgets by salary cycle",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
