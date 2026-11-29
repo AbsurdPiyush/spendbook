@@ -1162,7 +1162,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       <div><b>Calendar month</b><span>Entries, budgets, stats and reports follow calendar months.</span></div>
       <div><b>Custom start day</b><span>Each cycle runs from your chosen day to the day before it in the next month. Days 29 to 31 are not offered so every month has the date.</span></div>
       <div><b>Last working day</b><span>Each cycle starts on the last weekday (Monday to Friday) of the month. Public holidays are not counted.</span></div>
-      <div><b>Salary day</b><span>A cycle starts on the day you log your salary and runs until the day before the next one. If no salary comes within the maximum days, the cycle closes and months show as No salary until you log salary again. Entries below the minimum amount are ignored, and a salary logged too soon after the last one is ignored.</span></div>
+      <div><b>Salary day</b><span>A cycle starts on the day you log your salary and runs until the day before the next one. If no salary comes within the maximum days, the cycle closes and the days after it show as a plain date range until you log salary again. Entries below the minimum amount are ignored, and a salary logged too soon after the last one is ignored.</span></div>
       <div><b>Your setting</b><span id="cycinfocur"></span></div>
     </div>
     <div class="exitbtns"><button type="button" class="btn" data-act="cycinfo-close" style="flex:1">Got it</button></div></div>
@@ -1305,7 +1305,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       var pp = cycPer()[perIdx(key)], a0 = parseD(pp.start), b0 = parseD(pp.dend), o2 = { day: 'numeric', month: 'short' };
       if (pp.kind === 'month') return a0.toLocaleDateString(undefined, { month: short ? 'short' : 'long', year: 'numeric' });
       var t0 = a0.toLocaleDateString(undefined, o2) + ' \u2013 ' + b0.toLocaleDateString(undefined, a0.getFullYear() === b0.getFullYear() ? o2 : { day: 'numeric', month: 'short', year: 'numeric' }) + (a0.getFullYear() === b0.getFullYear() ? ' ' + b0.getFullYear() : '');
-      return pp.kind === 'nosal' ? 'No salary \u00B7 ' + t0 : t0;
+      return t0;
     }
     if (!cycOn()) return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString(undefined, { month: short ? 'short' : 'long', year: 'numeric' });
     var r = cycRange(key), a = parseD(r[0]), b = parseD(r[1]), o1 = { day: 'numeric', month: 'short' };
@@ -2787,7 +2787,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var dopts = []; for (var i = 1; i <= 28; i++) dopts.push({ v: String(i), t: String(i) });
     ddRender('cycdaydd', dopts, String(c.day), function (v) { setCycle('day', +v); }, 'Cycle start day');
     var cur = cycLabel(cyc(today()));
-    $('cycnote').textContent = c.mode === 'month' ? 'Entries, budgets, stats and reports follow calendar months.' : c.mode === 'day' ? 'Each cycle runs from day ' + c.day + ' to the day before day ' + c.day + ' of the next month. Current: ' + cur + '. Days 29 to 31 are not offered so every month has the date.' : c.mode === 'sal' ? (c.scat ? 'A cycle starts on the day you log your salary and runs until the day before the next one, or about ' + c.exp + ' days if none is logged yet. If no salary comes within ' + c.wait + ' days, the cycle closes and months show as No salary until you log salary again. Entries below ' + money(c.smin || 0) + ' are ignored' + (c.sgap ? ', and a salary within ' + c.sgap + ' days of the last one is ignored' : '') + '. Current: ' + cur + '.' : 'Choose which income category counts as your salary to start using salary cycles. Until then months are used.') : 'Each cycle starts on the last weekday (Monday to Friday) of the month. Public holidays are not counted. Current: ' + cur + '.';
+    $('cycnote').textContent = c.mode === 'month' ? 'Entries, budgets, stats and reports follow calendar months.' : c.mode === 'day' ? 'Each cycle runs from day ' + c.day + ' to the day before day ' + c.day + ' of the next month. Current: ' + cur + '. Days 29 to 31 are not offered so every month has the date.' : c.mode === 'sal' ? (c.scat ? 'A cycle starts on the day you log your salary and runs until the day before the next one, or about ' + c.exp + ' days if none is logged yet. If no salary comes within ' + c.wait + ' days, the cycle closes and the days after it show as a plain date range until you log salary again. Entries below ' + money(c.smin || 0) + ' are ignored' + (c.sgap ? ', and a salary within ' + c.sgap + ' days of the last one is ignored' : '') + '. Current: ' + cur + '.' : 'Choose which income category counts as your salary to start using salary cycles. Until then months are used.') : 'Each cycle starts on the last weekday (Monday to Friday) of the month. Public holidays are not counted. Current: ' + cur + '.';
     if ($('budnote')) $('budnote').textContent = bSrc() === 'manual' ? 'Budget is per ' + cw() + '. Leave it at 0 for none.' : 'Budget is per ' + cw() + '. It is set by the calculation. Remove the calculation to type your own.';
     $('budget').disabled = bSrc() !== 'manual';
   }
