@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f6b5c"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.platlist.arr { flex-direction: column; align-items: stretch; }
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.platlist.arr { flex-direction: column; align-items: stretch; }
 .chip.tdrag, .chip.tarch { display: flex; align-items: center; gap: 8px; justify-content: flex-start; }
 .chip.tdrag .tname, .chip.tarch .tname { flex: 1; }
 .chip.tdrag .grip, .chip.tarch .grip { display: inline-flex; padding: 6px 4px; color: var(--muted); cursor: grab; touch-action: none; }
@@ -201,6 +201,10 @@ body.padopen .mpbody { padding-bottom: 440px; } body.kbopen .mpbody { padding-bo
 .redq { display: flex; gap: 8px; margin: 6px 0 10px; }
 .rqb { flex: 1; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 99px; min-height: 34px; font-size: 13px; font-weight: 600; }
 .rqb:disabled { opacity: .4; }
+.rqb.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+#rvgl { font-weight: 600; margin-left: 6px; }
+#rvgl.gain { color: var(--good); }
+#rvgl.loss { color: var(--warn); }
 .cbtag { font-style: normal; font-weight: 600; color: var(--good); background: var(--accent-soft); border-radius: 6px; padding: 1px 6px; font-size: 11px; white-space: nowrap; }
 .sumpill { flex: none; border: 1px solid var(--line); background: var(--bg); border-radius: 99px; padding: 4px 12px; min-height: 32px; font-size: 12px; color: var(--muted); }
 .sumpill[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--fg); font-weight: 600; }
@@ -415,9 +419,19 @@ textarea { min-height: 84px; resize: vertical; font-size: 12px; font-family: ui-
 .dd.off { opacity: .45; pointer-events: none; }
 .invrow .chk { width: auto; flex: none; gap: 4px; font-size: 12px; white-space: nowrap; min-height: 28px; }
 .invrow .chk input { width: 15px; height: 15px; margin: 0; }
+.invhead { display: flex; align-items: center; gap: 8px; min-height: 15px; }
+.invhead .flabel { display: block; }
+.infoic { width: 15px; height: 15px; min-height: 0; min-width: 0; padding: 0; border-radius: 50%; border: 1.3px solid var(--accent); background: transparent; color: var(--accent); font: italic 700 10px Georgia, serif; line-height: 1; display: inline-flex; align-items: center; justify-content: center; position: relative; }
+.infoic::after { content: ''; position: absolute; inset: -10px; }
+.infoic:active { background: var(--accent); color: var(--accent-fg); }
+.infolist { display: flex; flex-direction: column; gap: 10px; margin: 2px 0 4px; }
+.infolist div { display: flex; flex-direction: column; gap: 2px; }
+.infolist b { font-size: 14px; }
+.infolist span { color: var(--muted); font-size: 13px; line-height: 1.4; }
 @media (max-width: 340px) { .invrow { gap: 2px; } .invrow .chk { font-size: 11px; gap: 3px; } .invrow .chk input { width: 14px; height: 14px; } }
 .fine { font-size: 11px; line-height: 1.35; color: var(--muted); }
 .fld.off { opacity: .45; pointer-events: none; }
+#budget:disabled { opacity: 1; color: var(--muted); -webkit-text-fill-color: var(--muted); cursor: not-allowed; }
 #date:disabled { opacity: .45; background: var(--line); color: var(--muted); -webkit-text-fill-color: var(--muted); cursor: not-allowed; }
 .fld:has(#date:disabled) .flabel { opacity: .5; }
 .exitbox { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -647,7 +661,9 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       <div class="amtrow"><span class="cur" id="curlabel">₹</span><input id="amt" type="text" readonly inputmode="none" autocomplete="off" placeholder="0" aria-label="Amount"><button class="btn addbtn" type="submit" id="submitbtn">Add</button></div>
       <div class="bleft" id="bleft" aria-live="polite" hidden></div>
       <div id="redinfo" hidden></div>
+      <div class="fld" id="rvwrap" hidden><label class="flabel" for="rv"><span id="rvlt">Redemption value</span><span id="rvgl"></span></label><input id="rv" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" placeholder="0" aria-label="Redemption value" maxlength="12"></div>
       <div class="invopts" id="invopts" hidden>
+        <div class="invhead"><span class="flabel">Entry type</span><button type="button" class="infoic" id="invinfobtn" data-act="invinfo" aria-label="What do Redeem, Payout, Charges and Existing mean?" aria-haspopup="dialog">i</button></div>
         <div class="invrow">
           <label class="chk" id="redwrap" hidden><input type="checkbox" id="red"> Redeem</label>
           <label class="chk" id="paywrap" hidden><input type="checkbox" id="pay"> Payout</label>
@@ -668,7 +684,6 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         <div class="fld"><label class="flabel" for="note">Note</label><input id="note" type="text" readonly inputmode="none" autocomplete="off" placeholder="Optional" aria-label="Note" maxlength="80"></div>
         <div class="fld"><label class="flabel" for="date">Date</label><input id="date" type="date" aria-label="Date"></div>
       </div>
-      <div class="fld" id="rvwrap" hidden><label class="flabel" for="rv">Redemption value (added to the account)</label><input id="rv" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" placeholder="0" aria-label="Redemption value" maxlength="12"></div>
       <div class="fld" id="tagwrap" hidden><span class="flabel">Tags</span><div class="tagchips" id="tagchips"></div></div>
       <label class="chk" id="nbwrap"><input type="checkbox" id="nb"> Don't count this toward budget</label>
       <div id="pfowrap" hidden>
@@ -682,7 +697,6 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
           <div class="fine" id="pfonote"></div>
         </div>
       </div>
-      <div class="fine" id="invnote" hidden>Redeem: money comes back to the account.<br>Payout: dividend or interest paid to the account.<br>Charges: fees or taxes taken from the account.<br>Existing: already held; no date, account or entry.</div>
       <div class="err" id="formerr" role="alert"></div>
       <div id="qpop"></div>
       <div class="btns">
@@ -890,18 +904,34 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       <div class="fields">
         <div class="fld"><label class="flabel" for="budget">Spending budget</label><input id="budget" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></div>
         <div class="fld"><span class="flabel">Currency</span><div class="dd right" id="curdd"></div></div>
-        <div class="fld" style="grid-column:1 / -1"><span class="flabel">Budget cycle</span><div class="dd" id="cycdd"></div></div>
-        <div class="fld" id="cycdaywrap" hidden><span class="flabel">Starts on day</span><div class="dd right" id="cycdaydd"></div></div>
+        <div id="budtag" hidden style="grid-column:1 / -1;display:none;flex-direction:column;align-items:flex-start;gap:8px;font-size:12px;padding:10px;border-radius:10px;border:1px solid var(--accent);color:var(--text);background:color-mix(in srgb, var(--accent-soft) 45%, transparent)"><span id="budtagt"></span><span id="budtagb" style="display:flex;gap:8px"><button type="button" class="btn ghost sm" id="budeditbtn" data-act="budhelp">Edit</button><button type="button" class="btn ghost sm" id="budoffbtn" data-act="budoff">Remove</button></span></div>
+        <button type="button" class="btn ghost sm" id="budhelpbtn" data-act="budhelp" style="grid-column:1 / -1;justify-self:start" aria-expanded="false"></button>
+        <div id="budhelpbox" hidden style="grid-column:1 / -1;border:1px solid var(--line);border-radius:14px;padding:12px;display:none;flex-direction:column;gap:10px;background:color-mix(in srgb, var(--accent-soft) 35%, transparent)">
+          <div class="fld"><span class="flabel">Calculate budget from</span><div class="dd" id="budsrcdd"></div></div>
+          <div class="fld" id="budpctwrap" hidden><label class="flabel" for="budpct">Percentage of last income</label><input id="budpct" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" placeholder="70" maxlength="3" aria-label="Percentage of last income"><div class="redq" id="budpcts" style="margin:8px 0 0"><button type="button" class="rqb" data-act="budpct" data-p="25">25%</button><button type="button" class="rqb" data-act="budpct" data-p="30">30%</button><button type="button" class="rqb" data-act="budpct" data-p="40">40%</button><button type="button" class="rqb" data-act="budpct" data-p="50">50%</button></div></div>
+          <label class="chk" id="budautowrap" hidden><input type="checkbox" id="budauto"> <span id="budautolt">Recalculate automatically every month</span></label>
+          <div class="fine" id="budprev" hidden></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="btn sm" id="budmain" data-act="budclose">Done</button><button type="button" class="btn ghost sm" data-act="budcancel">Cancel</button></div>
+        </div>
+      </div>
+      <div class="fine" id="budnote">Budget is per month. Leave it at 0 for none.</div>
+    </section>
+    <section class="panel" id="cyclepanel">
+      <h2>Budget cycle</h2>
+      <div class="fields">
+        <div class="fld" style="grid-column:1 / -1"><div class="invhead"><span class="flabel">Budget cycle</span><button type="button" class="infoic" id="cycinfobtn" data-act="cycinfo" aria-label="About budget cycles" aria-haspopup="dialog">i</button></div><div class="dd" id="cycdd"></div></div>
+        <div class="fld" id="cycdaywrap" style="grid-column:1 / -1" hidden><span class="flabel">Starts on day</span><div class="dd right" id="cycdaydd"></div></div>
+        <div id="cycsaltag" hidden style="grid-column:1 / -1;display:none;flex-direction:column;align-items:flex-start;gap:8px;font-size:12px;padding:10px;border-radius:10px;border:1px solid var(--accent);color:var(--text);background:color-mix(in srgb, var(--accent-soft) 45%, transparent)"><span id="cycsaltagt"></span><button type="button" class="btn ghost sm" data-act="salopen">Edit</button></div>
         <div id="cycsalbox" hidden style="grid-column:1 / -1;border:1px solid var(--line);border-radius:14px;padding:12px;display:none;grid-template-columns:1fr 1fr;gap:12px 10px;background:color-mix(in srgb, var(--accent-soft) 35%, transparent)">
           <div class="fld" id="cycsalwrap" style="grid-column:1 / -1" hidden><span class="flabel">Category counted as salary</span><div class="dd" id="cycscatdd"></div></div>
           <div class="fld" id="cycminwrap" style="grid-column:1 / -1" hidden><label class="flabel" for="cycmin">Minimum amount</label><input id="cycmin" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" placeholder="0" maxlength="12" aria-label="Minimum salary amount"></div>
                     <div class="fld" id="cycexpwrap" style="grid-column:1 / -1" hidden><label class="flabel" for="cycexp">Expected number of days in the cycle</label><input id="cycexp" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" placeholder="30" maxlength="2" aria-label="Expected days in a cycle"></div>
-          <div class="fld" id="cycwaitwrap" style="grid-column:1 / -1" hidden><span class="flabel">Maximum days before a cycle closes</span><div class="dd" id="cycwaitdd"></div></div>
           <div class="fld" id="cycgapwrap" style="grid-column:1 / -1" hidden><span class="flabel">Minimum days between two salaries</span><div class="dd" id="cycgapdd"></div></div>
+          <div class="fld" id="cycwaitwrap" style="grid-column:1 / -1" hidden><span class="flabel">Maximum days before a cycle closes</span><div class="dd" id="cycwaitdd"></div></div>
+          <div style="grid-column:1 / -1;display:flex;gap:8px;justify-content:center"><button type="button" class="btn sm" id="salmain" data-act="salsave">Save</button><button type="button" class="btn ghost sm" data-act="salcancel">Cancel</button></div>
         </div>
       </div>
-      <div class="fine" id="cycnote"></div>
-      <div class="fine" id="budnote">Budget is per month. Leave it at 0 for none.</div>
+      <div class="fine" id="cycnote" hidden></div>
     </section>
     <section class="panel">
       <h2>Categories and subcategories</h2>
@@ -1124,6 +1154,27 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="exitbox" id="cycinfobox" role="dialog" aria-modal="true" aria-labelledby="cycinfotitle" data-act="cycinfo-bd" hidden>
+  <div class="exitcard" style="max-height:82vh;overflow-y:auto"><div class="fhead" style="margin-bottom:0"><b id="cycinfotitle">Budget cycles</b><button type="button" class="fxbtn" data-act="cycinfo-close" aria-label="Close">✕</button></div>
+    <div class="infolist">
+      <div><b>Calendar month</b><span>Entries, budgets, stats and reports follow calendar months.</span></div>
+      <div><b>Custom start day</b><span>Each cycle runs from your chosen day to the day before it in the next month. Days 29 to 31 are not offered so every month has the date.</span></div>
+      <div><b>Last working day</b><span>Each cycle starts on the last weekday (Monday to Friday) of the month. Public holidays are not counted.</span></div>
+      <div><b>Salary day</b><span>A cycle starts on the day you log your salary and runs until the day before the next one. If no salary comes within the maximum days, the cycle closes and months show as No salary until you log salary again. Entries below the minimum amount are ignored, and a salary logged too soon after the last one is ignored.</span></div>
+      <div><b>Your setting</b><span id="cycinfocur"></span></div>
+    </div>
+    <div class="exitbtns"><button type="button" class="btn" data-act="cycinfo-close" style="flex:1">Got it</button></div></div>
+</div>
+<div class="exitbox" id="infobox" role="dialog" aria-modal="true" aria-labelledby="infotitle" data-act="info-bd" hidden>
+  <div class="exitcard" style="max-height:82vh;overflow-y:auto"><div class="fhead" style="margin-bottom:0"><b id="infotitle">Investment entry types</b><button type="button" class="fxbtn" data-act="info-close" aria-label="Close">✕</button></div>
+    <div class="infolist">
+      <div><b>Redeem</b><span>You sell or withdraw part of a holding. Amount is the invested money you take out, up to what is available for that category and platform. Redemption value is what you actually receive, and it is added to the account. Profit or loss is the value minus the amount. Example: take out 5,000, receive 6,200, profit 1,200.</span></div>
+      <div><b>Payout</b><span>Dividend or interest paid to you. It is added to the account and counts as profit. What you have invested stays the same.</span></div>
+      <div><b>Charges</b><span>Fees or taxes taken from the account, such as brokerage or exit load. They count as a loss against your profit. What you have invested stays the same.</span></div>
+      <div><b>Existing</b><span>A holding you already had before using Spendbook. It adds to what you have invested, but needs no date or account, and no account balance changes. It is not shown in your monthly lists.</span></div>
+    </div>
+    <div class="exitbtns"><button type="button" class="btn" data-act="info-close" style="flex:1">Got it</button></div></div>
+</div>
 <div class="exitbox" id="exitbox" role="alertdialog" aria-modal="true" aria-labelledby="exittitle" hidden>
   <div class="exitcard"><b id="exittitle">Leave Spendbook?</b><span class="muted">You pressed Back. Your data is saved on this device.</span>
     <div class="exitbtns"><button type="button" class="btn ghost" id="exitstay">Stay</button><button type="button" class="btn danger" id="exitleave">Leave</button></div></div>
@@ -1160,7 +1211,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   var $ = function (id) { return document.getElementById(id); };
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function cycCfg() { var c = S.cycle || {}, o = { mode: c.mode === 'day' || c.mode === 'lwd' || c.mode === 'sal' ? c.mode : 'month', day: Math.min(28, Math.max(1, Math.round(+c.day) || 1)), wait: [30, 35, 40, 45, 50, 60].indexOf(+c.wait) >= 0 ? +c.wait : 40, exp: Math.min(60, Math.max(10, Math.round(+c.exp) || 30)), scat: typeof c.scat === 'string' ? c.scat : '', ssub: typeof c.ssub === 'string' ? c.ssub : '', smin: Math.max(0, +c.smin || 0), sgap: [0, 5, 10, 15, 20, 25, 30].indexOf(+c.sgap) >= 0 && c.sgap !== undefined && c.sgap !== null ? +c.sgap : 10 }, need = Math.max(o.exp, o.sgap); if (o.wait < need) o.wait = [30, 35, 40, 45, 50, 60].filter(function (n) { return n >= need; })[0] || 60; return o; }
+  function cycCfg() { var c = S.cycle || {}, o = { mode: c.mode === 'day' || c.mode === 'lwd' || c.mode === 'sal' ? c.mode : 'month', day: Math.min(28, Math.max(1, Math.round(+c.day) || 1)), wait: +c.wait >= 15 && +c.wait <= 99 ? Math.round(+c.wait) : 40, exp: Math.min(60, Math.max(10, Math.round(+c.exp) || 30)), scat: typeof c.scat === 'string' ? c.scat : '', ssub: typeof c.ssub === 'string' ? c.ssub : '', smin: Math.max(0, +c.smin || 0), sgap: [0, 5, 10, 15, 20, 25, 30].indexOf(+c.sgap) >= 0 && c.sgap !== undefined && c.sgap !== null ? +c.sgap : 10 }, need = o.sgap ? o.sgap + 5 : 10; if (o.wait < need) o.wait = need; return o; }
   function salOn() { var c = cycCfg(); return c.mode === 'sal' && !!c.scat; }
   function cycOn() { return cycCfg().mode !== 'month'; }
   function cw() { return cycOn() ? 'cycle' : 'month'; }
@@ -1214,6 +1265,31 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var p = cycPer()[perIdx(key)]; if (p.kind === 'month') return 1;
     var d = cycDays(key); return d >= 28 && d <= 31 ? 1 : d / 30;
   }
+  function bSrc() { return S.bsrc === 'inc' || S.bsrc === 'spend' ? S.bsrc : 'manual'; }
+  function bPct() { return +S.bpct >= 1 && +S.bpct <= 100 ? Math.round(+S.bpct) : 70; }
+  function lastKey() { var cur = cyc(today()), p = cycPrev(cur); return p === cur ? '' : p; }
+  function lastStats(key) {
+    var inc = 0, sp = 0;
+    S.tx.forEach(function (e) { if (e.hid || e.refunded || (e.adj && e.type === 'income') || cyc(e.date) !== key) return; if (e.type === 'income') inc += e.amt; else if (e.type === 'expense' && !isNB(e)) sp += e.amt; });
+    return { inc: r2(inc), sp: r2(sp) };
+  }
+  function budDesc() {
+    var w = cw(), src = bSrc();
+    var from = 'last ' + w;
+    if (!S.bauto && S.bat) { var pk = cycPrev(S.bat); if (pk !== S.bat) from = cycLabel(pk); }
+    return (src === 'inc' ? bPct() + '% of ' + from + ' income' : from + ' budget spending') + (S.bauto ? ', recalculated every ' + w : ', calculated once');
+  }
+  function budCalc(src0, pct0) {
+    var src = src0 || bSrc(), pct = pct0 || bPct(), key = lastKey(); if (!key || src === 'manual') return null;
+    var st = lastStats(key), v = src === 'inc' ? st.inc * pct / 100 : st.sp;
+    return v > 0 ? { v: Math.round(v), st: st, key: key } : null;
+  }
+  function budApply() {
+    var c = budCalc(); S.bat = cyc(today()); if (!c) return false;
+    var f = Math.max.apply(null, [0].concat(clist('expense').map(function (x) { return x.budget || 0; })));
+    S.budget = Math.max(c.v, f); return true;
+  }
+  function budAutoRun() { if (S.bauto && bSrc() !== 'manual' && S.bat !== cyc(today())) { budApply(); save(); } }
   function normMonth() { if (salOn() && ui.month) ui.month = cycPer()[perIdx(ui.month)].start; }
   function cycRange(key) {
     if (salOn()) { var p = cycPer()[perIdx(key)]; return [p.start, p.end]; }
@@ -1378,6 +1454,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       if (o.invAdjC && typeof o.invAdjC === 'object') S.invAdjC = o.invAdjC;
       if (o.invAdjPC && typeof o.invAdjPC === 'object') S.invAdjPC = o.invAdjPC;
       if (typeof o.budget === 'number') S.budget = o.budget;
+      if (o.bsrc === 'inc' || o.bsrc === 'spend') S.bsrc = o.bsrc; if (+o.bpct >= 1 && +o.bpct <= 100) S.bpct = Math.round(+o.bpct); S.bauto = !!o.bauto; if (typeof o.bat === 'string') S.bat = o.bat;
       if (o.cycle && typeof o.cycle === 'object') S.cycle = { mode: o.cycle.mode, day: o.cycle.day, wait: o.cycle.wait, scat: o.cycle.scat, ssub: o.cycle.ssub, smin: o.cycle.smin, sgap: o.cycle.sgap, exp: o.cycle.exp };
       if (o.cur) S.cur = o.cur;
       if (typeof o.curCode === 'string' && /^[A-Z]{3}$/.test(o.curCode)) S.curCode = o.curCode;
@@ -1391,7 +1468,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   }
   function save() {
     cycCache = null;
-    try { localStorage.setItem(KEY, JSON.stringify({ tx: S.tx, accts: S.accts, xf: S.xf, auto: S.auto, quick: S.quick, plats: S.plats, iplats: S.iplats, isrc: S.isrc, tags: S.tags, rpresets: S.rpresets, tagsA: S.tagsA, tagsInForm: S.tagsInForm, tagsD: S.tagsD, tagsHide: S.tagsHide, invAdjC: S.invAdjC, invAdjPC: S.invAdjPC, budget: S.budget, cycle: S.cycle, cur: S.cur, curCode: S.curCode, cats: S.cats })); $('storewarn').hidden = true; }
+    try { localStorage.setItem(KEY, JSON.stringify({ tx: S.tx, accts: S.accts, xf: S.xf, auto: S.auto, quick: S.quick, plats: S.plats, iplats: S.iplats, isrc: S.isrc, tags: S.tags, rpresets: S.rpresets, tagsA: S.tagsA, tagsInForm: S.tagsInForm, tagsD: S.tagsD, tagsHide: S.tagsHide, invAdjC: S.invAdjC, invAdjPC: S.invAdjPC, budget: S.budget, bsrc: S.bsrc, bpct: S.bpct, bauto: S.bauto, bat: S.bat, cycle: S.cycle, cur: S.cur, curCode: S.curCode, cats: S.cats })); $('storewarn').hidden = true; }
     catch (e) { $('storewarn').hidden = false; }
   }
   function probe() { try { localStorage.setItem('spendbook.probe', '1'); localStorage.removeItem('spendbook.probe'); } catch (e) { $('storewarn').hidden = false; } }
@@ -1539,13 +1616,13 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     $('nbwrap').hidden = ui.type !== 'expense';
     if (ui.type !== 'investment') { $('red').checked = false; $('pay').checked = false; $('chg').checked = false; }
     if (ui.type !== 'investment' || ui.editing) $('hid').checked = false;
-    $('invopts').hidden = ui.type !== 'investment'; $('invnote').hidden = ui.type !== 'investment';
+    $('invopts').hidden = ui.type !== 'investment'
     $('redwrap').hidden = ui.type !== 'investment'; $('paywrap').hidden = ui.type !== 'investment'; $('chgwrap').hidden = ui.type !== 'investment';
     $('hidwrap').hidden = ui.type !== 'investment' || !!ui.editing; $('date').disabled = $('hid').checked;
     var isRed = ui.type === 'investment' && $('red').checked, isPay = ui.type === 'investment' && $('pay').checked;
     var isChg = ui.type === 'investment' && $('chg').checked;
     $('catdd').classList.toggle('off', isChg); $('subdd').classList.toggle('off', isChg);
-    $('rvwrap').hidden = !isRed; if (!isRed) $('rv').value = '';
+    $('rvwrap').hidden = !isRed; if (!isRed) $('rv').value = ''; rvGL();
     if (!ui.editing) $('submitbtn').textContent = isRed ? 'Redeem' : isPay ? 'Payout' : isChg ? 'Add charge' : 'Add';
     $('amt').setAttribute('aria-label', isRed ? 'Amount to take off the investment' : isPay ? 'Payout value' : 'Amount');
     renderLeft();
@@ -1593,6 +1670,19 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var av = redAvail();
     box.innerHTML = !redHold().length ? '<div class="fine">Nothing is invested yet, so there is nothing to redeem.</div>' : av === null ? '<div class="fine">Pick the category, subcategory and platform to see how much you can redeem.</div>' :
       '<div class="fine">Available to redeem: <b>' + money(av) + '</b></div><div class="redq">' + [25, 50, 75, 100].map(function (q) { return '<button type="button" class="rqb" data-act="red-pct" data-p="' + q + '"' + (av > 0 ? '' : ' disabled') + '>' + (q === 100 ? 'All' : q === 50 ? 'Half' : q + '%') + '</button>'; }).join('') + '</div>';
+    redMark(); rvGL();
+  }
+  function redMark() {
+    var av = redAvail() || 0, a = r2(parseFloat($('amt').value) || 0);
+    Array.prototype.forEach.call(document.querySelectorAll('#redinfo .rqb'), function (b) { var p = +b.getAttribute('data-p'), want = p === 100 ? r2(av) : r2(av * p / 100), on = av > 0 && a > 0 && a === want; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  }
+  function rvGL() {
+    var el = $('rvgl'); if (!el) return;
+    var a = parseFloat($('amt').value), v = parseFloat($('rv').value), ok = $('red').checked && a > 0 && $('rv').value !== '' && v >= 0;
+    if (!ok) { el.textContent = ''; el.className = ''; return; }
+    var g = r2(v - a);
+    el.textContent = g > 0 ? '\u00B7 Profit ' + money(g) : g < 0 ? '\u00B7 Loss ' + money(-g) : '\u00B7 No gain or loss';
+    el.className = g > 0 ? 'gain' : g < 0 ? 'loss' : '';
   }
   function setReq(el, on) {
     if (!el) return; var r = el.querySelector('.req');
@@ -1607,7 +1697,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     setReq($('acctdd').parentNode.querySelector('.flabel'), inv && !ex);
     setReq($('platlbl'), inv);
     setReq($('pfoamt').parentNode.querySelector('.flabel'), true);
-    setReq($('rvwrap').querySelector('.flabel'), true);
+    setReq($('rvlt'), true);
   }
   function pfoSync() {
     if (!$('pfo').checked || ui.pfoManual) return;
@@ -2080,11 +2170,12 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   function repayPanel(e) {
     return '<div class="acts rpanel" style="flex-direction:column;align-items:stretch;gap:8px">' +
       '<div class="fld"><label class="flabel" for="rpamt">Amount repaid</label><input id="rpamt" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" value="' + e.amt + '" aria-label="Amount repaid" maxlength="12"></div>' +
-      '<span class="flabel">Amount repaid in the form of</span>' +
+      '<span class="flabel">Repaid as</span>' +
+      '<div class="seg" id="rpseg" role="group" aria-label="Repaid as"><button type="button" data-act="rpmode" data-v="cat">Paid for you</button><button type="button" data-act="rpmode" data-v="acct">Directly to account</button></div>' +
       '<div class="catrow" id="rpcatw"><div class="fld"><span class="flabel">Repayment category</span><div class="dd" id="rpcatdd"></div></div>' +
       '<div class="fld"><span class="flabel">Repayment subcategory</span><div class="dd right" id="rpsubdd"></div></div></div>' +
-      '<div class="fld" id="rpacctw"><span class="flabel">Repaid directly to account</span><div class="dd" id="rpacctdd"></div></div>' +
-      '<div class="fine" style="font-size:10px;color:var(--muted)">' + 'Pick an expense category, or the account that received the money.' + '</div>' +
+      '<div class="fld" id="rpacctw"><span class="flabel">Account that received the money</span><div class="dd" id="rpacctdd"></div></div>' +
+      '<div class="fine" id="rphint" style="font-size:10px;color:var(--muted)"></div>' +
       (ui.rpErr ? '<div class="err">' + esc(ui.rpErr) + '</div>' : '') +
       '<div class="cbar rn"><button type="button" class="pb yes" data-act="repay-save" data-id="' + e.id + '">Save</button><button type="button" class="pb" data-act="repay-no">Cancel</button></div></div>';
   }
@@ -2095,9 +2186,11 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var rci = cidx('expense', ui.rp.cat), rsubs = rci >= 0 ? clist('expense')[rci].subs : [];
     ddRender('rpsubdd', [{ v: '', t: 'None' }].concat(rsubs.map(function (x) { return { v: x, t: x }; })), ui.rp.sub, function (v) { ui.rp.sub = v; renderRepay(); }, 'Repayment subcategory');
     ddRender('rpacctdd', [{ v: '', t: 'None' }].concat(S.accts.map(function (a) { return { v: String(a.id), t: a.name }; })), ui.rp.acct === '' ? '' : String(ui.rp.acct), function (v) { ui.rp.acct = v === '' ? '' : Number(v); if (v) ui.rp.cat = ''; renderRepay(); }, 'Account');
-    $('rpcatdd').parentNode.classList.toggle('off', ui.rp.acct !== '');
-    $('rpsubdd').parentNode.classList.toggle('off', !ui.rp.cat || ui.rp.acct !== '');
-    $('rpacctw').classList.toggle('off', !!ui.rp.cat || !S.accts.length);
+    var md = ui.rp.mode === 'acct' && S.accts.length ? 'acct' : 'cat';
+    Array.prototype.forEach.call($('rpseg').children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === md)); if (b.dataset.v === 'acct') b.disabled = !S.accts.length; });
+    $('rpcatw').hidden = md !== 'cat'; $('rpacctw').hidden = md !== 'acct';
+    $('rpsubdd').parentNode.classList.toggle('off', !ui.rp.cat);
+    $('rphint').textContent = md === 'cat' ? 'The repaid amount moves out of this entry into the category you pick.' : 'The repaid amount is added to the account you pick.';
   }
   function repaySave(id) {
     var e = S.tx.filter(function (x) { return x.id === id; })[0]; if (!e) { ui.repayFor = null; renderList(); return; }
@@ -2105,7 +2198,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var fail = function (m) { ui.rpErr = m; var v = $('rpamt').value; renderList(); $('rpamt').value = v; };
     if (!(R > 0)) return fail('Enter the repaid amount.');
     if (R > e.amt) return fail('Repaid amount cannot be more than ' + money(e.amt) + '.');
-    if (!ui.rp.cat && ui.rp.acct === '') return fail('Pick an expense category or an account.');
+    if (ui.rp.mode === 'acct' ? ui.rp.acct === '' : !ui.rp.cat) return fail(ui.rp.mode === 'acct' ? 'Pick the account that received the money.' : 'Pick an expense category.');
     adjust(e, -1);
     if (ui.rp.cat) {
       var n = { id: Date.now() * 1000 + Math.floor(Math.random() * 1000), type: 'expense', amt: R, cat: ui.rp.cat, sub: ui.rp.sub || '', acct: e.acct, plat: e.plat || '', note: e.note || '', date: e.date, nb: !!e.nb };
@@ -2306,7 +2399,9 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var items = monthItems(), spent = sum(items, 'expense'), inc = sum(items, 'income');
     normMonth(); var p = ui.month.split('-'), cr = cycRange(ui.month), dim = cycDays(ui.month);
     var isCur = ui.month === cyc(today()), elapsed = isCur ? Math.max(1, Math.min(dim, Math.round((parseD(today()) - parseD(cr[0])) / 86400000) + 1)) : dim;
-    var invested = items.filter(function (e) { return e.type === 'investment'; }).reduce(function (a, e) { return a + invAmt(e); }, 0);
+    var invItems = items.filter(function (e) { return e.type === 'investment'; });
+    var invested = r2(invItems.reduce(function (a, e) { return a + (e.red || e.pay || e.chg ? 0 : e.amt); }, 0));
+    var redP = r2(invItems.reduce(function (a, e) { return a + (e.red ? e.amt : 0); }, 0)), redV = r2(invItems.reduce(function (a, e) { return a + (e.red ? inAmt(e) : 0); }, 0)), invNet = r2(invested - redP);
     var exps = items.filter(function (e) { return e.type === 'expense' && !isNB(e); }), bspent = sum(items.filter(function (e) { return !isNB(e); }), 'expense'), big = exps.slice().sort(function (a, b) { return b.amt - a.amt; })[0];
     var cbTot = r2(items.reduce(function (a, e) { return a + (e.type === 'expense' && e.cb ? e.cb.amt : 0); }, 0));
     var igain = r2(items.reduce(function (a, e) { return a + gainOf(e); }, 0));
@@ -2322,6 +2417,9 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     }
     function pc(v) { return inc > 0 && v >= 0 ? ' <span class="kp">' + Math.round(v / inc * 100) + '%</span>' : ''; }
     var spSub = (cbTot > 0 ? '<span class="ksub cbtot">Cashback ' + mm(cbTot) + '</span>' : '');
+    var invGroup = hasInv ? kgroup('Investment summary',
+      '<div><small>Redeemed</small><b class="tnum">' + mm(redP) + '</b>' + (redV !== redP ? '<span class="ksub">Received ' + mm(redV) + '</span>' : '') + '</div>' +
+      '<div><small>Net invested</small><b class="tnum" style="' + (invNet < 0 ? 'color:var(--warn)' : '') + '">' + (invNet < 0 ? '\u2212' : '') + mm(Math.abs(invNet)) + '</b></div>') : '';
     $('kpis').innerHTML =
       '<div><h3 class="kh h2like">Overall</h3><div class="kgrid">' +
         '<div><small>Income</small><b class="tnum inc">' + mm(inc) + '</b></div>' +
@@ -2333,7 +2431,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         '<div><small>Spent</small><b class="tnum">' + mm(bspent) + '</b></div>' +
         '<div><small>Daily average</small><b class="tnum">' + mm(exps.length ? bspent / elapsed : 0) + '</b></div>' +
         '<div><small>Biggest expense</small><b class="tnum">' + (big ? mm(big.amt) : '\u2013') + '</b></div>' +
-        '<div><small>' + (isCur ? 'Projected spend' : (cycOn() ? 'Cycle spend' : 'Month spend')) + '</small><b class="tnum">' + mm(isCur && exps.length ? bspent / elapsed * dim : bspent) + '</b></div>');
+        '<div><small>' + (isCur ? 'Projected spend' : (cycOn() ? 'Cycle spend' : 'Month spend')) + '</small><b class="tnum">' + mm(isCur && exps.length ? bspent / elapsed * dim : bspent) + '</b></div>') + invGroup;
     (function () {
       var rc = $('recap'), ex = nbFilter(items).filter(function (e) { return e.type === 'expense'; }), rsp = sum(ex, 'expense');
       if (!ex.length) { rc.hidden = true; return; }
@@ -2491,7 +2589,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         h += '<div class="aedit"><div class="cbar rn"><span class="ct">' + (isCard ? 'Actual spend' : 'Actual balance') + '</span><input id="recamt" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="12" value="" aria-label="' + (isCard ? 'Actual spend' : 'Actual balance') + '"></div><div class="err" id="recerr" role="alert"></div><div class="abtns"><button type="button" class="pb yes" data-act="rec-save" data-id="' + a.id + '">Reconcile</button><button type="button" class="pb" data-act="rec-cancel">Cancel</button></div></div>';
       } else if (open && ui.renameAcct !== a.id && ui.acctDel !== a.id && !(ui.pb && ui.pb.id === a.id)) {
         if (a.recAt) h += '<div class="muted" style="font-size:11px">Last reconciled ' + esc(fmtD(a.recAt)) + '</div>';
-        h += '<div class="acts" style="justify-content:flex-end;padding:6px 0 0">' + (isCard && a.bal < 0 ? '<button type="button" class="btn ghost sm" data-act="pb-open" data-id="' + a.id + '">Log payment</button>' : '') + rb('rec-open', ' data-id="' + a.id + '"', 'Reconcile with bank balance', 'rec', false, 'Reconcile', 'a') + rb('rec-ok', ' data-id="' + a.id + '"', 'Mark balance as matching today', 'chk', false, 'Matches', 'a') + rb('acct-edit', ' data-id="' + a.id + '"', 'Edit account ' + a.name, 'pen', false, 'Edit', 'a') + rb('acct-del', ' data-id="' + a.id + '"', 'Delete account ' + a.name, 'x', false, 'Delete', 'a') + '</div>';
+        h += '<div class="acts" style="justify-content:flex-end;padding:6px 0 0">' + rb('rec-open', ' data-id="' + a.id + '"', 'Reconcile with bank balance', 'rec', false, 'Reconcile', 'a') + rb('rec-ok', ' data-id="' + a.id + '"', 'Mark balance as matching today', 'chk', false, 'Matches', 'a') + rb('acct-edit', ' data-id="' + a.id + '"', 'Edit account ' + a.name, 'pen', false, 'Edit', 'a') + rb('acct-del', ' data-id="' + a.id + '"', 'Delete account ' + a.name, 'x', false, 'Delete', 'a') + '</div>' + (isCard && a.bal < 0 ? '<div class="acts" style="justify-content:flex-end;padding:6px 0 0"><button type="button" class="btn ghost sm" data-act="pb-open" data-id="' + a.id + '">Log payment</button></div>' : '');
       }
       if (ui.renameAcct === a.id) {
         var dr = ui.aeD || { name: a.name, bal: a.bal, lim: a.limit > 0 ? a.limit : '', gr: a.grace || '' }, ek = ui.aeKind || kindOf(a);
@@ -2540,7 +2638,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
 
   /* ---------- settings ---------- */
   var bkGen = '', bkSeq = 0;
-  function backupJson() { return JSON.stringify({ tx: S.tx, accts: S.accts, xf: S.xf, auto: S.auto, quick: S.quick, plats: S.plats, iplats: S.iplats, isrc: S.isrc, tags: S.tags, rpresets: S.rpresets, tagsA: S.tagsA, tagsInForm: S.tagsInForm, tagsD: S.tagsD, tagsHide: S.tagsHide, invAdjC: S.invAdjC, invAdjPC: S.invAdjPC, budget: S.budget, cycle: S.cycle, cur: S.cur, curCode: S.curCode, cats: S.cats }); }
+  function backupJson() { return JSON.stringify({ tx: S.tx, accts: S.accts, xf: S.xf, auto: S.auto, quick: S.quick, plats: S.plats, iplats: S.iplats, isrc: S.isrc, tags: S.tags, rpresets: S.rpresets, tagsA: S.tagsA, tagsInForm: S.tagsInForm, tagsD: S.tagsD, tagsHide: S.tagsHide, invAdjC: S.invAdjC, invAdjPC: S.invAdjPC, budget: S.budget, bsrc: S.bsrc, bpct: S.bpct, bauto: S.bauto, bat: S.bat, cycle: S.cycle, cur: S.cur, curCode: S.curCode, cats: S.cats }); }
   function bkB64(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); }
   function bkUnB64(str) { var s = atob(str.replace(/\s+/g, '')), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
   function bkXor(bytes) { var k = new TextEncoder().encode('spendbook'), out = new Uint8Array(bytes.length); for (var i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ k[i % k.length]; return out; }
@@ -2588,6 +2686,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     return CURS;
   }
   function renderCur() {
+    renderBudSrc();
     renderCycleSet();
     if (!$('curdd')) return;
     var L = curList(), cur = L.filter(function (x) { return x.c === S.curCode && x.sym === S.cur; })[0] || L.filter(function (x) { return x.sym === S.cur; })[0];
@@ -2647,22 +2746,57 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     $('thmode').innerHTML = [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']].map(function (m) { return '<button type="button" data-act="thmode" data-v="' + m[0] + '" aria-pressed="' + (t.mode === m[0]) + '">' + m[1] + '</button>'; }).join('');
     $('thcolors').innerHTML = Object.keys(SBTheme.PAL).map(function (k) { var p = SBTheme.PAL[k]; return '<button type="button" class="tagc" data-act="thcolor" data-v="' + k + '" aria-pressed="' + (t.color === k) + '"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + p.sw + ';margin-right:6px"></i>' + p.n + '</button>'; }).join('');
   }
+  function salFix() { var d = ui.sd; if (!d) return; var need = d.sgap ? d.sgap + 5 : 10; if (d.wait < need) { d.wait = need; showToast('Maximum days raised to ' + d.wait); } }
   function renderCycleSet() {
     if (!$('cycdd')) return;
     var c = cycCfg();
     ddRender('cycdd', [{ v: 'month', t: 'Calendar month' }, { v: 'day', t: 'Custom start day' }, { v: 'lwd', t: 'Last working day' }, { v: 'sal', t: 'Salary day' }], c.mode, function (v) { setCycle(v, cycCfg().day); }, 'Budget cycle');
-    $('cycsalbox').hidden = c.mode !== 'sal'; $('cycsalbox').style.display = c.mode === 'sal' ? 'grid' : 'none'; $('cycsalwrap').hidden = c.mode !== 'sal'; $('cycwaitwrap').hidden = c.mode !== 'sal'; $('cycexpwrap').hidden = c.mode !== 'sal'; $('cycminwrap').hidden = c.mode !== 'sal'; $('cycgapwrap').hidden = c.mode !== 'sal'; if (document.activeElement !== $('cycmin')) $('cycmin').value = c.smin || '';
+    var isSal = c.mode === 'sal', cfgd = !!c.scat, sopen = isSal && (!!ui.salOpen || !cfgd);
+    if (sopen && !ui.sd) ui.sd = { scat: c.scat, ssub: c.ssub, smin: c.smin, exp: c.exp, wait: c.wait, sgap: c.sgap }; if (!sopen) ui.sd = null;
+    var d = ui.sd || c;
+    $('cycsalbox').hidden = !sopen; $('cycsalbox').style.display = sopen ? 'grid' : 'none';
+    ['cycsalwrap', 'cycwaitwrap', 'cycexpwrap', 'cycminwrap', 'cycgapwrap'].forEach(function (k) { $(k).hidden = !sopen; });
+    if (document.activeElement !== $('cycmin')) $('cycmin').value = d.smin || '';
+    var stg = $('cycsaltag'), showTag = isSal && cfgd && !sopen; stg.hidden = !showTag; stg.style.display = showTag ? 'flex' : 'none';
+    $('cycsaltagt').textContent = 'Salary category: ' + c.scat + (c.ssub ? ' \u203A ' + c.ssub : '') + (c.smin ? '. Minimum ' + money(c.smin) : '') + '. Expected ' + c.exp + ' days, maximum ' + c.wait + ' days, minimum gap ' + (c.sgap ? c.sgap + ' days' : 'none') + '.';
+    var sdirty = !cfgd || !ui.sd || ['scat', 'ssub', 'smin', 'exp', 'wait', 'sgap'].some(function (k) { return ui.sd[k] !== c[k]; });
+    $('salmain').textContent = sdirty ? 'Save' : 'Done'; $('salmain').setAttribute('data-act', sdirty ? 'salsave' : 'salclose');
     var sopts = [{ v: '', t: 'Choose a category' }]; if (c.scat && cidx('income', c.scat) < 0) sopts.push({ v: c.scat + '\u0001' + c.ssub, t: c.scat + (c.ssub ? ' \u203A ' + c.ssub : '') + ' (deleted)' }); clist('income').forEach(function (ct) { sopts.push({ v: ct.n + '\u0001', t: ct.n }); (ct.subs || []).forEach(function (sb) { sopts.push({ v: ct.n + '\u0001' + sb, t: ct.n + ' \u203A ' + sb }); }); });
-    ddRender('cycscatdd', sopts, c.scat ? c.scat + '\u0001' + c.ssub : '', function (v) { var q = v.split('\u0001'); setCycle('sal', cycCfg().day, { scat: q[0], ssub: q[1] || '' }); }, 'Category counted as salary');
-    ddRender('cycgapdd', [0, 5, 10, 15, 20, 25, 30].map(function (n) { return { v: String(n), t: n ? n + ' days' : 'No minimum' }; }), String(c.sgap), function (v) { var w0 = cycCfg().wait; setCycle('sal', cycCfg().day, { sgap: +v }); var w1 = cycCfg().wait; if (w1 !== w0) showToast('Maximum days raised to ' + w1); }, 'Minimum days between two salaries');
-    if (document.activeElement !== $('cycexp')) $('cycexp').value = c.exp;
-    ddRender('cycwaitdd', [30, 35, 40, 45, 50, 60].filter(function (n) { return n >= Math.max(c.exp, c.sgap); }).map(function (n) { return { v: String(n), t: n + ' days' }; }), String(c.wait), function (v) { setCycle('sal', cycCfg().day, { wait: +v }); }, 'Maximum days before a cycle closes');
+    ddRender('cycscatdd', sopts, d.scat ? d.scat + '\u0001' + d.ssub : '', function (v) { var q = v.split('\u0001'); if (!ui.sd) return; ui.sd.scat = q[0]; ui.sd.ssub = q[1] || ''; renderCycleSet(); }, 'Category counted as salary');
+    ddRender('cycgapdd', [0, 5, 10, 15, 20, 25, 30].map(function (n) { return { v: String(n), t: n ? n + ' days' : 'No minimum' }; }), String(d.sgap), function (v) { if (!ui.sd) return; ui.sd.sgap = +v; salFix(); renderCycleSet(); }, 'Minimum days between two salaries');
+    if (document.activeElement !== $('cycexp')) $('cycexp').value = d.exp;
+    ddRender('cycwaitdd', (function () { var lo = d.sgap ? d.sgap + 5 : 10, L = []; for (var n = lo; n <= Math.max(70, lo); n += 5) L.push(n); if (L.indexOf(d.wait) < 0) { L.push(d.wait); L.sort(function (x, y) { return x - y; }); } return L; })().map(function (n) { return { v: String(n), t: n + ' days' }; }), String(d.wait), function (v) { if (!ui.sd) return; ui.sd.wait = +v; renderCycleSet(); }, 'Maximum days before a cycle closes');
     $('cycdaywrap').hidden = c.mode !== 'day';
     var dopts = []; for (var i = 1; i <= 28; i++) dopts.push({ v: String(i), t: String(i) });
     ddRender('cycdaydd', dopts, String(c.day), function (v) { setCycle('day', +v); }, 'Cycle start day');
     var cur = cycLabel(cyc(today()));
     $('cycnote').textContent = c.mode === 'month' ? 'Entries, budgets, stats and reports follow calendar months.' : c.mode === 'day' ? 'Each cycle runs from day ' + c.day + ' to the day before day ' + c.day + ' of the next month. Current: ' + cur + '. Days 29 to 31 are not offered so every month has the date.' : c.mode === 'sal' ? (c.scat ? 'A cycle starts on the day you log your salary and runs until the day before the next one, or about ' + c.exp + ' days if none is logged yet. If no salary comes within ' + c.wait + ' days, the cycle closes and months show as No salary until you log salary again. Entries below ' + money(c.smin || 0) + ' are ignored' + (c.sgap ? ', and a salary within ' + c.sgap + ' days of the last one is ignored' : '') + '. Current: ' + cur + '.' : 'Choose which income category counts as your salary to start using salary cycles. Until then months are used.') : 'Each cycle starts on the last weekday (Monday to Friday) of the month. Public holidays are not counted. Current: ' + cur + '.';
-    if ($('budnote')) $('budnote').textContent = 'Budget is per ' + cw() + '. Leave it at 0 for none.';
+    if ($('budnote')) $('budnote').textContent = bSrc() === 'manual' ? 'Budget is per ' + cw() + '. Leave it at 0 for none.' : 'Budget is per ' + cw() + '. It is set by the calculation. Remove the calculation to type your own.';
+    $('budget').disabled = bSrc() !== 'manual';
+  }
+  function bdNew() { return { src: bSrc() === 'manual' ? '' : bSrc(), pct: bPct(), auto: !!S.bauto }; }
+  function bdDirty() { var d = ui.bd; if (!d) return false; var sv = bdNew(); return d.src !== sv.src || (d.src === 'inc' && d.pct !== sv.pct) || (d.src !== '' && d.auto !== sv.auto); }
+  function renderBudSrc() {
+    var src = bSrc(), w = cw(), open = !!ui.budHelp;
+    if (open && !ui.bd) ui.bd = bdNew(); if (!open) ui.bd = null;
+    var d = ui.bd || bdNew();
+    var bt = $('budtag'); bt.hidden = src === 'manual'; bt.style.display = src === 'manual' ? 'none' : 'flex'; $('budtagt').textContent = src === 'manual' ? '' : 'Budget set from ' + budDesc(); $('budtagb').style.display = open ? 'none' : 'flex'; $('budeditbtn').setAttribute('aria-label', 'Edit calculation'); $('budoffbtn').setAttribute('aria-label', 'Remove calculation');
+    var hb = $('budhelpbtn'); hb.hidden = open || src !== 'manual'; hb.textContent = 'Calculate from last ' + w; hb.setAttribute('aria-expanded', String(open));
+    var bx = $('budhelpbox'); bx.hidden = !open; bx.style.display = open ? 'flex' : 'none';
+    ddRender('budsrcdd', [{ v: '', t: 'Choose how' }, { v: 'inc', t: 'Percent of last ' + w + ' income' }, { v: 'spend', t: 'Last ' + w + ' budget spending' }], d.src, function (v) {
+      ui.bd.src = v; renderBudSrc();
+    }, 'Calculate budget from');
+    $('budpctwrap').hidden = d.src !== 'inc'; $('budautowrap').hidden = !d.src;
+    $('budautolt').textContent = 'Recalculate automatically every ' + w; $('budauto').checked = !!d.auto;
+    if (document.activeElement !== $('budpct')) $('budpct').value = d.pct;
+    Array.prototype.forEach.call($('budpcts').children, function (b) { var on = +b.getAttribute('data-p') === d.pct; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    var pv = $('budprev'); pv.hidden = !d.src;
+    if (d.src) {
+      var key = lastKey(), c = budCalc(d.src, d.pct);
+      pv.textContent = !key ? 'There is no earlier ' + w + ' yet.' : !c ? 'No ' + (d.src === 'inc' ? 'income' : 'budget spending') + ' in ' + cycLabel(key) + ' yet, so the budget is unchanged.' :
+        (d.src === 'inc' ? d.pct + '% of ' + money(c.st.inc) + ' income in ' + cycLabel(key) + ' = ' + money(c.v) + '.' : money(c.v) + ' counted toward the budget in ' + cycLabel(key) + '.');
+    }
+    var dirty = bdDirty(), mb = $('budmain'); mb.textContent = dirty ? 'Save' : 'Done'; mb.className = 'btn sm'; mb.setAttribute('data-act', dirty ? 'budsave' : 'budclose');
   }
   function setCycle(mode, day, ex) { var o = cycCfg(); S.cycle = { mode: mode, day: day, wait: o.wait, scat: o.scat, ssub: o.ssub, smin: o.smin, sgap: o.sgap, exp: o.exp }; if (ex) for (var k in ex) S.cycle[k] = ex[k]; cycCache = null; ui.month = cyc(today()); ui.open = null; ui.confirmDel = null; ui.yMon = null; save(); renderAll(); }
   function renderSettings() {
@@ -2729,13 +2863,15 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       '<button class="btn ghost" data-act="dummy-del">Delete dummy data</button>' + '<div class="fine" style="flex:1 1 100%;margin:-4px 0 6px">Removes only the sample entries. Your own entries, accounts and autopays stay.</div>' + (ui.confirmDummyDel ? cf('Delete the dummy entries? Your own entries stay.', 'dummy-del-yes', 'dummy-del-no') : '') +
       '<button class="btn ghost" data-act="clear">Delete all data</button>' + '<div class="fine" style="flex:1 1 100%;margin:-4px 0 6px">Removes every entry, account, transfer and autopay on this device. This cannot be undone, so make a backup first.</div>' + (ui.confirmClear ? cf('Delete all entries, accounts and autopays on this device?', 'clear-yes', 'clear-no') : '');
   }
-  $('cycexp').addEventListener('change', function () { var n = Math.round(parseFloat($('cycexp').value)); if (!(n >= 10 && n <= 60)) { showToast('Enter 10 to 60 days'); $('cycexp').value = cycCfg().exp; return; } var w0 = cycCfg().wait; setCycle('sal', cycCfg().day, { exp: n }); var w1 = cycCfg().wait; if (w1 !== w0) showToast('Maximum days raised to ' + w1); });
-  $('cycmin').addEventListener('change', function () { setCycle('sal', cycCfg().day, { smin: Math.max(0, parseFloat($('cycmin').value) || 0) }); });
+  $('cycexp').addEventListener('change', function () { if (!ui.sd) return; var n = Math.round(parseFloat($('cycexp').value)); if (!(n >= 10 && n <= 60)) { showToast('Enter 10 to 60 days'); $('cycexp').value = ui.sd.exp; return; } ui.sd.exp = n; salFix(); renderCycleSet(); });
+  $('cycmin').addEventListener('change', function () { if (!ui.sd) return; ui.sd.smin = Math.max(0, parseFloat($('cycmin').value) || 0); renderCycleSet(); });
+  $('budpct').addEventListener('change', function () { var n = Math.round(parseFloat($('budpct').value)); if (!ui.bd) return; if (!(n >= 1 && n <= 100)) { showToast('Enter 1 to 100 percent'); $('budpct').value = ui.bd.pct; return; } ui.bd.pct = n; renderBudSrc(); });
+  $('budauto').addEventListener('change', function () { if (!ui.bd) return; ui.bd.auto = $('budauto').checked; renderBudSrc(); });
   $('budget').addEventListener('change', function () {
     var nv = Math.max(0, parseFloat($('budget').value) || 0);
     var big = nv > 0 ? clist('expense').filter(function (c) { return c.budget > nv; })[0] : null;
     if (big) { $('budget').value = S.budget || ''; showToast('Overall budget cannot be less than ' + big.n + ' budget (' + money(big.budget) + ')'); return; }
-    S.budget = nv; save(); renderAll();
+    S.budget = nv; S.bsrc = 'manual'; S.bauto = false; ui.budHelp = false; save(); renderAll();
   });
   document.addEventListener('change', function (ev) {
     var t = ev.target;
@@ -2854,7 +2990,28 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'inl-cancel') { ui.adding = null; renderChips(); }
     else if (a === 'inl-save') { inlineSave(t.dataset.k); }
     else if (a === 'pfo-save') { pfoSaveSub(); }
-    else if (a === 'repay') { ui.repayFor = id; ui.rp = { cat: '', sub: '', acct: '' }; ui.rpErr = ''; renderList(); }
+    else if (a === 'repay') { ui.repayFor = id; ui.rp = { cat: '', sub: '', acct: '', mode: 'cat' }; ui.rpErr = ''; renderList(); }
+    else if (a === 'invinfo') { $('infobox').hidden = false; var ig = $('infobox').querySelector('.exitbtns [data-act=info-close]'); if (ig) ig.focus({ preventScroll: true }); $('infobox').querySelector('.exitcard').scrollTop = 0; }
+    else if (a === 'cycinfo') { $('cycinfocur').textContent = $('cycnote').textContent; $('cycinfobox').hidden = false; var cg = $('cycinfobox').querySelector('.exitbtns [data-act=cycinfo-close]'); if (cg) cg.focus({ preventScroll: true }); $('cycinfobox').querySelector('.exitcard').scrollTop = 0; }
+    else if (a === 'cycinfo-close' || (a === 'cycinfo-bd' && ev.target === t)) { $('cycinfobox').hidden = true; $('cycinfobtn').focus(); }
+    else if (a === 'info-close' || (a === 'info-bd' && ev.target === t)) { $('infobox').hidden = true; var ib0 = $('invinfobtn'); if (ib0) ib0.focus(); }
+    else if (a === 'budpct') { if (ui.bd) { ui.bd.pct = +t.getAttribute('data-p'); renderBudSrc(); } }
+    else if (a === 'budhelp') { ui.budHelp = true; renderBudSrc(); }
+    else if (a === 'salopen') { ui.salOpen = true; renderCycleSet(); }
+    else if (a === 'salclose') { ui.salOpen = false; renderCycleSet(); }
+    else if (a === 'salcancel') { var cf0 = cycCfg(); ui.salOpen = false; if (!cf0.scat) setCycle('month', cf0.day); else renderCycleSet(); }
+    else if (a === 'salsave') {
+      var sd = ui.sd; if (!sd) return; if (!sd.scat) { showToast('Choose the salary category'); return; }
+      ui.salOpen = false; setCycle('sal', cycCfg().day, { scat: sd.scat, ssub: sd.ssub, smin: sd.smin, exp: sd.exp, wait: sd.wait, sgap: sd.sgap }); showToast('Salary cycle saved');
+    }
+    else if (a === 'budcancel') { ui.budHelp = false; renderBudSrc(); }
+    else if (a === 'budclose') { ui.budHelp = false; renderBudSrc(); }
+    else if (a === 'budsave') {
+      var bd = ui.bd; if (!bd || !bd.src) return; S.bsrc = bd.src; S.bpct = bd.pct; S.bauto = !!bd.auto;
+      var okb = budApply(); showToast(okb ? 'Budget saved' : 'Saved. Nothing to calculate from yet, so the budget is unchanged'); ui.budHelp = false; save(); renderAll();
+    }
+    else if (a === 'budoff') { ui.budHelp = false; S.bsrc = 'manual'; S.bauto = false; save(); renderAll(); }
+    else if (a === 'rpmode') { ui.rp.mode = t.dataset.v; if (t.dataset.v === 'cat') ui.rp.acct = ''; else { ui.rp.cat = ''; ui.rp.sub = ''; } renderRepay(); }
     else if (a === 'repay-no') { ui.repayFor = null; renderList(); }
     else if (a === 'refund') { var re0 = S.tx.filter(function (x) { return x.id === id; })[0]; ui.refundFor = id; ui.rfErr = ''; ui.rfAcct = re0 && re0.acct ? re0.acct : ''; renderList(); }
     else if (a === 'cashback') { ui.cbFor = id; ui.cbErr = ''; var ce0 = S.tx.filter(function (x) { return x.id === id; })[0]; ui.cbAcct = ce0 && ce0.acct ? ce0.acct : ''; renderList(); }
@@ -3629,6 +3786,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (left < 0 || after < 0) el.className = 'bleft over';
   }
   $('amt').addEventListener('input', renderLeft);
+  $('amt').addEventListener('input', function () { redMark(); rvGL(); });
+  $('rv').addEventListener('input', rvGL); $('rv').addEventListener('change', rvGL); $('red').addEventListener('change', rvGL);
   $('amt').addEventListener('input', pfoSync);
   $('pfo').addEventListener('change', function () { ui.pfoManual = false; ui.pfoAdding = false; renderPFO(); });
   $('pfoamt').addEventListener('input', function () { ui.pfoManual = true; });
@@ -3966,7 +4125,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   window.SBClosePad = function () { vkClose(); };
   window.SB = { getTab: function () { return ui.tab; }, setTab: function (n) { ui.tab = n; renderTabs(); renderAll(); window.scrollTo(0, 0); } };
   function renderAll() {
-    ensureChg();
+    ensureChg(); budAutoRun();
     if ($('eye2')) { $('eye2').hidden = !hideOn(); $('eye2').innerHTML = EYE_SVG; $('eye2').setAttribute('aria-pressed', String(!!ui.peek)); $('eye2').setAttribute('aria-label', ui.peek ? 'Hide amounts' : 'Show amounts'); }
     renderBk(); renderDue();
     renderHead(); renderList(); renderQuick(); renderAcctSelect(); renderTagChips(); renderLeft();
@@ -4344,4 +4503,4 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   })();
 </script>
 
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body></html>
+</body></html>
