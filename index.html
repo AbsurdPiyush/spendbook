@@ -309,6 +309,9 @@ body:has(#pad:not([hidden])) .form.pop::after, body:has(#kb:not([hidden])) .form
 .bleft { font-size: 13px; color: var(--muted); margin-top: -4px; }
 .bleft b { color: var(--fg); font-weight: 600; }
 .bleft.over, .bleft.over b { color: var(--warn); }
+.lastc { margin-top: -2px; }
+.lastb { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 99px; min-height: 34px; padding: 0 14px; font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lastb b { font-weight: 600; }
 .lbl { font-size: 12px; color: var(--muted); margin-bottom: -4px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { border: 1px solid var(--line); background: var(--bg); border-radius: 99px; padding: 6px 12px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
@@ -662,6 +665,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       </div>
       <div class="amtrow"><span class="cur" id="curlabel">₹</span><input id="amt" type="text" readonly inputmode="none" autocomplete="off" placeholder="0" aria-label="Amount"><button class="btn addbtn" type="submit" id="submitbtn">Add</button></div>
       <div class="bleft" id="bleft" aria-live="polite" hidden></div>
+      <div class="lastc" id="lastc" hidden></div>
       <div id="redinfo" hidden></div>
       <div class="fld" id="rvwrap" hidden><label class="flabel" for="rv"><span id="rvlt">Redemption value</span><span id="rvgl"></span></label><input id="rv" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" placeholder="0" aria-label="Redemption value" maxlength="12"></div>
       <div class="invopts" id="invopts" hidden>
@@ -1631,6 +1635,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (isPay) { var bp = $('bleft'); bp.hidden = false; bp.textContent = 'Amount = payout value. It is added to your account and counted as investment gain; the invested balance stays the same.'; }
     if (isChg) { var bc = $('bleft'); bc.hidden = false; bc.textContent = 'Amount is taken from the account and counted as a charge. It reduces your realised gain; the invested balance stays the same.'; }
     renderRedInfo(isRed);
+    renderLast();
     if (isRed) { $('bleft').hidden = true; }
     renderTagChips(); renderPFO(); updateReq();
     if (ui.adding) { var f = $('inl' + ui.adding); if (f) f.focus(); }
@@ -1785,7 +1790,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     $('form').classList.toggle('inl', !p); $('form').classList.remove('pop'); $('fscrim').hidden = true; $('addfab').hidden = !p; formSync(); if (typeof renderQuick === 'function') renderQuick();
   }
   function formShow() {
-    formSync();
+    formSync(); renderLast();
     if (!popOn()) { window.scrollTo({ top: 0 }); return; }
     $('form').classList.add('pop'); $('fscrim').hidden = false; $('addfab').hidden = true; $('form').scrollTop = 0;
   }
@@ -3068,6 +3073,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     } else if (a === 'cancel-edit') { resetForm(); restorePre(); formHide(); }
     else if (a === 'form-show') { formShow(); }
     else if (a === 'form-mode') { try { if (t.dataset.v === 'popup') localStorage.removeItem('spendbook.formpop'); else localStorage.setItem('spendbook.formpop', '0'); } catch (er) {} applyFormMode(); ui.sumOpen = popOn(); applySum(); t.parentNode.querySelectorAll('button').forEach(function (bt) { bt.setAttribute('aria-pressed', String(bt === t)); }); }
+    else if (a === 'lastamt') { $('amt').value = String(+t.getAttribute('data-a')); $('amt').dispatchEvent(new Event('input', { bubbles: true })); }
     else if (a === 'red-pct') { var rav2 = redAvail() || 0, rp = +t.getAttribute('data-p'); $('amt').value = String(rp === 100 ? rav2 : r2(rav2 * rp / 100)); $('amt').dispatchEvent(new Event('input', { bubbles: true })); }
     else if (a === 'form-hide') { if (ui.editing || ui.foundFor || ui.qEditing) { ui.qEditing = null; resetForm(); restorePre(); renderQuick(); renderList(); } vkClose(); formHide(); }
     else if (a === 'del') { ui.confirmDel = id; renderList(); }
@@ -3803,6 +3809,19 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     el.innerHTML = txt;
     if (left < 0 || after < 0) el.className = 'bleft over';
   }
+  function lastInc() {
+    if (ui.type !== 'income' || ui.editing || !ui.sel) return null;
+    var t0 = today(), best = null;
+    S.tx.forEach(function (x) { if (x.type !== 'income' || x.cat !== ui.sel || x.hid || x.adj || !(x.amt > 0) || x.date > t0) return; if (ui.sub && x.sub !== ui.sub) return; if (!best || x.date >= best.date) best = x; });
+    return best;
+  }
+  function renderLast() {
+    var el = $('lastc'), b = lastInc();
+    if (!b || ui.adding || r2(parseFloat($('amt').value) || 0) === r2(b.amt)) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = '<button type="button" class="lastb" data-act="lastamt" data-a="' + r2(b.amt) + '">Same as last ' + esc(ui.sel) + ': <b class="tnum">' + money(b.amt) + '</b></button>';
+  }
+  $('amt').addEventListener('input', renderLast);
   $('amt').addEventListener('input', renderLeft);
   $('amt').addEventListener('input', function () { redMark(); rvGL(); });
   $('rv').addEventListener('input', rvGL); $('rv').addEventListener('change', rvGL); $('red').addEventListener('change', rvGL);
@@ -4143,7 +4162,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   window.SBClosePad = function () { vkClose(); };
   window.SB = { getTab: function () { return ui.tab; }, setTab: function (n) { ui.tab = n; renderTabs(); renderAll(); window.scrollTo(0, 0); } };
   function renderAll() {
-    ensureChg(); budAutoRun();
+    ensureChg(); budAutoRun(); renderLast();
     if ($('eye2')) { $('eye2').hidden = !hideOn(); $('eye2').innerHTML = EYE_SVG; $('eye2').setAttribute('aria-pressed', String(!!ui.peek)); $('eye2').setAttribute('aria-label', ui.peek ? 'Hide amounts' : 'Show amounts'); }
     renderBk(); renderDue();
     renderHead(); renderList(); renderQuick(); renderAcctSelect(); renderTagChips(); renderLeft();
@@ -4273,7 +4292,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   }
   function calcHas(e) { return /[+\-×÷]/.test((e || '').replace(/^-/, '')); }
   function calcEval(e) {
-    var t = (e || '').replace(/[+\-×÷]+$/, ''); if (!t) return null;
+    var t = (e || '').replace(/\.(?=[+\-×÷]|$)/g, '').replace(/[+\-×÷]+$/, ''); if (!t) return null;
     var m = t.match(/\d*\.?\d+|\d+\.|[+\-×÷]/g); if (!m || m.join('') !== t) return null;
     var i = 0;
     function num() { var neg = false; if (m[i] === '-') { neg = true; i++; } var x = parseFloat(m[i++]); if (isNaN(x)) throw 0; return neg ? -x : x; }
@@ -4282,6 +4301,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   }
   function calcApply(el) {
     var r = calcEval(VK.expr), out = r !== null && r > 0 ? String(r2(r)) : '';
+    if (/^\d+\.\d*$/.test(VK.expr)) out = VK.expr;
     VK.res = out; el.value = out; VK.caret = out.length;
     el.dispatchEvent(new Event('input', { bubbles: true })); vkRender(); setTimeout(function () { var c = vkCur(); if (c) vkReveal(c); }, 0);
   }
