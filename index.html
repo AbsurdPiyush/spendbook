@@ -119,7 +119,7 @@ button { cursor: pointer; }
 .burger:active { background: var(--accent-soft); }
 .mn { position: fixed; inset: 0; z-index: 7; } .mn[hidden], .mpage[hidden] { display: none; }
 .mnback { position: absolute; inset: 0; background: rgba(0,0,0,.4); }
-.mndrawer { position: absolute; left: 0; top: 0; bottom: 0; width: min(300px, 82vw); background: var(--surface); border-right: 1px solid var(--line); padding: calc(18px + env(safe-area-inset-top, 0px)) 12px 16px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+.mndrawer { position: absolute; left: 0; top: 0; bottom: 0; width: min(300px, 82vw); background: var(--surface); border-right: 1px solid var(--line); padding: calc(18px + env(safe-area-inset-top, 0px)) 12px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); display: flex; flex-direction: column; gap: 2px; overflow-y: auto; overscroll-behavior: contain; }
 .mnh { font-family: var(--f-display); font-size: 20px; padding: 0 12px 12px; display: flex; align-items: baseline; gap: 8px; }
 .mnver { font-family: inherit; font-size: 12px; color: var(--muted); }
 .mnitem { display: flex; align-items: center; gap: 14px; text-align: left; border: 0; background: transparent; min-height: 48px; padding: 0 12px; border-radius: 12px; font-size: 16px; color: var(--fg); }
@@ -128,7 +128,7 @@ button { cursor: pointer; }
 .mnitem .mic { flex: none; color: var(--muted); }
 .mnitem:active { background: var(--accent-soft); }
 @media (prefers-reduced-motion: no-preference) { .mndrawer { animation: mnin .2s ease-out; } @keyframes mnin { from { transform: translateX(-24px); opacity: 0; } } }
-.mpage { position: fixed; inset: 0; z-index: 7; background: var(--bg); overflow-y: auto; }
+.mpage { position: fixed; inset: 0; z-index: 7; background: var(--bg); overflow-y: auto; padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)); }
 .mphead { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 6px; padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .mphead b { font-family: var(--f-display); font-size: 18px; }
 .mpbody { padding: 12px 16px 32px; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
@@ -453,7 +453,13 @@ textarea { min-height: 84px; resize: vertical; font-size: 12px; font-family: ui-
 #datactl > .btn { flex: 1 1 100%; }
 #datactl > .btn[data-act="clear"] { background: #c62828; color: #fff; border-color: #c62828; }
 .req { color: var(--warn); font-weight: 700; }
+.ntgrid { display: grid; grid-template-columns: 1fr 64px 64px; align-items: center; gap: 4px; padding: 10px 0; border-top: 1px solid var(--line); }
+.ntgrid input[type=checkbox] { justify-self: center; width: 22px; height: 22px; accent-color: var(--accent); }
+.ntgh { border-top: 0; padding: 6px 0 2px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.ntgh span { text-align: center; }
 .err { color: var(--warn); font-size: 13px; min-height: 18px; }
+#formerr { display: block; line-height: 1.35; margin: -2px 0 8px; position: relative; z-index: 1; }
+#formerr:empty { margin: 0; }
 #acardfld[hidden] { display: none !important; }
 .arow .head { cursor: pointer; }
 .aname { background: none; border: 0; padding: 0; font: inherit; color: var(--fg); text-align: left; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; min-width: 0; }
@@ -462,6 +468,8 @@ textarea { min-height: 84px; resize: vertical; font-size: 12px; font-family: ui-
 .sumtop .chk { font-size: 12px; margin: 0; white-space: nowrap; }
 .ubar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: -8px; }
 .ubar i { display: block; height: 100%; border-radius: 99px; }
+.morebtn { flex-basis: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 0; padding: 8px 12px; border: 0; border-radius: 10px; background: rgba(127,127,127,.14); color: var(--fg); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left; }
+.morebtn span { color: var(--accent); font-weight: 600; }
 .duerow { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
 .duerow .dt { flex: 1 1 0; min-width: 0; font-size: 13px; }
 .panel.agroup { padding: 0; gap: 0; overflow: visible; }
@@ -481,7 +489,8 @@ textarea { min-height: 84px; resize: vertical; font-size: 12px; font-family: ui-
 
 .day { display: flex; flex-direction: column; gap: 4px; }
 .monthsep { font-family: var(--f-display); font-size: 15px; font-weight: 700; margin: 18px 2px 4px; padding-top: 10px; border-top: 1px solid var(--line); }
-.loadprev { width: 100%; margin: 14px 0 96px; }
+.loadwrap { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 96px; }
+.loadwrap .btn { width: 100%; }
 .dayhead { display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px; }
 .dayhead span:last-child { color: var(--muted); font-size: 13px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
@@ -932,7 +941,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         <div class="set"><label for="alim">Credit limit (optional)</label><input id="alim" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="12" placeholder="e.g. 100000"></div>
         <div class="fields">
           <div class="fld"><span class="flabel">Billing date (optional)</span><div class="dd" id="abd"></div></div>
-          <div class="fld"><label class="flabel" for="agr">Grace period in days (optional)</label><input id="agr" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="3" placeholder="e.g. 20"></div>
+          <div class="fld"><label class="flabel" for="agr">Grace days (optional)</label><input id="agr" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="3" placeholder="e.g. 20"></div>
         </div>
         <div class="fine">Billing date is the day your bill is generated. The due date is that day plus the grace period.</div>
       </div>
@@ -985,8 +994,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         <button type="button" data-act="ctype" data-v="income" id="c-income" aria-pressed="false">Income</button>
         <button type="button" data-act="ctype" data-v="investment" id="c-investment" aria-pressed="false">Invest</button>
       </div>
-      <div id="catcards" style="display:flex;flex-direction:column;gap:8px"></div>
       <div class="inline"><input id="newcat" type="text" maxlength="24" placeholder="New category" aria-label="New category"><button class="btn" data-act="addcat" type="button">Add</button></div>
+      <div id="catcards" style="display:flex;flex-direction:column;gap:8px"></div>
     </section>
     <section class="panel">
       <h2>Paid to</h2>
@@ -1079,7 +1088,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     <div class="mpp" id="mp-pro" hidden>
       <div class="prohero"><div class="prostar"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.4l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.9z"/></svg></div>
         <div class="prot"><b>Spendbook Pro</b><span>No limits. Export your reports.</span></div><span class="prochip" id="pro-st"></span></div>
-      <section class="panel"><h2>What Pro gives you</h2><ul class="prolist"><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Unlimited accounts, categories and tags</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Unlimited Quick adds and autopay rules</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Export reports to Excel, CSV and PDF</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Salary day cycles, Paid for others and leaving entries out of the budget</li></ul>
+      <section class="panel"><h2>What Pro gives you</h2><ul class="prolist"><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Unlimited accounts, categories and tags</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Unlimited Quick adds and autopay rules</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Export reports to Excel, CSV and PDF</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Salary day cycles</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Paid for others</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Leave entries out of the budget</li></ul>
         <div class="fine">Backup and restore are always free.</div></section>
       <section class="panel"><h2>Your plan</h2><div id="pro-use"></div></section>
       <button type="button" class="btn probuy" id="pro-buy" data-act="pro-buy">Upgrade to Pro</button>
@@ -1104,11 +1113,18 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     </section>
     </div>
     <div class="mpp" id="mp-notif" hidden>
-      <section class="panel"><h2>Notifications</h2><div class="muted">Choose which reminders Spendbook shows inside the app.</div>
-        <label class="chk"><input type="checkbox" id="nt-bills"> Credit card bill reminders</label>
-        <label class="chk"><input type="checkbox" id="nt-backup"> Backup reminder</label>
-        <label class="chk"><input type="checkbox" id="nt-autopay"> Message when autopay adds entries</label>
-        <div class="fine">These appear while you use the app. Reminders on your phone while the app is closed need the Android app.</div>
+      <section class="panel"><h2>Reminders</h2><div class="muted">Choose where each reminder shows.</div>
+        <div class="ntgrid ntgh"><span></span><span>In app</span><span>Phone</span></div>
+        <div class="ntgrid"><span>Credit card bills</span><input type="checkbox" id="nt-bills" aria-label="Credit card bills in app"><input type="checkbox" id="ph-bills" aria-label="Credit card bills on phone"></div>
+        <div class="ntgrid"><span>Backup reminder</span><input type="checkbox" id="nt-backup" aria-label="Backup reminder in app"><input type="checkbox" id="ph-backup" aria-label="Backup reminder on phone"></div>
+        <div class="ntgrid"><span>Autopay</span><input type="checkbox" id="nt-autopay" aria-label="Autopay in app"><input type="checkbox" id="ph-autopay" aria-label="Autopay on phone"></div>
+        <div class="fine">In app reminders show while you use the app. Phone reminders show even when the app is closed. Phone autopay reminders come at 11 AM on the day a rule is due.</div>
+      </section>
+      <section class="panel"><h2>Phone only</h2><div class="muted">These reminders show only as phone notifications.</div>
+        <label class="chk"><input type="checkbox" id="ph-daily"> Daily reminder to add entries</label>
+        <div class="fld" id="ph-timerow" hidden><label class="flabel" for="ph-time">Remind me at</label><input id="ph-time" type="time" value="20:00" aria-label="Reminder time"></div>
+        <label class="chk"><input type="checkbox" id="ph-budget"> Budget alerts at 80% and when over</label>
+        <div class="fine" id="ph-note"></div>
       </section>
     </div>
     <div class="mpp" id="mp-help" hidden>
@@ -1227,6 +1243,11 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     </div>
     <div class="exitbtns"><button type="button" class="btn" data-act="cycinfo-close" style="flex:1">Got it</button></div></div>
 </div>
+<div class="exitbox" id="duebox" role="dialog" aria-modal="true" aria-labelledby="duetitle" data-act="duebox-bd" hidden>
+  <div class="exitcard" style="max-height:82vh;overflow-y:auto"><div class="fhead" style="margin-bottom:8px"><b id="duetitle">Bills to pay</b><button type="button" class="fxbtn" data-act="duebox-close" aria-label="Close">✕</button></div>
+    <div id="dueall" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div class="exitbtns"><button type="button" class="btn" data-act="duebox-close" style="flex:1">Close</button></div></div>
+</div>
 <div class="exitbox" id="infobox" role="dialog" aria-modal="true" aria-labelledby="infotitle" data-act="info-bd" hidden>
   <div class="exitcard" style="max-height:82vh;overflow-y:auto"><div class="fhead" style="margin-bottom:0"><b id="infotitle">Investment entry types</b><button type="button" class="fxbtn" data-act="info-close" aria-label="Close">✕</button></div>
     <div class="infolist">
@@ -1315,7 +1336,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     $('pro-test').hidden = !web; $('pro-tog').checked = p;
   }
   document.addEventListener('change', function (ev) { if (ev.target.id === 'pro-tog') { S.pro = ev.target.checked; save(); renderPro(); } });
-  var ui = { fAll: true, rpt: { period: 'month', from: '', to: '', type: '', acct: '', cat: '', tag: '', fmt: 'xlsx', cols: null, charts: false }, acctOpen: {}, confirmSample: false, confirmDummyDel: false, pie: (function () { try { return !!localStorage.getItem('spendbook.pie'); } catch (er) { return false; } })(), incNB: true, statView: 'month', year: new Date().getFullYear(), yMon: null, yCat: '', auDay: 1, au: { id: null, type: 'expense', acct: '', cat: '', sub: '', plat: '' }, auOpen: false, auDel: null, repayFor: null, rp: { cat: '', acct: '' }, rpErr: '', tagFor: null, tags: [], fTag: '', tagRen: null, tagDel: null, tagErr: '', invEd: null, delQ: null, plat: '', platDel: null, platRen: null, platK: '', platErr: '', quickEdit: false, qNaming: false, qErr: '', fAcct: '', budgetOnly: false, renCat: null, renSub: null, renErr: '', renVal: null, sumOpen: false, renameAcct: null, delX: null, tab: 'entries', month: '', type: 'expense', sel: '', sub: '', acct: '', editing: null, adding: null, openCat: {}, setOpen: {}, delCat: null, delSub: null, open: null, confirmDel: null, dupFor: null, confirmClear: false, ctype: 'expense', balEdit: null, acctDel: null };
+  var ui = { fAll: false, rpt: { period: 'month', from: '', to: '', type: '', acct: '', cat: '', tag: '', fmt: 'xlsx', cols: null, charts: false }, acctOpen: {}, confirmSample: false, confirmDummyDel: false, pie: (function () { try { return !!localStorage.getItem('spendbook.pie'); } catch (er) { return false; } })(), incNB: true, statView: 'month', year: new Date().getFullYear(), yMon: null, yCat: '', auDay: 1, au: { id: null, type: 'expense', acct: '', cat: '', sub: '', plat: '' }, auOpen: false, auDel: null, repayFor: null, rp: { cat: '', acct: '' }, rpErr: '', tagFor: null, tags: [], fTag: '', tagRen: null, tagDel: null, tagErr: '', invEd: null, delQ: null, plat: '', platDel: null, platRen: null, platK: '', platErr: '', quickEdit: false, qNaming: false, qErr: '', fAcct: '', budgetOnly: false, renCat: null, renSub: null, renErr: '', renVal: null, sumOpen: false, renameAcct: null, delX: null, tab: 'entries', month: '', type: 'expense', sel: '', sub: '', acct: '', editing: null, adding: null, openCat: {}, setOpen: {}, delCat: null, delSub: null, open: null, confirmDel: null, dupFor: null, confirmClear: false, ctype: 'expense', balEdit: null, acctDel: null };
   var $ = function (id) { return document.getElementById(id); };
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -2082,23 +2103,34 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       ddRender('facctdd', [{ v: '', t: 'All accounts' }].concat(S.accts.map(function (a) { return { v: String(a.id), t: a.name + ' (' + mmt(a.bal) + ')' }; })).concat([{ v: 'none', t: 'No account' }]), filt, function (v) { ui.fAcct = v; ui.open = null; ui.confirmDel = null; renderList(); }, 'Show account');
     }
     var hasF = listFiltered();
-    if (ui.loadFor !== ui.month || hasF) { ui.loadN = 0; ui.loadFor = ui.month; }
+    if (ui.loadFor !== ui.month) { ui.loadN = 0; ui.loadAll = false; ui.loadFor = ui.month; }
     var keys = [], base = null;
-    if (!hasF) { normMonth(); var kk = ui.month; keys.push(kk); for (var li = 0; li < (ui.loadN || 0); li++) { var pk0 = cycPrev(kk); if (pk0 === kk) break; kk = pk0; keys.push(kk); } base = kk; }
-    var items = hasF ? (ui.fAll ? S.tx.filter(function (e) { return !e.hid; }) : monthAll()) : S.tx.filter(function (e) { return !e.hid && keys.indexOf(cyc(e.date)) >= 0; });
+    normMonth(); var kk = ui.month; keys.push(kk);
+    function olderThan(k) { return S.tx.filter(function (e) { return !e.hid && cyc(e.date) < k; }); }
+    for (var li = 0; li < (ui.loadN || 0); li++) { var pk0 = cycPrev(kk); if (pk0 === kk) break; kk = pk0; keys.push(kk); }
+    if (!hasF && ui.loadAll) { while (olderThan(kk).length) { var pk2 = cycPrev(kk); if (pk2 === kk) break; kk = pk2; keys.push(kk); } }
+    base = kk;
+    var showAll = hasF && (ui.fAll || ui.loadAll);
+    var items = showAll ? S.tx.filter(function (e) { return !e.hid; }) : S.tx.filter(function (e) { return !e.hid && keys.indexOf(cyc(e.date)) >= 0; });
     var loadBtn = '';
-    if (!hasF && !filt) { var pk1 = cycPrev(base); if (pk1 !== base && S.tx.some(function (e) { return !e.hid && cyc(e.date) < base; })) loadBtn = '<button type="button" class="btn ghost loadprev" data-act="loadprev">Load ' + esc(cycLabel(pk1)) + '</button>'; }
+    if (!showAll) {
+      var pk1 = cycPrev(base), olds = olderThan(base);
+      if (pk1 !== base && olds.length) {
+        var dm = {}; olds.forEach(function (e) { dm[cyc(e.date)] = 1; });
+        loadBtn = '<div class="loadwrap"><button type="button" class="btn ghost" data-act="loadprev">Load ' + esc(cycLabel(pk1)) + '</button>' + (Object.keys(dm).length > 1 ? '<button type="button" class="btn ghost" data-act="loadall">Load all months</button>' : '') + '</div>';
+      }
+    }
     if (filt === 'none') items = items.filter(function (e) { return !e.acct; });
     else if (filt) items = items.filter(function (e) { return e.acct === Number(filt); });
     items = listFilter(items);
-    var xfs = filt && filt !== 'none' && !hasF ? S.xf.filter(function (x) { return cyc(x.date) === ui.month && (x.from === Number(filt) || x.to === Number(filt)); }) : [];
+    var xfs = filt && filt !== 'none' && !hasF ? S.xf.filter(function (x) { return keys.indexOf(cyc(x.date)) >= 0 && (x.from === Number(filt) || x.to === Number(filt)); }) : [];
     var all = items.map(function (e) { return { k: 't', d: e.date, id: e.id, e: e }; }).concat(xfs.map(function (x) { return { k: 'x', d: x.date, id: x.id, x: x }; }));
     all.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : b.id - a.id; });
     var sm = $('listsum');
     if (hasF) {
       var acn2 = filt ? (filt === 'none' ? 'No account' : acctById(Number(filt)).name) + ' · ' : '';
       sm.hidden = false;
-      sm.innerHTML = esc(acn2) + items.length + (items.length === 1 ? ' result' : ' results') + (ui.fAll && hasF ? ' in all months' : '') + ' · Spent <b class="tnum">' + mm(sum(items, 'expense')) + '</b> · Income <b class="tnum inc">' + mm(sum(items, 'income')) + '</b>';
+      sm.innerHTML = esc(acn2) + items.length + (items.length === 1 ? ' result' : ' results') + (showAll ? ' in all months' : '') + ' · Spent <b class="tnum">' + mm(sum(items, 'expense')) + '</b> · Income <b class="tnum inc">' + mm(sum(items, 'income')) + '</b>';
     } else if (filt) {
       var acn = filt === 'none' ? 'No account' : acctById(Number(filt)).name;
       sm.hidden = false;
@@ -2107,7 +2139,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var el = $('list');
     if (!all.length) {
       if (hasF) {
-        el.innerHTML = '<div class="empty"><b>No matches</b><span>Try a different word, or widen the filters' + (ui.fAll ? '' : ' or tick Search all months') + '.</span><button class="btn ghost" data-act="fclear">Clear search and filters</button></div>';
+        el.innerHTML = '<div class="empty"><b>No matches</b><span>Try a different word, or widen the filters' + (ui.fAll ? '' : ' or tick Search all months') + '.</span><button class="btn ghost" data-act="fclear">Clear search and filters</button>' + loadBtn + '</div>';
         return;
       }
       if (filt) {
@@ -2122,7 +2154,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     }
     var groups = {}, order = [];
     all.forEach(function (r) { if (!groups[r.d]) { groups[r.d] = []; order.push(r.d); } groups[r.d].push(r); });
-    var byMk = {}, secs = !hasF && (ui.loadN || 0) > 0;
+    var byMk = {}, secs = !hasF && keys.length > 1;
     var dayHtml = order.map(function (d) {
       var g = groups[d], ents = g.filter(function (r) { return r.k === 't'; }).map(function (r) { return r.e; }), nn = net(ents);
       var figs;
@@ -2724,7 +2756,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
           '<div class="cbar rn"><span class="ct">Balance</span><input id="balin" type="text" inputmode="decimal" value="' + esc(dr.bal) + '" aria-label="Balance of ' + esc(a.name) + '"></div>' +
           '<div class="atypes">' + kindChips(ek, 'aetype') + '</div>' +
           (ek === 'card' ? '<div class="cbar rn"><span class="ct">Limit</span><input id="limin" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="12" placeholder="Optional" value="' + esc(dr.lim) + '" aria-label="Credit limit"></div>' +
-            '<div class="fields"><div class="fld"><span class="flabel">Billing date</span><div class="dd" id="bdin"></div></div><div class="fld"><label class="flabel" for="grin">Grace period in days</label><input id="grin" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="3" placeholder="e.g. 20" value="' + esc(dr.gr) + '" aria-label="Grace period in days"></div></div>' : '') +
+            '<div class="fields"><div class="fld"><span class="flabel">Billing date</span><div class="dd" id="bdin"></div></div><div class="fld"><label class="flabel" for="grin">Grace days</label><input id="grin" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="3" placeholder="e.g. 20" value="' + esc(dr.gr) + '" aria-label="Grace period in days"></div></div>' : '') +
           '<div class="abtns"><button type="button" class="pb yes" data-act="acct-save" data-id="' + a.id + '">Save</button><button type="button" class="pb" data-act="acct-cancel">Cancel</button></div></div>';
       } else if (ui.acctDel === a.id) {
         h += cbar('Delete ' + esc(a.name) + '? Its entries stay, unlinked.', 'acct-del-yes', 'acct-del-no', ' data-id="' + a.id + '"');
@@ -2751,15 +2783,23 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (since === half && half > 1) return 'half';
     return '';
   }
+  var dueRows = [], TB = [['Test card A', 'is due today', '\u20b92,500'], ['Test card B', 'is due tomorrow', '\u20b91,000'], ['Test card C', 'is due in 3 days', '\u20b9760']];
+  function tbills() { var n = ui.tn && ui.tn.bill ? ui.tn.bill : 0, out = []; for (var k = TB.length - n; k < TB.length; k++) out.push('<div class="notice warn duerow"><span class="dt"><b>' + TB[k][0] + '</b> bill ' + TB[k][1] + ' \u00b7 ' + TB[k][2] + ' to pay</span><button type="button" class="btn" data-act="tn-bill">Paid</button><button type="button" class="btn ghost" data-act="tn-bill">Later</button></div>'); return out; }
+  function renderDueAll() { var b = $('duebox'); if (!dueRows.length) { b.hidden = true; return; } $('dueall').innerHTML = dueRows.join(''); }
   function renderDue() {
     var el = $('duebanners'); if (!el) return;
-    if (!ntOn('bills')) { el.innerHTML = ''; return; }
+    if (!ntOn('bills') && !(ui.tn && ui.tn.bill)) { el.innerHTML = ''; dueRows = []; try { renderBk(); } catch (er) {} return; }
     var snz = {}; try { snz = JSON.parse(localStorage.getItem('spendbook.dueLater') || '{}'); } catch (er) {}
-    el.innerHTML = S.accts.filter(function (a) { return kindOf(a) === 'card' && a.billDay && snz[a.id] !== today() && (function () { var c = cardBill(a); return c && c.unpaid && dueWhy(a, c); })(); }).map(function (a) {
+    var rows = S.accts.filter(function (a) { return kindOf(a) === 'card' && a.billDay && snz[a.id] !== today() && (function () { var c = cardBill(a); return c && c.unpaid && dueWhy(a, c); })(); }).map(function (a) {
       var cb = cardBill(a), n = daysTo(cb.due), why = dueWhy(a, cb);
       if (why === 'gen' || why === 'half') return '<div class="notice warn duerow"><span class="dt"><b>' + esc(a.name) + '</b> ' + (why === 'gen' ? (daysTo(cb.last) === 0 ? 'bill generated today' : 'bill generated yesterday') : 'half of the grace period is over') + ' \u00b7 ' + money(cb.left) + ' to pay by ' + fmtDM(cb.due) + '</span><button type="button" class="btn" data-act="due-go" data-id="' + a.id + '">Paid</button><button type="button" class="btn ghost" data-act="due-later" data-id="' + a.id + '">Later</button></div>';
       return '<div class="notice warn duerow"><span class="dt"><b>' + esc(a.name) + '</b> bill ' + (n < 0 ? 'was due on ' + fmtDM(cb.due) : n === 0 ? 'is due today' : n === 1 ? 'is due tomorrow' : 'is due in ' + n + ' days') + ' \u00b7 ' + money(cb.left) + ' to pay</span><button type="button" class="btn" data-act="due-go" data-id="' + a.id + '">Paid</button><button type="button" class="btn ghost" data-act="due-later" data-id="' + a.id + '">Later</button></div>';
-    }).join('');
+    });
+    if (ui.tn && ui.tn.bill) rows = tbills().concat(rows);
+    dueRows = rows.slice();
+    var more = rows.length - 1;
+    el.innerHTML = rows.length ? (more > 0 ? rows[0].replace('duerow"', 'duerow" style="flex-wrap:wrap"') : rows[0]).replace(/<\/div>$/, (more > 0 ? '<button type="button" class="morebtn" data-act="due-all"><b>+' + more + (more === 1 ? ' more bill' : ' more bills') + ' due</b><span>View all \u203A</span></button>' : '') + '</div>') : '';
+    try { renderBk(); } catch (er) {}
   }
 
   /* ---------- settings ---------- */
@@ -3076,6 +3116,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (!t) { var hd = ev.target.closest('.arow .head'); if (hd) { var rid = Number(hd.parentNode.getAttribute('data-aid')); ui.acctOpen[rid] = !ui.acctOpen[rid]; renderAccounts(); } return; }
     if (t.dataset.tab) { ui.tab = t.dataset.tab; renderTabs(); renderAll(); window.scrollTo(0, 0); if (window.SBNav) window.SBNav(ui.tab); return; }
     var a = t.dataset.act, id = t.dataset.id ? Number(t.dataset.id) : null, ix = t.dataset.i !== undefined ? Number(t.dataset.i) : null;
+    if (a === 'loadall') { ui.loadAll = true; ui.open = null; ui.confirmDel = null; renderList(); return; }
     if (a === 'loadprev') { ui.loadN = (ui.loadN || 0) + 1; ui.open = null; ui.confirmDel = null; renderList(); return; }
     if (a === 'thismonth') { ui.month = cyc(today()); ui.open = null; ui.confirmDel = null; renderAll(); return; }
     if (a === 'pieslice') { var pk = t.getAttribute('data-k'); ui.pieSel = ui.pieSel === pk ? '' : pk; renderStats(); return; }
@@ -3154,7 +3195,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'qdel-yes') { S.quick = S.quick.filter(function (q) { return q.id !== id; }); ui.delQ = null; if (ui.qEditing === id) { ui.qEditing = null; resetForm(); } if (!S.quick.length) ui.quickEdit = false; save(); renderQuick(); }
     else if (a === 'toast-undo') { var u = toastUndo; hideToast(); if (u) u(); }
     else if (a === 'clearfacct') { ui.fAcct = ''; renderList(); }
-    else if (a === 'fclear') { ui.q = ''; ui.fType = ''; ui.fCat = ''; ui.fTag = ''; ui.fMin = ''; ui.fMax = ''; ui.fAll = true; $('q').value = ''; $('fmin').value = ''; $('fmax').value = ''; $('fall').checked = true; renderList(); }
+    else if (a === 'fclear') { ui.q = ''; ui.fType = ''; ui.fCat = ''; ui.fTag = ''; ui.fMin = ''; ui.fMax = ''; ui.fAll = false; $('q').value = ''; $('fmin').value = ''; $('fmax').value = ''; $('fall').checked = true; renderList(); }
     else if (a === 'togglecat') { var ck = t.dataset.key; ui.openCat[ck] = !ui.openCat[ck]; renderStats(); renderAccounts(); }
     else if (a === 'inl-new') { ui.adding = t.dataset.k; renderChips(); }
     else if (a === 'inl-cancel') { ui.adding = null; renderChips(); }
@@ -3448,8 +3489,13 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       var wasAdv = cc.billDay && pbMode(cc).adv;
       S.xf.push({ id: Date.now() * 1000 + Math.floor(Math.random() * 1000), from: pf.id, to: cc.id, fromName: pf.name, toName: cc.name, amt: pamt, date: today(), note: 'Credit card bill' });
       pf.bal = r2(pf.bal - pamt); cc.bal = r2(cc.bal + pamt); ui.pb = null; save(); renderAll(); showToast(wasAdv ? 'Advance payment logged.' : 'Payment logged.');
-    } else if (a === 'due-go') { var tb = document.querySelector('[data-tab="accounts"]'); var dcc = acctById(id); ui.pb = { id: id, from: '', amt: dcc ? String(pbMode(dcc).amt) : '' }; if (tb) tb.click(); renderAccounts(); window.scrollTo({ top: 0 }); scrollConf('#pbdd');
-    } else if (a === 'due-later') { var sz = {}; try { sz = JSON.parse(localStorage.getItem('spendbook.dueLater') || '{}'); } catch (er) {} sz[id] = today(); try { localStorage.setItem('spendbook.dueLater', JSON.stringify(sz)); } catch (er) {} renderDue();
+    } else if (a === 'due-all') { renderDueAll(); $('duebox').hidden = false;
+    } else if (a === 'duebox-close' || (a === 'duebox-bd' && ev.target === t)) { $('duebox').hidden = true;
+    } else if (a === 'tn-bill') { if (ui.tn) ui.tn.bill = Math.max(0, (ui.tn.bill || 0) - 1); renderDue(); if (!$('duebox').hidden) renderDueAll();
+    } else if (a === 'tn-all') { ui.tn = { bill: TB.length, bk: true }; renderDue(); renderBk(); showToast('Autopay added 2 entries'); var tsm = $('tn-msg'); if (tsm) tsm.textContent = 'Test notices added. Go back to Entries to see them.';
+    } else if (a === 'tn-one') { var tk = t.dataset.v; if (tk === 'auto') showToast('Autopay added 2 entries'); else { ui.tn = ui.tn || {}; ui.tn[tk] = tk === 'bill' ? TB.length : true; renderDue(); renderBk(); } var tsm2 = $('tn-msg'); if (tsm2) tsm2.textContent = tk === 'auto' ? 'Message shown.' : 'Test notice added. Go back to Entries to see it.';
+    } else if (a === 'due-go') { $('duebox').hidden = true; var tb = document.querySelector('[data-tab="accounts"]'); var dcc = acctById(id); ui.pb = { id: id, from: '', amt: dcc ? String(pbMode(dcc).amt) : '' }; if (tb) tb.click(); renderAccounts(); window.scrollTo({ top: 0 }); scrollConf('#pbdd');
+    } else if (a === 'due-later') { var sz = {}; try { sz = JSON.parse(localStorage.getItem('spendbook.dueLater') || '{}'); } catch (er) {} sz[id] = today(); try { localStorage.setItem('spendbook.dueLater', JSON.stringify(sz)); } catch (er) {} renderDue(); if (!$('duebox').hidden) renderDueAll();
     } else if (a === 'atype') { ui.aKind = t.dataset.v; renderAddAcct();
     } else if (a === 'aetype') {
       ui.aeD = { name: $('renin').value, bal: $('balin').value, lim: $('limin') ? $('limin').value : '', gr: $('grin') ? $('grin').value : '' };
@@ -3496,8 +3542,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     } else if (a === 'bkpick') { $('bkfile').click();
     } else if (a === 'bksave') {
       backupPromise().then(function (txt) { bkDownload(txt, $('copymsg')); }, function () { $('copymsg').style.color = 'var(--warn)'; $('copymsg').textContent = 'Could not create the backup on this device.'; });
-    } else if (a === 'bk-go') { if ($('menu').hidden && $('mpage').hidden) { $('burger').setAttribute('aria-expanded', 'true'); if (window.SBMenu) window.SBMenu(true); } mnPage('backup');
-    } else if (a === 'bk-later') { try { localStorage.setItem('spendbook.bklater', String(Date.now())); } catch (er) {} renderBk();
+    } else if (a === 'bk-go') { if (ui.tn) ui.tn.bk = false; if ($('menu').hidden && $('mpage').hidden) { $('burger').setAttribute('aria-expanded', 'true'); if (window.SBMenu) window.SBMenu(true); } mnPage('backup');
+    } else if (a === 'bk-later') { if (ui.tn) ui.tn.bk = false; try { localStorage.setItem('spendbook.bklater', String(Date.now())); } catch (er) {} renderBk();
     }
   });
   /* ---------- Excel export ---------- */
@@ -3745,12 +3791,20 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     saveBlob(blob, 'Spendbook-report-' + stamp + (csv ? '.csv' : fm === 'pdf' ? '.pdf' : '.xlsx'), note);
   }
   function ntOn(k) { try { var o = JSON.parse(localStorage.getItem('spendbook.notif') || '{}'); return o[k] !== false; } catch (er) { return true; } }
-  function renderNotif() { ['bills', 'backup', 'autopay'].forEach(function (k) { $('nt-' + k).checked = ntOn(k); }); }
+  function phGet() { var o = {}; try { o = JSON.parse(localStorage.getItem('spendbook.phone') || '{}') || {}; } catch (er) {} return o; }
+  function phSet(k, v) { var o = phGet(); o[k] = v; try { localStorage.setItem('spendbook.phone', JSON.stringify(o)); } catch (er) {} }
+  function renderNotif() {
+    ['bills', 'backup', 'autopay'].forEach(function (k) { $('nt-' + k).checked = ntOn(k); });
+    var o = phGet(); ['daily', 'bills', 'autopay', 'backup', 'budget'].forEach(function (k) { $('ph-' + k).checked = o[k] === true; });
+    $('ph-time').value = o.time || '20:00'; $('ph-timerow').hidden = o.daily !== true;
+    $('ph-note').textContent = window.sbSchedule ? 'Your phone will ask for permission the first time you turn one on.' : 'These work in the Android app. Your choices are saved here and used once you install it.';
+  }
   document.addEventListener('change', function (ev) {
     var id = ev.target.id || '';
     if (id === 'rlabelsa') { try { if (ev.target.checked) localStorage.removeItem('spendbook.noacctlabels'); else localStorage.setItem('spendbook.noacctlabels', '1'); } catch (er) {} renderAccounts(); return; }
     if (id === 'rlabels') { try { if (ev.target.checked) localStorage.removeItem('spendbook.nolabels'); else localStorage.setItem('spendbook.nolabels', '1'); } catch (er) {} renderList(); return; }
     if (id === 'hideamt') { try { if (ev.target.checked) localStorage.setItem('spendbook.hide', '1'); else localStorage.removeItem('spendbook.hide'); } catch (er) {} ui.peek = false; renderAll(); return; }
+    if (id.indexOf('ph-') === 0) { phSet(id === 'ph-time' ? 'time' : id.slice(3), id === 'ph-time' ? (ev.target.value || '20:00') : ev.target.checked); renderNotif(); try { if (window.sbSchedule) window.sbSchedule(phGet()); } catch (er) {} return; }
     if (id.indexOf('nt-') === 0) {
       var o = {}; try { o = JSON.parse(localStorage.getItem('spendbook.notif') || '{}'); } catch (er) {}
       o[id.slice(3)] = ev.target.checked; try { localStorage.setItem('spendbook.notif', JSON.stringify(o)); } catch (er) {}
@@ -3790,6 +3844,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var t = $('fbtext').value.trim(), m = $('fbmsg'); if (!t) { m.textContent = 'Write your feedback first.'; return; }
     var sj = ($('fbsub').value || '').trim(), kind = (FBT.filter(function (x) { return x[0] === (ui.fbType || 'idea'); })[0] || FBT[1])[1], meta = 'Spendbook ' + APP_VERSION + ' (' + devInfo() + ')';
     var full = kind + ' - ' + meta + (sj ? '. Subject: ' + sj : '') + ': ' + t, body = t + '\n\n' + kind + '. ' + meta, fin = function () { $('fbsub').value = ''; $('fbtext').value = ''; fbFile = null; $('fbpick').value = ''; renderFb(); m.textContent = 'Thanks for the feedback.'; };
+    if (fbFile && window.sbShareFile) { window.sbShareFile(fbFile, sj || 'Spendbook ' + kind.toLowerCase(), (FEEDBACK_EMAIL ? 'To: ' + FEEDBACK_EMAIL + '\n\n' : '') + body).then(fin, function () {}); return; }
     if (fbFile && navigator.canShare && navigator.canShare({ files: [fbFile] })) { navigator.share({ text: full, files: [fbFile] }).then(fin, function () {}); return; }
     if (FEEDBACK_EMAIL) {
       var cp = full + (fbFile ? ' (screenshot: ' + fbFile.name + ')' : '');
@@ -3817,6 +3872,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var first = 0; try { first = +localStorage.getItem('spendbook.bkstart') || 0; if (!first && S.tx.length > 0) { first = Date.now(); localStorage.setItem('spendbook.bkstart', String(first)); } } catch (er) {}
     var age = first ? Math.floor((Date.now() - first) / 86400000) : 0;
     var due = ntOn('backup') && S.tx.length > 0 && bkFreq() > 0 && (d === null ? age >= 7 : d >= bkFreq()) && Date.now() - later > 3 * 86400000;
+    if (ui.tn && ui.tn.bk) { due = true; d = d === null ? 20 : d; }
+    var dbs = $('duebanners'); if (dbs && dbs.children.length) due = false;
     bn.hidden = !due; if (due) $('bkbt').textContent = d === null ? 'You have not backed up yet. Your data lives only on this device.' : 'Last backup was ' + d + ' days ago.';
   }
   function bkDownload(txt, msgEl) {
