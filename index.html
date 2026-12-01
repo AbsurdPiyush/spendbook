@@ -153,6 +153,8 @@ button { cursor: pointer; }
 .mpp { display: flex; flex-direction: column; gap: 12px; } .mpp[hidden] { display: none; }
 body.padopen .mpbody { padding-bottom: 440px; } body.kbopen .mpbody { padding-bottom: 340px; }
 .top h1 { font-size: 20px; margin: 0; font-weight: 700; }
+.toppro { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 99px; background: var(--accent); color: var(--accent-fg, #fff); font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; position: relative; top: -2px; }
+.toppro[hidden] { display: none; }
 .statnav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .statnav b { flex: 1; text-align: center; font-family: var(--f-display); font-size: 18px; }
 .monthnote { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--accent-soft); border-radius: 12px; padding: 6px 6px 6px 14px; font-size: 13px; }
@@ -458,7 +460,8 @@ textarea { min-height: 84px; resize: vertical; font-size: 12px; font-family: ui-
 .ntgh { border-top: 0; padding: 6px 0 2px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .ntgh span { text-align: center; }
 .err { color: var(--warn); font-size: 13px; min-height: 18px; }
-#formerr { display: block; line-height: 1.35; margin: -2px 0 8px; position: relative; z-index: 1; }
+#formerr { display: block; flex: none; line-height: 1.35; margin: -2px 0 8px; position: relative; z-index: 1; }
+#bleft, #redbox, .form > .fine { flex: none; }
 #formerr:empty { margin: 0; }
 #acardfld[hidden] { display: none !important; }
 .arow .head { cursor: pointer; }
@@ -489,8 +492,11 @@ textarea { min-height: 84px; resize: vertical; font-size: 12px; font-family: ui-
 
 .day { display: flex; flex-direction: column; gap: 4px; }
 .monthsep { font-family: var(--f-display); font-size: 15px; font-weight: 700; margin: 18px 2px 4px; padding-top: 10px; border-top: 1px solid var(--line); }
+.flash { animation: flashbd 1.6s ease-out; }
+@keyframes flashbd { 0%, 60% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
 .loadwrap { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 96px; }
 .loadwrap .btn { width: 100%; }
+.empty .loadwrap { align-self: stretch; width: auto; margin: 18px -16px 96px; }
 .dayhead { display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px; }
 .dayhead span:last-child { color: var(--muted); font-size: 13px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
@@ -501,6 +507,7 @@ textarea { min-height: 84px; resize: vertical; font-size: 12px; font-family: ui-
 .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .item .t { min-width: 0; }
 .item .t b { display: block; font-weight: 600; }
+.dmtag { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-fg, #fff); background: var(--accent); border-radius: 6px; padding: 2px 6px; margin-left: 6px; vertical-align: middle; white-space: nowrap; }
 .item .t span { display: block; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
 .item .a { font-family: var(--f-display); font-weight: 700; font-size: 17px; }
 .acts { padding: 0 14px 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -675,7 +682,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
 <div class="wrap">
   <div class="top">
     <button type="button" class="burger" id="burger" data-act="mn-open" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <h1>Spendbook</h1>
+    <h1>Spendbook<span class="toppro" id="toppro" hidden>Pro</span></h1>
   </div>
   <div id="storewarn" class="notice warn" hidden>This browser is blocking storage, so new entries will not be kept. Use Backup in the menu to save a copy.</div>
 
@@ -1646,7 +1653,6 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   /* ---------- header ---------- */
   function renderHead() {
     normMonth(); var mname = cycLabel(ui.month);
-    $('mlabel').textContent = mname;
     var cm = cyc(today()); $('monthnote').hidden = ui.month === cm; $('monthnotetxt').textContent = 'Showing ' + mname; $('sumlbl').textContent = (ui.month === cm ? 'Spent this ' + cw() : 'Spent in ' + cycLabel(ui.month, true)); var tmb = document.querySelector('[data-act="thismonth"]'); if (tmb) tmb.textContent = 'This ' + cw();
     var items = monthItems(), spent = sum(items, 'expense'), inc = sum(items, 'income'), n = inc - spent;
     var counted0 = sum(items.filter(function (e) { return !isNB(e); }), 'expense');
@@ -1662,7 +1668,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         (left >= 0 ? '<b class="tnum">' + mm(left) + '</b> left' : '<b class="tnum" style="color:var(--warn)">' + mm(-left) + '</b> over') + '</span></div>' +
         (skipped > 0 ? '<div class="muted" style="margin-top:6px">' + mm(skipped) + ' not counted toward budget</div>' : '') +
         (BF !== 1 ? '<div class="fine" style="margin-top:6px">Budget scaled to ' + cycDays(ui.month) + ' days.</div>' : '');
-    } else { b = '<div class="muted">Set a ' + (cycOn() ? 'cycle' : 'monthly') + ' budget in Settings to see what is left.</div>'; }
+    } else { b = '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div class="muted" style="flex:1;min-width:0">Set a ' + (cycOn() ? 'cycle' : 'monthly') + ' budget in Settings to see what is left.</div><button type="button" class="btn ghost sm" data-act="gobudget" style="flex:none;white-space:nowrap">Set budget</button></div>'; }
     $('budgetbox').innerHTML = b;
     $('curlabel').textContent = S.cur;
   }
@@ -2149,7 +2155,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       var hasAny = S.tx.length > 0;
       el.innerHTML = '<div class="empty"><b>' + (hasAny ? 'Nothing recorded this ' + cw() : 'No entries yet') + '</b><span>' +
         (hasAny ? 'Income and expenses you add for this ' + cw() + ' will show up here.' : 'Tap Add entry to record your first expense or income. You can also take a quick tour first.') + '</span>' +
-        (hasAny ? '' : '<div class="eact"><button type="button" class="eab main" data-act="tour-start"><span class="eai"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="eat"><b>Take a guided tour</b><span>A one minute walkthrough</span></span></button></div>') + '</div>' + loadBtn;
+        ((hasAny || ui.tour >= 0) ? '' : '<div class="eact"><button type="button" class="eab main" data-act="tour-start"><span class="eai"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="eat"><b>Take a guided tour</b><span>A one minute walkthrough</span></span></button></div>') + '</div>' + loadBtn;
       return;
     }
     var groups = {}, order = [];
@@ -2176,7 +2182,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         var e = r.e, open = ui.open === e.id, a = e.acct ? acctById(e.acct) : null;
         var second = [e.note, a ? a.name : '', e.plat || '', e.auto ? 'Autopay' : '', e.refunded ? 'Refunded' : '', e.chg ? 'Charge (reduces gain)' : e.pay ? 'Payout (gain)' : e.red ? 'Redeemed ' + money(e.amt) + (e.rv !== undefined && e.rv !== null ? (gainOf(e) >= 0 ? ' · gain ' : ' · loss ') + money(Math.abs(gainOf(e))) : '') : '', isNB(e) ? 'Not in budget' : '', (e.tags || []).map(function (x) { return '#' + x; }).join(' ')].filter(Boolean).join(' · ');
         var h = '<button class="item" data-act="toggle" data-id="' + e.id + '" aria-expanded="' + open + '"><span class="dot" style="background:' + catColor(e.type, e.cat) + '"></span>' +
-          '<span class="t"><b>' + esc(e.cat) + (e.sub ? ' › ' + esc(e.sub) : '') + '</b>' + (second || e.cb ? '<span>' + esc(second) + (e.cb ? (second ? ' ' : '') + '<em class="cbtag">Cashback ' + money(e.cb.amt) + '</em>' : '') + '</span>' : '') + '</span>' +
+          '<span class="t"><b>' + esc(e.cat) + (e.sub ? ' › ' + esc(e.sub) : '') + (e.tourdemo ? ' <em class="dmtag">Dummy · tour only</em>' : '') + '</b>' + (second || e.cb ? '<span>' + esc(second) + (e.cb ? (second ? ' ' : '') + '<em class="cbtag">Cashback ' + money(e.cb.amt) + '</em>' : '') + '</span>' : '') + '</span>' +
           '<span class="a tnum ' + (isIn(e) ? 'inc' : '') + '"' + (e.refunded ? ' style="text-decoration:line-through;opacity:.55"' : '') + '>' + (isIn(e) ? '+' : '') + money(inAmt(e)) + '</span></button>';
         if (open) {
           if (ui.confirmDel === e.id) h += '<div class="acts">' + cbar('Delete this entry?', 'del-yes', 'del-no', ' data-id="' + e.id + '"') + '</div>';
@@ -2480,7 +2486,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       '<div><small>Income</small><b class="tnum inc">' + mm(yI) + '</b></div>' +
       '<div><small>Spent' + (yI > yS ? ypc(yS) : '') + '</small><b class="tnum">' + mm(yS) + '</b>' + (cbY > 0 ? '<span class="ksub cbtot">Cashback ' + mm(cbY) + '</span>' : '') + '</div>' +
       '<div><small>' + (yI - yS < 0 ? 'Overspent' : 'Saved') + (yI - yS > 0 ? ypc(yI - yS) : '') + '</small><b class="tnum" style="' + (yI - yS < 0 ? 'color:var(--warn)' : 'color:var(--good)') + '">' + mm(r2(Math.abs(yI - yS))) + '</b>' + (yV > 0 ? '<span class="ksub">before investing</span>' : '') + '</div>' +
-      (yHas ? '<div><small>Invested' + (yI - yS >= yV ? ypc(yV) : '') + '</small><b class="tnum">' + mm(yV) + '</b>' + (yG !== 0 ? '<span class="ksub" style="color:' + (yG > 0 ? 'var(--good)' : 'var(--warn)') + '">' + (yG > 0 ? 'Realised gain +' : 'Realised loss −') + mm(Math.abs(yG)) + '</span>' : '') + '</div>' : '') +
+      ('<div><small>Invested' + (yV > 0 && yI - yS >= yV ? ypc(yV) : '') + '</small><b class="tnum">' + mm(yV) + '</b>' + (yG !== 0 ? '<span class="ksub" style="color:' + (yG > 0 ? 'var(--good)' : 'var(--warn)') + '">' + (yG > 0 ? 'Realised gain +' : 'Realised loss −') + mm(Math.abs(yG)) + '</span>' : '') + '</div>') +
       '<div><small>Budget spent</small><b class="tnum">' + mm(r2(items.filter(function (e) { return e.type === 'expense' && !nbe(e); }).reduce(function (a, e) { return a + e.amt; }, 0))) + '</b></div>' +
       '<div><small>Average spent per ' + cw() + '</small><b class="tnum">' + mm(r2(avg)) + '</b></div></div></div>';
     var W = 360, H = 190, L = 40, R = 8, T = 16, B = 28, pw = W - L - R, ph = H - T - B, bw = pw / NC;
@@ -2518,7 +2524,13 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     $('ychartB').innerHTML = (tot > 0 ? b : '<div class="muted" style="margin-top:8px">No spending in ' + esc(lbl) + ' for ' + y + '.</div>') + (hasNB && !ui.yCat ? '<div class="fine">Not-in-budget categories and entries are left out.</div>' : '') + '<div style="margin-top:8px;font-size:13px">' + (tot > 0 ? dB : '') + '</div>';
     renderNB(items, 'nbpanelY'); breakdown('expense', nbFilter(items), 'ycats', 'y'); breakdown('income', items, 'yicats', 'y'); breakdown('investment', items, 'yvcats', 'y'); $('yvpanel').hidden = !items.some(function (e) { return e.type === 'investment'; });
   }
+  // Stats has its own month, so browsing it never changes what Entries shows
+  function sMon() { if (!ui.sMonth) ui.sMonth = ui.month; if (salOn()) ui.sMonth = cycPer()[perIdx(ui.sMonth)].start; return ui.sMonth; }
   function renderStats() {
+    var keep = ui.month; ui.month = sMon();
+    try { $('mlabel').textContent = cycLabel(ui.month); renderStats0(); } finally { ui.sMonth = ui.month; ui.month = keep; }
+  }
+  function renderStats0() {
     $('statseg').children[0].textContent = cwC();
     $('statseg').children[0].setAttribute('aria-pressed', String(ui.statView !== 'year')); $('statseg').children[1].setAttribute('aria-pressed', String(ui.statView === 'year'));
     $('yearview').hidden = ui.statView !== 'year'; $('monthview').hidden = ui.statView === 'year';
@@ -2575,7 +2587,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     }
     function pc(v) { return inc > 0 && v >= 0 ? ' <span class="kp">' + Math.round(v / inc * 100) + '%</span>' : ''; }
     var spSub = (cbTot > 0 ? '<span class="ksub cbtot">Cashback ' + mm(cbTot) + '</span>' : '');
-    var invGroup = hasInv ? kgroup('Investment summary',
+    var invGroup = invItems.some(function (e) { return e.red; }) ? kgroup('Investment summary',
       '<div><small>Redeemed</small><b class="tnum">' + mm(redP) + '</b>' + (redV !== redP ? '<span class="ksub">Received ' + mm(redV) + '</span>' : '') + '</div>' +
       '<div><small>Net invested</small><b class="tnum" style="' + (invNet < 0 ? 'color:var(--warn)' : '') + '">' + (invNet < 0 ? '\u2212' : '') + mm(Math.abs(invNet)) + '</b></div>') : '';
     $('kpis').innerHTML =
@@ -2583,7 +2595,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         '<div><small>Income</small><b class="tnum inc">' + mm(inc) + '</b></div>' +
         '<div><small>Spent' + (inc > spent ? pc(spent) : '') + '</small><b class="tnum">' + mm(spent) + '</b>' + spSub + '</div>' +
         '<div><small>' + (inc - spent < 0 ? 'Overspent' : 'Saved') + (inc - spent > 0 ? pc(inc - spent) : '') + '</small><b class="tnum" style="' + (inc - spent < 0 ? 'color:var(--warn)' : 'color:var(--good)') + '">' + mm(Math.abs(inc - spent)) + '</b>' + (invested > 0 ? '<span class="ksub">before investing</span>' : '') + '</div>' +
-        (hasInv ? '<div><small>Invested' + (inc - spent >= invested ? pc(invested) : '') + '</small><b class="tnum">' + mm(invested) + '</b>' + (igain !== 0 ? '<span class="ksub" style="color:' + (igain > 0 ? 'var(--good)' : 'var(--warn)') + '">' + (igain > 0 ? 'Realised gain +' : 'Realised loss \u2212') + mm(Math.abs(igain)) + '</span>' : '') + '</div>' : '') + '</div>' +
+        ('<div><small>Invested' + (invested > 0 && inc - spent >= invested ? pc(invested) : '') + '</small><b class="tnum">' + mm(invested) + '</b>' + (igain !== 0 ? '<span class="ksub" style="color:' + (igain > 0 ? 'var(--good)' : 'var(--warn)') + '">' + (igain > 0 ? 'Realised gain +' : 'Realised loss \u2212') + mm(Math.abs(igain)) + '</span>' : '') + '</div>') + '</div>' +
         '</div>' +
       kgroup('Budget summary',
         '<div><small>Spent</small><b class="tnum">' + mm(bspent) + '</b></div>' +
@@ -2919,6 +2931,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (popF) { if (!$('form').classList.contains('pop')) formShow(); } else if ($('form').classList.contains('pop')) { vkClose(); formHide(); }
     $('qfab').hidden = $('form').classList.contains('pop');
     if (st.drawer) { $('menu').hidden = false; $('burger').setAttribute('aria-expanded', 'true'); } else if (!$('menu').hidden) { $('menu').hidden = true; $('burger').setAttribute('aria-expanded', 'false'); }
+    if (!st.demo && st.tab === 'entries' && !S.tx.some(function (x) { return !x.tourdemo; })) { st = Object.assign({}, st, { demo: 1, open: 0 }); }
     if (st.demo) { tourDemo(st.demo); var dm = S.tx.filter(function (x) { return x.tourdemo; })[0]; ui.open = st.open && dm ? dm.id : null; ui.confirmDel = null; ui.repayFor = st.repay && dm ? dm.id : null; if (ui.repayFor) { ui.rp = { cat: '', sub: '', acct: '', mode: 'cat' }; ui.rpErr = ''; } renderAll(); } else if (S.tx.some(function (x) { return x.tourdemo; })) { tourDemo(false); ui.open = null; ui.repayFor = null; renderAll(); }
     if (st.qs) { if ($('qsheet').hidden) qsheetShow(); } else if (!$('qsheet').hidden) qsheetHide();
     tourClear(); box.classList.toggle('tour-top', !!st.top && !popF);
@@ -2927,8 +2940,18 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (el) el.classList.add('tour-hl');
     box.innerHTML = '<span class="tc">Step ' + (i + 1) + ' of ' + TR.length + '</span><b class="tt">' + esc(st.t) + '</b><div class="tx">' + esc(st.x) + '</div>' +
       '<div class="tb"><button type="button" class="skip" data-act="tour-end">' + (i === TR.length - 1 ? 'Close' : 'Skip tour') + '</button>' + (i > 0 ? '<button type="button" class="btn ghost sm" data-act="tour-back">Back</button>' : '') + '<button type="button" class="btn sm" data-act="' + (i === TR.length - 1 ? 'tour-end' : 'tour-next') + '">' + (i === TOUR.length - 1 ? 'Done' : 'Next') + '</button></div>';
-    box.hidden = false; document.body.style.paddingTop = st.top && !popF ? (box.offsetHeight + 8) + 'px' : ''; document.documentElement.style.setProperty('--tourh', popF ? box.offsetHeight + 'px' : '0px');
-    if (el) { var y = el.getBoundingClientRect().top + window.pageYOffset - (st.top && !popF ? box.offsetHeight + 16 : 56); if (popF) { y = 0; try { el.scrollIntoView({ block: 'start' }); } catch (er) {} } try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); } }
+    box.hidden = false; var fixedEl = false; for (var fe = el; fe && fe !== document.body; fe = fe.parentNode) { if (fe.nodeType === 1 && getComputedStyle(fe).position === 'fixed') { fixedEl = true; break; } }
+    var pushTop = st.top && !popF && !fixedEl; document.body.style.paddingTop = pushTop ? (box.offsetHeight + 8) + 'px' : ''; document.documentElement.style.setProperty('--tourh', popF ? box.offsetHeight + 'px' : '0px');
+    if (el && !fixedEl) { var y = el.getBoundingClientRect().top + window.pageYOffset - (pushTop ? box.offsetHeight + 16 : 56); if (popF) { y = 0; try { el.scrollIntoView({ block: 'start' }); } catch (er) {} } try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); } }
+    if (popF && el) { var tfit = function () {
+      if (ui.tour !== i) return;
+      box.classList.remove('tour-top'); var r = el.getBoundingClientRect(), bb = box.getBoundingClientRect();
+      if (r.bottom > bb.top - 6 && r.top < bb.bottom) {
+        box.classList.add('tour-top'); bb = box.getBoundingClientRect();
+        var need = bb.bottom + 10 - r.top;
+        if (need > 0) { for (var sp = el.parentNode; sp && sp !== document.body; sp = sp.parentNode) { if (sp.scrollHeight > sp.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(sp).overflowY)) { sp.scrollTop = Math.max(0, sp.scrollTop - need); break; } } }
+      }
+    }; tfit(); setTimeout(tfit, 150); setTimeout(tfit, 450); }
   }
   function tourEnd() { if (!$('menu').hidden) { $('menu').hidden = true; $('burger').setAttribute('aria-expanded', 'false'); } if (S.tx.some(function (x) { return x.tourdemo; })) { tourDemo(false); ui.open = null; ui.repayFor = null; } if (!$('qsheet').hidden) qsheetHide(); if ($('form').classList.contains('pop')) { vkClose(); formHide(); } document.documentElement.style.removeProperty('--tourh'); ui.tour = -1; TOURSET = null; ui.sumOpen = defSum(); applySum(); renderAll(); document.body.style.paddingTop = ''; tourClear(); document.body.classList.remove('touring'); if ($('tour')) $('tour').hidden = true; }
   var TSZ = { small: 0.92, normal: 1, large: 1.12 };
@@ -3124,6 +3147,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (a === 'statview') { ui.statView = t.dataset.v; ui.yMon = null; renderStats(); return; }
     if (a === 'ymon') { var yi = Number(t.dataset.i); ui.yMon = ui.yMon === yi ? null : yi; renderYear(); return; }
     if ((a === 'prev' || a === 'next') && ui.tab === 'stats' && ui.statView === 'year') { ui.year += a === 'next' ? 1 : -1; ui.yMon = null; renderStats(); return; }
+    if ((a === 'prev' || a === 'next') && ui.tab === 'stats') { ui.sMonth = a === 'next' ? cycNext(sMon()) : cycPrev(sMon()); renderStats(); return; }
     if (a === 'prev' || a === 'next') {
       ui.month = a === 'next' ? cycNext(ui.month) : cycPrev(ui.month); ui.open = null; ui.confirmDel = null; renderAll();
     } else if (a === 'type') { if (ui.type !== t.dataset.v) { ui.type = t.dataset.v; ui.sel = ''; ui.sub = ''; ui.plat = ''; ui.adding = null; renderChips(); renderAcctSelect(); } }
@@ -3476,6 +3500,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       $('an').value = ''; $('ab').value = ''; $('alim').value = ''; $('agr').value = ''; ui.aBD = ''; $('accterr').textContent = ''; ui.aKind = 'bank'; save(); renderAll();
     } else if (a === 'xfclear') { ui.xq = ''; ui.xAcct = ''; ui.xDF = ''; ui.xDT = ''; ui.xShow = 5; $('xq').value = ''; $('xfdf').value = ''; $('xfdt').value = ''; renderXfer();
     } else if (a === 'xmore') { ui.xShow = (ui.xShow || 5) + 10; renderXfer();
+    } else if (a === 'gobudget') { var stb = document.querySelector('[data-tab="settings"]'); if (stb) stb.click(); setTimeout(function () { var bp = $('budgetpanel'); if (bp) { try { bp.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (er) { bp.scrollIntoView(); } bp.classList.add('flash'); setTimeout(function () { bp.classList.remove('flash'); }, 1600); } }, 60);
     } else if (a === 'goadd') { var ap = $('addacct'); if (ap) { try { ap.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) { ap.scrollIntoView(); } }
     } else if (a === 'acct-toggle') { ui.acctOpen[id] = !ui.acctOpen[id]; renderAccounts();
     } else if (a === 'pb-open') { var pc = acctById(id); ui.pb = { id: id, from: '', amt: pc ? String(pbMode(pc).amt) : '' }; ui.renameAcct = null; ui.acctDel = null; renderAccounts();
@@ -4378,7 +4403,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   }
   window.SBClosePad = function () { vkClose(); };
   window.SB = { getTab: function () { return ui.tab; }, setTab: function (n) { ui.tab = n; renderTabs(); renderAll(); window.scrollTo(0, 0); } };
-  function syncPro() { var a = $('mnprosec'), b = document.querySelector('.mnitem[data-v=pro]'); if (a) a.hidden = !GATED; if (b) b.hidden = !GATED; document.body.classList.toggle('ispro', isPro()); }
+  function syncPro() { var a = $('mnprosec'), b = document.querySelector('.mnitem[data-v=pro]'); if (a) a.hidden = !GATED; if (b) b.hidden = !GATED; if ($('toppro')) $('toppro').hidden = !(GATED && S.pro === true); document.body.classList.toggle('ispro', isPro()); }
   function renderAll() {
     syncPro();
     if (!ui.sumTouched && !(ui.tour >= 0) && ui.sumOpen !== defSum()) { ui.sumOpen = defSum(); applySum(); }
@@ -4760,5 +4785,6 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     document.getElementById('exitleave').addEventListener('click', function () { leaving = true; document.getElementById('exitbox').hidden = true; try { history.back(); } catch (er) {} });
   })();
 </script>
+
 
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body></html>
