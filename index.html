@@ -90,7 +90,6 @@ body.touring .wrap { padding-bottom: 300px; }
 body.touring .form.pop .tour-hl { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 12px; position: relative; z-index: 3; box-shadow: 0 0 0 7px var(--accent-soft), 0 0 0 100vmax rgba(10,25,20,.42); animation: tourpulse 1.5s ease-in-out infinite; }
 @keyframes tourpulse { 0%, 100% { outline-color: var(--accent); } 50% { outline-color: rgba(15,107,92,.35); } }
 @media (prefers-reduced-motion: reduce) { body.touring .form.pop .tour-hl { animation: none; } }
-body.touring .form.pop::after { content: ''; flex: 0 0 calc(var(--tourh, 0px) + 24px); }
 body.touring .form.pop .tour-hl { scroll-margin-top: 70px; }
 html { background: var(--bg); }
 .sum, .form, .panel, .card, .fpanel { box-shadow: var(--shadow); }
@@ -153,6 +152,11 @@ button { cursor: pointer; }
 .mpp { display: flex; flex-direction: column; gap: 12px; } .mpp[hidden] { display: none; }
 body.padopen .mpbody { padding-bottom: 440px; } body.kbopen .mpbody { padding-bottom: 340px; }
 .top h1 { font-size: 20px; margin: 0; font-weight: 700; }
+.linkbtn { background: none; border: 0; color: var(--accent); font: inherit; font-size: 13px; text-decoration: underline; padding: 10px 4px; cursor: pointer; display: block; margin: 0 auto; }
+.linkbtn[hidden] { display: none; }
+.coderow { display: flex; gap: 8px; margin-top: 6px; }
+.coderow input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .08em; }
+#pro-coderow[hidden] { display: none; }
 .toppro { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 99px; background: var(--accent); color: var(--accent-fg, #fff); font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; position: relative; top: -2px; }
 .toppro[hidden] { display: none; }
 .statnav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -212,6 +216,85 @@ body.padopen .mpbody { padding-bottom: 440px; } body.kbopen .mpbody { padding-bo
 #rvgl { font-weight: 600; margin-left: 6px; }
 #rvgl.gain { color: var(--good); }
 #rvgl.loss { color: var(--warn); }
+.triptag { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .02em; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 1px 6px; margin: 2px 0; vertical-align: middle; white-space: nowrap; display: inline-block; }
+.triprow { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; margin: 4px 0; cursor: pointer; }
+.tripic { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); flex: none; }
+.triptx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.triptx b { font-size: 14px; }
+.triptx small { font-size: 11px; color: var(--muted); }
+.swt { appearance: none; -webkit-appearance: none; flex: none; width: 46px; height: 26px; border-radius: 999px; background: var(--line); position: relative; cursor: pointer; transition: background .15s; margin: 0; border: 0; }
+.swt::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .15s; }
+.swt:checked { background: var(--accent); }
+.swt:checked::after { transform: translateX(20px); }
+.tcard { display: flex; flex-direction: column; gap: 10px; width: 100%; text-align: left; padding: 14px; margin: 10px 0 0; border: 1px solid var(--line); border-radius: 14px; background: var(--panel, transparent); color: inherit; font: inherit; cursor: pointer; }
+.tcard.act { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.tcard.end { opacity: .8; }
+.tcrow { display: flex; align-items: center; gap: 10px; }
+.tcamt { justify-content: space-between; align-items: baseline; }
+.tamt { font-size: 18px; flex: none; }
+.tcard small { font-size: 11px; color: var(--muted); }
+.tcard small.tover { color: var(--bad, #c0392b); font-weight: 600; }
+.tcard .pbar { display: block; height: 6px; }
+.tpill { flex: none; font-size: 10px; font-weight: 700; letter-spacing: .03em; padding: 3px 8px; border-radius: 999px; background: var(--line); color: var(--muted); }
+.tpill.s0 { background: var(--accent); color: #fff; }
+.tpill.s1 { background: var(--accent-soft); color: var(--accent); }
+.tadd { display: block; width: 100%; margin-top: 12px; padding: 13px; border: 1.5px dashed var(--accent); border-radius: 14px; background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.tsec { margin: 14px 0 2px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tdhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.tdsub { display: block; font-size: 11px; color: var(--muted); }
+.tdamt { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-top: 14px; }
+.tdr { text-align: right; }
+.tbig { font-size: 28px; font-weight: 700; line-height: 1.1; }
+.tbig2 { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.tbig2.tover { color: var(--bad, #c0392b); }
+.tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tstat { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; gap: 2px; }
+.tstat small { font-size: 11px; color: var(--muted); }
+.tstat b { font-size: 15px; }
+#tripbody > section.panel { margin-bottom: 16px; }
+.trbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 12px; }
+.trb { padding: 13px; border-radius: 14px; border: 1.5px solid var(--line); background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.trb.pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+.trb.outl { border-color: var(--accent); color: var(--accent); }
+.trb.redo { border-color: #d9534f; color: #e5645f; }
+.trb.red { background: #d9534f; border-color: #d9534f; color: #fff; }
+.trb.back { display: block; width: 100%; }
+.panel.tdel { border-color: #d9534f; }
+.panel.tdel h2 { color: #e5645f; }
+.trb.addx { display: block; width: 100%; margin: 0 0 12px; border-style: dashed; border-color: var(--accent); color: var(--accent); }
+.trb:disabled { opacity: .45; cursor: default; }
+.tpick { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 4px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.tpk { flex: none; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--muted); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #fff; }
+.tpick.on .tpk { background: var(--accent); border-color: var(--accent); }
+.tcard[data-man] { touch-action: pan-y; }
+.thint { color: var(--accent) !important; font-size: 10px !important; }
+.tinfo { margin-top: 8px; line-height: 1.5; color: var(--muted); }
+.panel.tconf { border-color: var(--accent); }
+.tsw { position: relative; margin: 10px 0 0; border-radius: 14px; overflow: hidden; }
+.tsw .tcard { margin: 0; position: relative; background: var(--surface); touch-action: pan-y; will-change: transform; }
+.tbg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; color: #fff; font-weight: 700; font-size: 14px; opacity: var(--sp, 0); border-radius: 14px; }
+.tsw[data-s="1"] .tbg { background: var(--accent); }
+.tsw[data-s="0"] .tbg { background: #d9534f; }
+.tsw[data-s="2"] .tbg { background: var(--accent); }
+.tsw[data-s="2"] .tbr { visibility: hidden; }
+.tltb { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+.tltb th { text-align: left; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 6px 6px 8px; border-bottom: 1px solid var(--line); }
+.tltb td { padding: 10px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tltb tr:last-child td { border-bottom: 0; }
+.tltb td small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+.tltb th:first-child, .tltb td:first-child { width: 26px; color: var(--muted); }
+.tltb th:last-child, .tltb td:last-child { text-align: right; width: 40px; }
+.tlnow { color: var(--accent); }
+.tbl, .tbr { display: inline-flex; align-items: center; gap: 8px; transition: transform .15s; }
+.tsw[data-s="1"] .tbr, .tsw[data-s="0"] .tbl { visibility: hidden; }
+.tsw.ready .tbl, .tsw.ready .tbr { transform: scale(1.18); }
+.card { position: relative; }
+.swbg { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; color: #fff; font-weight: 700; font-size: 13px; opacity: var(--sp, 0); z-index: 0; }
+.swbg[data-dir="r"] { background: #d9534f; }
+.swbg[data-dir="l"] { background: var(--accent); }
+.swbg[data-dir="r"] .swr, .swbg[data-dir="l"] .swl { visibility: hidden; }
+.swl, .swr { display: inline-flex; align-items: center; gap: 6px; transition: transform .15s; }
+.swbg.ready .swl, .swbg.ready .swr { transform: scale(1.18); }
 .cbtag { font-style: normal; font-weight: 600; color: var(--good); background: var(--accent-soft); border-radius: 6px; padding: 1px 6px; font-size: 11px; white-space: nowrap; }
 .sumpill { flex: none; border: 1px solid var(--line); background: var(--bg); border-radius: 99px; padding: 4px 12px; min-height: 32px; font-size: 12px; color: var(--muted); }
 .sumpill[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--fg); font-weight: 600; }
@@ -257,6 +340,7 @@ body.padopen .mpbody { padding-bottom: 440px; } body.kbopen .mpbody { padding-bo
 .form:not(.pop):not(.inl) { display: none; }
 #qpop:empty { display: none; }
 .form.pop #qpop { margin-top: auto; }
+body:has(#pad:not([hidden])) .form.pop, body:has(#kb:not([hidden])) .form.pop { top: calc(12px + env(safe-area-inset-top, 0px)); }
 #qpop > .qchip.add { display: flex; width: fit-content; margin-inline: auto; }
 .qtab:empty { display: none; }
 .qtab { display: flex; justify-content: center; margin-top: -16px; position: relative; }
@@ -266,7 +350,7 @@ body.padopen .mpbody { padding-bottom: 440px; } body.kbopen .mpbody { padding-bo
 .form.inl .fxbtn { display: none; }
 .form.inl .fhead { display: none; }
 .form.inl.editing .fhead { display: flex; }
-.form.pop { position: fixed; z-index: 7; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); height: min(610px, calc(100% - 24px)); max-width: 520px; margin: 0 auto; overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+.form.pop { position: fixed; z-index: 7; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); top: max(calc(12px + env(safe-area-inset-top, 0px)), calc((100% - min(610px, calc(100% - 24px))) / 2)); height: min(610px, calc(100% - 24px)); max-width: 520px; margin: 0 auto; overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
 body:has(#pad:not([hidden])) .form.pop::after, body:has(#kb:not([hidden])) .form.pop::after { content: ''; flex: 0 0 300px; }
 .fscrim { position: fixed; inset: 0; z-index: 6; background: rgba(0,0,0,.5); }
 .fscrim[hidden] { display: none; }
@@ -460,6 +544,8 @@ textarea { min-height: 84px; resize: vertical; font-size: 12px; font-family: ui-
 .ntgh { border-top: 0; padding: 6px 0 2px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .ntgh span { text-align: center; }
 .err { color: var(--warn); font-size: 13px; min-height: 18px; }
+input.dup { border-color: var(--warn) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--warn) 35%, transparent); }
+.dupmsg { color: var(--warn); font-size: 13px; margin: 4px 2px 0; }
 #formerr { display: block; flex: none; line-height: 1.35; margin: -2px 0 8px; position: relative; z-index: 1; }
 #bleft, #redbox, .form > .fine { flex: none; }
 #formerr:empty { margin: 0; }
@@ -745,6 +831,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         <div class="fld"><label class="flabel" for="note">Note</label><input id="note" type="text" readonly inputmode="none" autocomplete="off" placeholder="Optional" aria-label="Note" maxlength="80"></div>
         <div class="fld"><label class="flabel" for="date">Date</label><input id="date" type="date" aria-label="Date"></div>
       </div>
+      <label class="triprow" id="tripwrap" hidden><span class="tripic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4m0 1h12l-2 4 2 4H4"/></svg></span><span class="triptx"><b id="triplbl">Trip</b><small id="tripsub"></small></span><input type="checkbox" id="tripchk" class="swt" role="switch" checked aria-label="Part of this trip"></label>
       <div class="fld" id="tagwrap" hidden><span class="flabel">Tags</span><div class="tagchips" id="tagchips"></div></div>
       <label class="chk" id="nbwrap"><input type="checkbox" id="nb"> Don't count this toward budget <span class="protag">Pro</span></label>
       <div id="pfowrap" hidden>
@@ -776,6 +863,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
           <div class="fld"><span class="flabel">Category</span><div class="dd right" id="fcatdd"></div></div>
         </div>
         <div class="fld"><span class="flabel">Tag</span><div class="dd" id="ftagdd"></div></div>
+        <div class="fld" id="ftripwrap" hidden><span class="flabel">Trip</span><div class="dd" id="ftripdd"></div></div>
         <div class="fields">
           <div class="fld"><label class="flabel" for="fmin">Min amount</label><input id="fmin" type="text" data-vk="num" placeholder="0" maxlength="12" aria-label="Minimum amount"></div>
           <div class="fld"><label class="flabel" for="fmax">Max amount</label><input id="fmax" type="text" data-vk="num" placeholder="Any" maxlength="12" aria-label="Maximum amount"></div>
@@ -1038,6 +1126,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   <nav class="mndrawer" aria-label="Menu"><div class="mnh"><b>Spendbook</b><span class="mnver" id="mnver"></span></div>
     <span class="mnsec" id="mnprosec">Pro</span>
     <button type="button" class="mnitem" data-act="mn-item" data-v="pro"><svg class="mic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Spendbook Pro</button>
+    <span class="mnsec">Additional features</span>
+    <button type="button" class="mnitem" data-act="mn-item" data-v="trips"><svg class="mic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4m0 1h12l-2 4 2 4H4"/></svg><span>Trips</span></button>
     <span class="mnsec">Your data</span>
     <button type="button" class="mnitem" data-act="mn-item" data-v="backup"><svg class="mic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg><span>Backup and restore</span></button>
     <button type="button" class="mnitem" data-act="mn-item" data-v="reports"><svg class="mic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Export reports</span><span class="protag">Pro</span></button>
@@ -1095,13 +1185,18 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     <div class="mpp" id="mp-pro" hidden>
       <div class="prohero"><div class="prostar"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.4l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.9z"/></svg></div>
         <div class="prot"><b>Spendbook Pro</b><span>No limits. Export your reports.</span></div><span class="prochip" id="pro-st"></span></div>
-      <section class="panel"><h2>What Pro gives you</h2><ul class="prolist"><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Unlimited accounts, categories and tags</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Unlimited Quick adds and autopay rules</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Export reports to Excel, CSV and PDF</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Salary day cycles</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Paid for others</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Leave entries out of the budget</li></ul>
+      <section class="panel"><h2>What Pro gives you</h2><ul class="prolist"><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Unlimited trips, and trip spending kept out of your budget</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Unlimited accounts, categories and tags</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Unlimited Quick adds and autopay rules</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Export reports to Excel, CSV and PDF</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Salary day cycles</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Paid for others</li><li><span class="pk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Leave entries out of the budget</li></ul>
         <div class="fine">Backup and restore are always free.</div></section>
       <section class="panel"><h2>Your plan</h2><div id="pro-use"></div></section>
       <button type="button" class="btn probuy" id="pro-buy" data-act="pro-buy">Upgrade to Pro</button>
+      <div class="fine" id="pro-once" hidden>One time payment. No subscription. It stays with your Google account.</div>
+      <button type="button" class="btn ghost" id="pro-restore" data-act="pro-restore" hidden>Restore purchase</button>
+      <button type="button" class="linkbtn" id="pro-codeopen" data-act="pro-codeopen" hidden>Have a code?</button>
+      <div id="pro-coderow" hidden><div class="fine">Enter a code you were given to unlock Pro.</div><div class="coderow"><input type="text" id="pro-code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code" aria-label="Pro code"><button type="button" class="btn" data-act="pro-codego">Apply</button></div><div class="err" id="pro-codeerr" role="alert"></div></div>
       <button type="button" class="btn probuy" id="pro-tour" data-act="pro-tour" hidden>Take the Pro features tour</button>
       <label class="chk" id="pro-test" hidden><input type="checkbox" id="pro-tog"> Pro on, for testing only</label>
     </div>
+    <div class="mpp" id="mp-trips" hidden><div id="tripbody"></div></div>
     <div class="mpp" id="mp-data" hidden>
     <section class="panel">
       <h2>Data</h2>
@@ -1132,6 +1227,9 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         <div class="fld" id="ph-timerow" hidden><label class="flabel" for="ph-time">Remind me at</label><input id="ph-time" type="time" value="20:00" aria-label="Reminder time"></div>
         <label class="chk"><input type="checkbox" id="ph-budget"> Budget alerts at 80% and when over</label>
         <div class="fine" id="ph-note"></div>
+        <div class="fine">Phone reminders are set up whenever you open Spendbook. Daily reminders are planned 30 days ahead, so open the app at least once a month to keep them coming. Autopay entries are added, and budget alerts are sent, when you open the app.</div>
+        <div class="fine" id="ph-status" hidden></div>
+        <button class="btn ghost" type="button" data-act="ph-test" id="ph-testbtn" hidden>Send a test notification</button>
       </section>
     </div>
     <div class="mpp" id="mp-help" hidden>
@@ -1290,7 +1388,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   var KEY = 'spendbook.v1';
   function cat(n, subs) { return { n: n, subs: subs || [], budget: 0 }; }
   var S = {
-    tx: [], accts: [], xf: [], auto: [], quick: [], plats: ['Amazon', 'Uber'], iplats: ['Trading App'], isrc: ['Employer'], tags: ['trip'], rpresets: [], tagsA: [], tagsInForm: false, tagsD: [], tagsHide: [], invAdjC: {}, invAdjPC: {}, budget: 0, cur: '₹', curCode: 'INR',
+    tx: [], accts: [], xf: [], auto: [], quick: [], trips: [], plats: ['Amazon', 'Uber'], iplats: ['Trading App'], isrc: ['Employer'], tags: ['trip'], rpresets: [], tagsA: [], tagsInForm: false, tagsD: [], tagsHide: [], invAdjC: {}, invAdjPC: {}, budget: 0, cur: '₹', curCode: 'INR',
     cats: {
       expense: [cat('Food'), cat('Bills'), cat('Shopping'), cat('Other')],
       income: [cat('Salary'), cat('Other')],
@@ -1299,17 +1397,19 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   };
   var FACTORY = JSON.stringify(S);
   var DEF = { cats: { expense: [], income: [], investment: [] }, subs: {}, plats: [], iplats: [], isrc: [] }; /* nothing is exempt: starter items count toward limits */
-  var LIM = { acct: 3, cat: 15, sub: 15, tag: 3, quick: 3, plat: 3, src: 3, iplat: 3, auto: 2 };
-  var LNAME = { acct: 'accounts', cat: 'categories', sub: 'subcategories', tag: 'tags', quick: 'Quick adds', plat: 'Paid to items', src: 'income sources', iplat: 'platforms', auto: 'autopay rules' };
+  var LIM = { acct: 3, cat: 12, sub: 12, tag: 3, quick: 3, plat: 3, src: 3, iplat: 3, auto: 2, trip: 1 };
+  var LNAME = { acct: 'accounts', cat: 'categories', sub: 'subcategories', tag: 'tags', quick: 'Quick adds', plat: 'Paid to items', src: 'income sources', iplat: 'platforms', auto: 'autopay rules', trip: 'trip' };
   var ART_GATES = false; /*ARTIFACT_ONLY: set to false in the GitHub build*/
   var GATED = (function () { try { return ART_GATES || !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) || localStorage.getItem('spendbook.gates') === '1'; } catch (e) { return false; } })();
-  function isPro() { return GATED ? S.pro === true : true; }
+  function revOn() { try { return localStorage.getItem('spendbook.rev') === '1'; } catch (e) { return false; } }
+  function isPro() { return GATED ? (S.pro === true || revOn()) : true; }
   function limCount(k) {
     var n = 0;
     if (k === 'acct') return S.accts.filter(function (x) { return !x.dum; }).length;
     if (k === 'tag') return S.tags.length;
     if (k === 'quick') return S.quick.length;
     if (k === 'auto') return S.auto.length;
+    if (k === 'trip') return S.trips.length;
     if (k === 'plat') return S.plats.filter(function (x) { return DEF.plats.indexOf(x) < 0; }).length;
     if (k === 'src') return S.isrc.filter(function (x) { return DEF.isrc.indexOf(x) < 0; }).length;
     if (k === 'iplat') return S.iplats.filter(function (x) { return DEF.iplats.indexOf(x) < 0; }).length;
@@ -1324,21 +1424,81 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   function platLim(pk) { return pk === 'i' ? 'iplat' : pk === 'n' ? 'src' : 'plat'; }
   function limShow(k) {
     $('limtitle').textContent = k !== 'export' && !LIM[k] ? 'Pro feature' : k === 'export' ? 'Pro feature' : 'Free plan limit';
-    var PROF = { export: 'Report export', nb: 'Leaving entries out of the budget', pfo: 'Paid for others', cyc: 'The salary day budget cycle' };
+    var PROF = { export: 'Report export', nb: 'Leaving entries out of the budget', tnb: 'Keeping trip spending out of the budget', pfo: 'Paid for others', cyc: 'The salary day budget cycle' };
     $('limtxt').textContent = PROF[k] ? PROF[k] + ' is part of Spendbook Pro. Backup and restore stay free.' : 'The free plan has up to ' + LIM[k] + ' ' + LNAME[k] + '. Upgrade to Pro for no limits.';
     $('limbox').hidden = false;
   }
+  function dupFlag(inp) {
+    if (!inp) return;
+    var box = inp.parentNode, old = box && box.parentNode ? box.parentNode.querySelectorAll('.dupmsg') : [];
+    Array.prototype.forEach.call(old, function (n) { n.remove(); });
+    inp.classList.add('dup');
+    var m = document.createElement('div'); m.className = 'dupmsg'; m.textContent = 'Already in the list. Enter a different name.';
+    if (box && box.parentNode) box.parentNode.insertBefore(m, box.nextSibling);
+    setTimeout(function () { inp.classList.remove('dup'); if (m.parentNode) m.remove(); }, 3500);
+    try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {}
+  }
   function limHit(k) { if (isPro() || limCount(k) < LIM[k]) return false; limShow(k); return true; }
-  function startUpgrade() { if (window.SBBilling && typeof window.SBBilling.buy === 'function') { window.SBBilling.buy(); return; } showToast('Upgrade is available in the Play Store app.'); }
+  var billBusy = false;
+  function proSet(v, msg) { if (S.pro === v) return; S.pro = v; save(); renderAll(); if (msg) showToast(msg); }
+  function startUpgrade() {
+    if (!(window.SBBilling && typeof window.SBBilling.buy === 'function')) { showToast('Upgrade is available in the Play Store app.'); return; }
+    if (billBusy) return; billBusy = true; renderPro();
+    window.SBBilling.buy().then(function (r) {
+      billBusy = false;
+      if (r && r.ok) { ui.proAt = Date.now(); proSet(true, 'Pro unlocked. Thank you!'); }
+      else if (r && r.pending) showToast('Your payment is pending. Pro unlocks when it completes.');
+      else if (r && r.cancelled) { /* closed the payment sheet */ }
+      else showToast(r && r.unavailable ? 'Purchase is not available yet.' : 'Could not complete the purchase. Please try again.');
+      renderPro();
+    }).catch(function () { billBusy = false; showToast('Could not complete the purchase. Please try again.'); renderPro(); });
+  }
+  /* Google Play is the source of truth for Pro on the Android app: unlock when bought, lock if refunded */
+  function billCheck(manual) {
+    if (!(window.SBBilling && typeof window.SBBilling.check === 'function')) return;
+    if (billBusy && !manual) return;
+    if (manual) { billBusy = true; renderPro(); }
+    window.SBBilling.check().then(function (r) {
+      billBusy = false;
+      if (!r || r.error) { if (manual) showToast('Could not reach Google Play. Check your internet and try again.'); }
+      else if (r.owned) proSet(true, manual ? 'Pro restored. Thank you!' : '');
+      else if (S.pro === true && Date.now() - (ui.proAt || 0) < 120000) { /* just bought, Google may not list it yet */ }
+      else if (S.pro === true) proSet(false, 'No Pro purchase was found on this Google account, so Pro is off.');
+      else if (manual) showToast('No Pro purchase found on this Google account.');
+      renderPro();
+    }).catch(function () { billBusy = false; renderPro(); });
+  }
+  /* Reviewer code: lets Google Play reviewers open Pro without paying. Only a hash of the code is kept in the app. */
+  var REV_HASH = '8dcdfe106b7b527f1763a4f6dc25d12d699f6612608d7fb9fa01a46305d0e3cf';
+  function sha256hex(t) {
+    if (!(window.crypto && window.crypto.subtle && window.TextEncoder)) return Promise.resolve('');
+    return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }).catch(function () { return ''; });
+  }
+  function applyCode() {
+    var el = $('pro-code'), v = (el.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!v) { $('pro-codeerr').textContent = 'Enter your code.'; return; }
+    sha256hex(v).then(function (h) {
+      if (h && h === REV_HASH) { try { localStorage.setItem('spendbook.rev', '1'); } catch (e) {} el.value = ''; $('pro-codeerr').textContent = ''; ui.codeOpen = false; renderAll(); renderPro(); showToast('Pro unlocked with your code.'); }
+      else $('pro-codeerr').textContent = 'That code did not work.';
+    });
+  }
+  function billPrice() {
+    if (!(window.SBBilling && typeof window.SBBilling.price === 'function') || ui.proPrice !== undefined) return;
+    ui.proPrice = ''; window.SBBilling.price().then(function (p) { ui.proPrice = p || ''; renderPro(); });
+  }
   function renderPro() {
     syncPro();
-    var p = isPro(), rows = [['acct', 'Accounts'], ['cat', 'Categories'], ['sub', 'Subcategories'], ['tag', 'Tags'], ['quick', 'Quick adds'], ['plat', 'Paid to'], ['src', 'Income sources'], ['iplat', 'Platforms'], ['auto', 'Autopay rules']];
+    var p = isPro(), rows = [['acct', 'Accounts'], ['cat', 'Categories'], ['sub', 'Subcategories'], ['tag', 'Tags'], ['quick', 'Quick adds'], ['plat', 'Paid to'], ['src', 'Income sources'], ['iplat', 'Platforms'], ['auto', 'Autopay rules'], ['trip', 'Trips']];
     $('pro-st').textContent = p ? 'ACTIVE' : 'FREE PLAN';
     $('pro-use').innerHTML = rows.map(function (r) {
       var n = limCount(r[0]), m = LIM[r[0]], full = !p && n >= m;
       return '<div class="prow"><div class="ph"><b>' + r[1] + '</b><span>' + (p ? n + ' used, unlimited' : n + ' of ' + m) + '</span></div>' + (p ? '' : '<div class="pbar"><i' + (full ? ' class="full"' : '') + ' style="width:' + Math.min(100, Math.round(n / m * 100)) + '%"></i></div>') + '</div>';
-    }).join('') + ['Report export', 'Not counted toward budget', 'Paid for others', 'Salary day cycle'].map(function (t) { return '<div class="prow"><div class="ph"><b>' + t + '</b><span class="pbadge' + (p ? '' : ' off') + '">' + (p ? 'Included' : 'Pro only') + '</span></div></div>'; }).join('');
+    }).join('') + ['Report export', 'Not counted toward budget', 'Trips kept out of budget', 'Paid for others', 'Salary day cycle'].map(function (t) { return '<div class="prow"><div class="ph"><b>' + t + '</b><span class="pbadge' + (p ? '' : ' off') + '">' + (p ? 'Included' : 'Pro only') + '</span></div></div>'; }).join('');
+    var bill = !!(window.SBBilling && window.SBBilling.buy);
     $('pro-buy').hidden = p; $('pro-tour').hidden = !p;
+    if (bill) { billPrice(); $('pro-buy').textContent = billBusy ? 'Please wait' : 'Unlock Pro' + (ui.proPrice ? ' for ' + ui.proPrice : ''); $('pro-buy').disabled = billBusy; }
+    $('pro-codeopen').hidden = !bill || p || !!ui.codeOpen; $('pro-coderow').hidden = !bill || p || !ui.codeOpen;
+    $('pro-restore').hidden = !bill || p; $('pro-restore').disabled = billBusy; $('pro-once').hidden = !bill || p;
     var web = !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
     $('pro-test').hidden = !web; $('pro-tog').checked = p;
   }
@@ -1451,6 +1611,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   function dstr(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function today() { return dstr(new Date()); }
   function parseD(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  var ICO_FLAG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4m0 1h12l-2 4 2 4H4"/></svg>';
   var ICO_PEN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
   var ICO_ARC = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>';
   var ICO_UNARC = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></svg>';
@@ -1466,7 +1627,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   var ICO_RET = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>';
   var ICO_CHK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var ICO_REC = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8a8 8 0 0 0-14.5-2.5L4 7"/><path d="M4 3v4h4"/><path d="M4 16a8 8 0 0 0 14.5 2.5L20 17"/><path d="M20 21v-4h-4"/></svg>';
-  function rb(act, attrs, label, kind, sm, lab, grp) { if (lab && (grp === 'a' ? labAOn() : labOn())) return '<button type="button" class="rbl" data-act="' + act + '"' + (attrs || '') + ' aria-label="' + esc(label) + '"><span class="rb">' + rb('', '', '', kind).replace(/^<button[^>]*>|<\/button>$/g, '') + '</span><small>' + esc(lab) + '</small></button>'; return '<button type="button" class="rb' + (sm ? ' sm' : '') + '" data-act="' + act + '"' + (attrs || '') + ' aria-label="' + esc(label) + '">' + (kind === 'pen' ? ICO_PEN : kind === 'ret' ? ICO_RET : kind === 'eye' ? ICO_EYE : kind === 'eyeoff' ? ICO_EYEOFF : kind === 'up' ? ICO_UP : kind === 'down' ? ICO_DOWN : kind === 'star' ? ICO_STAR : kind === 'starf' ? ICO_STARF : kind === 'ref' ? ICO_REF : kind === 'cb' ? ICO_CB : kind === 'arc' ? ICO_ARC : kind === 'unarc' ? ICO_UNARC : kind === 'chk' ? ICO_CHK : kind === 'rec' ? ICO_REC : '\u00D7') + '</button>'; }
+  function rb(act, attrs, label, kind, sm, lab, grp) { if (lab && (grp === 'a' ? labAOn() : labOn())) return '<button type="button" class="rbl" data-act="' + act + '"' + (attrs || '') + ' aria-label="' + esc(label) + '"><span class="rb">' + rb('', '', '', kind).replace(/^<button[^>]*>|<\/button>$/g, '') + '</span><small>' + esc(lab) + '</small></button>'; return '<button type="button" class="rb' + (sm ? ' sm' : '') + '" data-act="' + act + '"' + (attrs || '') + ' aria-label="' + esc(label) + '">' + (kind === 'pen' ? ICO_PEN : kind === 'flag' ? ICO_FLAG : kind === 'ret' ? ICO_RET : kind === 'eye' ? ICO_EYE : kind === 'eyeoff' ? ICO_EYEOFF : kind === 'up' ? ICO_UP : kind === 'down' ? ICO_DOWN : kind === 'star' ? ICO_STAR : kind === 'starf' ? ICO_STARF : kind === 'ref' ? ICO_REF : kind === 'cb' ? ICO_CB : kind === 'arc' ? ICO_ARC : kind === 'unarc' ? ICO_UNARC : kind === 'chk' ? ICO_CHK : kind === 'rec' ? ICO_REC : '\u00D7') + '</button>'; }
   function cbar(text, yesAct, noAct, attrs) { return '<div class="cbar"><span class="ct">' + text + '</span><button type="button" class="pb yes" data-act="' + yesAct + '"' + (attrs || '') + '>Yes</button><button type="button" class="pb" data-act="' + noAct + '">No</button></div>'; }
   function rbar(label, input, saveAct, noAct, attrs, err) { return '<div class="cbar rn">' + (label ? '<span class="ct">' + label + '</span>' : '') + input + '<button type="button" class="pb yes" data-act="' + saveAct + '"' + (attrs || '') + '>Save</button><button type="button" class="pb" data-act="' + noAct + '">Cancel</button></div>' + (err ? '<div class="err">' + esc(err) + '</div>' : ''); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1579,6 +1740,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       if (Array.isArray(o.xf)) S.xf = o.xf;
       if (Array.isArray(o.auto)) S.auto = o.auto.filter(function (r) { return r && r.id && r.acct && r.amt > 0 && r.day >= 1 && r.day <= 31 && r.next; });
       if (Array.isArray(o.quick)) S.quick = o.quick;
+      if (Array.isArray(o.trips)) S.trips = o.trips.filter(function (t) { return t && t.id && t.name && t.start && t.end && t.end >= t.start; });
       if (o.pro === true) S.pro = true;
       if (Array.isArray(o.plats)) { var oldD = 'GPay,PhonePe,Paytm,Cash,Card,Net banking'; var op = o.plats.map(String); if (op.join(',') !== oldD) S.plats = op; }
       if (Array.isArray(o.iplats)) S.iplats = o.iplats.map(String);
@@ -1606,7 +1768,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   }
   function save() {
     cycCache = null;
-    try { localStorage.setItem(KEY, JSON.stringify({ pro: S.pro === true, tx: S.tx.filter(function (x) { return !x.tourdemo; }), accts: S.accts, xf: S.xf, auto: S.auto, quick: S.quick, plats: S.plats, iplats: S.iplats, isrc: S.isrc, tags: S.tags, rpresets: S.rpresets, tagsA: S.tagsA, tagsInForm: S.tagsInForm, tagsD: S.tagsD, tagsHide: S.tagsHide, invAdjC: S.invAdjC, invAdjPC: S.invAdjPC, budget: S.budget, bsrc: S.bsrc, bpct: S.bpct, bauto: S.bauto, bat: S.bat, cycle: S.cycle, cur: S.cur, curCode: S.curCode, cats: S.cats })); $('storewarn').hidden = true; }
+    try { schedSoon(); budgetAlert(); } catch (er) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ pro: S.pro === true, tx: S.tx.filter(function (x) { return !x.tourdemo; }), accts: S.accts, xf: S.xf, auto: S.auto, quick: S.quick, trips: S.trips, plats: S.plats, iplats: S.iplats, isrc: S.isrc, tags: S.tags, rpresets: S.rpresets, tagsA: S.tagsA, tagsInForm: S.tagsInForm, tagsD: S.tagsD, tagsHide: S.tagsHide, invAdjC: S.invAdjC, invAdjPC: S.invAdjPC, budget: S.budget, bsrc: S.bsrc, bpct: S.bpct, bauto: S.bauto, bat: S.bat, cycle: S.cycle, cur: S.cur, curCode: S.curCode, cats: S.cats })); $('storewarn').hidden = true; }
     catch (e) { $('storewarn').hidden = false; }
   }
   function probe() { try { localStorage.setItem('spendbook.probe', '1'); localStorage.removeItem('spendbook.probe'); } catch (e) { $('storewarn').hidden = false; } }
@@ -1651,7 +1814,9 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   function net(arr) { return sum(arr, 'income') - sum(arr, 'expense'); }
 
   /* ---------- header ---------- */
+  function activeTrip() { return S.trips.filter(function (t) { return tState(t) === 0; })[0] || null; }
   function renderHead() {
+    var at = activeTrip(); if (ui.sumTrip && !at) ui.sumTrip = false; applyFilter();
     normMonth(); var mname = cycLabel(ui.month);
     var cm = cyc(today()); $('monthnote').hidden = ui.month === cm; $('monthnotetxt').textContent = 'Showing ' + mname; $('sumlbl').textContent = (ui.month === cm ? 'Spent this ' + cw() : 'Spent in ' + cycLabel(ui.month, true)); var tmb = document.querySelector('[data-act="thismonth"]'); if (tmb) tmb.textContent = 'This ' + cw();
     var items = monthItems(), spent = sum(items, 'expense'), inc = sum(items, 'income'), n = inc - spent;
@@ -1669,6 +1834,13 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         (skipped > 0 ? '<div class="muted" style="margin-top:6px">' + mm(skipped) + ' not counted toward budget</div>' : '') +
         (BF !== 1 ? '<div class="fine" style="margin-top:6px">Budget scaled to ' + cycDays(ui.month) + ' days.</div>' : '');
     } else { b = '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div class="muted" style="flex:1;min-width:0">Set a ' + (cycOn() ? 'cycle' : 'monthly') + ' budget in Settings to see what is left.</div><button type="button" class="btn ghost sm" data-act="gobudget" style="flex:none;white-space:nowrap">Set budget</button></div>'; }
+    if (ui.sumTrip && at) {
+      var tx = tripEntries(at), ttot = r2(tx.reduce(function (a2, e) { return a2 + e.amt; }, 0)), tdn = at.man ? tripDays(at) : Math.min(tripDays(at), Math.round((parseD(today()) - parseD(at.start)) / 86400000) + 1), tav = tdn ? r2(ttot / tdn) : 0;
+      $('sumlbl').textContent = 'Spent on ' + at.name; $('mtotal').innerHTML = mm(ttot);
+      $('inout').innerHTML = '<span>Day <b class="tnum">' + tdn + '</b></span><span>Daily average <b class="tnum">' + mm(tav) + '</b></span>';
+      if (at.budget > 0) { var tl = r2(at.budget - ttot); b = '<div class="bar ' + (tl < 0 ? 'over' : '') + '"><i style="width:' + Math.min(100, ttot / at.budget * 100).toFixed(1) + '%"></i></div><div class="row-split" style="margin-top:8px"><span>Trip budget <b class="tnum">' + mm(at.budget) + '</b></span><span>' + (tl >= 0 ? '<b class="tnum">' + mm(tl) + '</b> left' : '<b class="tnum" style="color:var(--warn)">' + mm(-tl) + '</b> over') + '</span></div>'; }
+      else b = '<div class="muted">No budget set for this trip.</div>';
+    }
     $('budgetbox').innerHTML = b;
     $('curlabel').textContent = S.cur;
   }
@@ -1752,6 +1924,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     $('t-investment').setAttribute('aria-pressed', String(ui.type === 'investment'));
     if (!ui.editing) $('submitbtn').textContent = 'Add';
     $('nbwrap').hidden = ui.type !== 'expense';
+    renderTripSel();
     if (ui.type !== 'investment') { $('red').checked = false; $('pay').checked = false; $('chg').checked = false; }
     if (ui.type !== 'investment' || ui.editing) $('hid').checked = false;
     $('invopts').hidden = ui.type !== 'investment'
@@ -1890,6 +2063,193 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   function platWord() { return ui.type === 'investment' ? 'Platform' : ui.type === 'income' ? 'Income source' : 'Paid to'; }
   function pkOf(el) { var k = el.dataset.k; return k === 'i' || k === 'n' ? k : ''; }
   function pkType(k) { return k === 'i' ? 'investment' : k === 'n' ? 'income' : 'expense'; }
+
+  /* ---- Trips ---- */
+  var trSwFired = false;
+  (function () {
+    var sw = null;
+    function paint(dx) {
+      var ad = Math.abs(dx), tx = Math.sign(dx) * Math.min(150, ad * 0.85), ready = ad > 80;
+      sw.card.style.transition = 'none'; sw.card.style.transform = 'translateX(' + tx + 'px)';
+      sw.wrap.setAttribute('data-dir', dx > 0 ? 'r' : 'l'); sw.wrap.style.setProperty('--sp', Math.min(1, ad / 80).toFixed(2)); sw.wrap.classList.toggle('ready', ready);
+    }
+    function reset(anim) {
+      if (!sw) return;
+      var w = sw.wrap, c = sw.card; sw = null;
+      c.style.transition = anim ? 'transform .28s cubic-bezier(.2,.8,.2,1)' : 'none'; c.style.transform = '';
+      setTimeout(function () { w.classList.remove('ready'); w.style.removeProperty('--sp'); w.removeAttribute('data-dir'); c.style.transition = ''; }, anim ? 300 : 0);
+    }
+    document.addEventListener('pointerdown', function (ev) {
+      var w = ev.target.closest ? ev.target.closest('#tripbody .tsw') : null;
+      if (!w || (ev.pointerType === 'mouse' && ev.button !== 0)) { sw = null; return; }
+      sw = { wrap: w, card: w.querySelector('.tcard'), x: ev.clientX, y: ev.clientY, go: false, id: w.querySelector('.tcard').dataset.id, s: Number(w.dataset.s), rd: false };
+    });
+    document.addEventListener('pointermove', function (ev) {
+      if (!sw) return;
+      var dx = ev.clientX - sw.x, dy = ev.clientY - sw.y;
+      if (!sw.go) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { reset(false); return; } if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) sw.go = true; else return; }
+      if (((sw.s === 1 || sw.s === 2) && dx < 0) || (sw.s === 0 && dx > 0)) dx = dx * 0.15;
+      paint(dx);
+    });
+    document.addEventListener('pointerup', function (ev) {
+      if (!sw) return;
+      var dx = ev.clientX - sw.x, dy = ev.clientY - sw.y, id = sw.id, go = sw.go, s0 = sw.s;
+      reset(true);
+      if (go && Math.abs(dy) < 40) {
+        if ((s0 === 1 || s0 === 2) && dx > 80) { trSwFired = true; setTimeout(function () { trSwFired = false; }, 400); tripConfirm(id, s0 === 2 ? 'restart' : 'start'); }
+        else if (s0 === 0 && dx < -80) { trSwFired = true; setTimeout(function () { trSwFired = false; }, 400); tripConfirm(id, 'end'); }
+        else if (Math.abs(dx) > 12) { trSwFired = true; setTimeout(function () { trSwFired = false; }, 400); }
+      }
+    });
+    document.addEventListener('pointercancel', function () { reset(true); });
+  })();
+  function tripById(id) { return S.trips.filter(function (t) { return t.id === id; })[0]; }
+  function tlTime(ts) { try { return new Date(ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+  function tLog(t) { if (!t.man) return []; if (Array.isArray(t.log)) return t.log.filter(function (x) { return x && x.s; }); if (t.st === 'running') return [{ s: t.start }]; if (t.st === 'ended') return [{ s: t.start, e: t.end }]; return []; }
+  function tState(t) { var td = today(); if (t.st === 'ended') return 2; if (t.man) return t.st === 'running' ? 0 : t.st === 'ended' ? 2 : 1; return td > t.end ? 2 : td >= t.start ? 0 : 1; }
+  function inWin(t, d) { if (t.man) return tLog(t).some(function (x) { return x.e ? (d >= x.s && d <= x.e && d < today()) : d >= x.s; }); if (t.st === 'ended') return d >= t.start && d <= t.end && d < today(); if (t.man) return t.st === 'running' ? d >= t.start : false; return d >= t.start && d <= t.end; }
+  function tripFor(d) { var best = null; S.trips.forEach(function (t) { if (inWin(t, d) && (!best || t.start > best.start)) best = t; }); return best ? best.id : ''; }
+  function tSub(t) { var s = tState(t); if (t.man && s === 1) return 'Starts when you start it'; if (t.man && s === 0) { var lg = tLog(t); return (lg.length > 1 ? 'Restarted ' : 'Started ') + fmtDM(lg.length ? lg[lg.length - 1].s : t.start) + ' · Day ' + tripDays(t); } var n = tripDays(t); return fmtDM(t.start) + ' to ' + fmtDM(t.end) + ' · ' + n + (n === 1 ? ' day' : ' days'); }
+  function tOverlap(a, b, ignore) {
+    var hit = null;
+    S.trips.forEach(function (o) {
+      if (hit || o.id === ignore || tState(o) === 2) return;
+      var r = o.man ? (o.st === 'running' ? [o.start, '9999-12-31'] : null) : [o.start, o.end];
+      if (r && a <= r[1] && b >= r[0]) hit = o;
+    });
+    return hit;
+  }
+  function tCanRe(t) { return t.man ? tState(t) === 2 : !!(t.st === 'ended' && t.oend && today() <= t.oend); }
+  function tBlock(t, k) { var a = tActiveOther(t.id); if (a || k === 'end') return a; return t.man ? null : tOverlap(today(), k === 'restart' && t.oend ? t.oend : t.end, t.id); }
+  function tActiveOther(id) { return S.trips.filter(function (o) { return o.id !== id && tState(o) === 0; })[0]; }
+  function tripConfirm(id, k) { var tt0 = tripById(id), ao = k !== 'end' && tt0 ? tBlock(tt0, k) : null; ui.trConf = ao ? { id: id, k: 'block', other: ao.id } : { id: id, k: k }; renderTrips(); var b = $('tconfbox'); if (b) b.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  function tConfHtml() {
+    var c = ui.trConf, t = c && tripById(c.id); if (!t) return '';
+    if (c.k === 'block') { var o = tripById(c.other); return '<section class="panel tconf" id="tconfbox"><h2>Another trip is in progress</h2><div style="font-size:14px;margin:6px 0">' + esc(t.name) + '</div><div class="fine" style="font-size:11px;color:var(--muted)">Only one trip can be active at a time. ' + (o && tState(o) === 1 ? 'Starting now would overlap "' + esc(o.name) + '". Change its dates first.' : 'End ' + (o ? '"' + esc(o.name) + '"' : 'the active trip') + ' first, then start this one.') + '</div><div class="trbtns" style="grid-template-columns:1fr"><button type="button" class="trb pri" data-act="tr-conf-no">OK</button></div></section>'; }
+    var rs = c.k === 'restart', st = c.k === 'start' || rs;
+    return '<section class="panel tconf" id="tconfbox"><h2>' + (rs ? 'Restart this trip?' : st ? (t.man ? 'Start this trip?' : 'Start this trip early?') : (t.man ? 'End this trip?' : 'End this trip early?')) + '</h2><div style="font-size:14px;margin:6px 0">' + esc(t.name) + '</div><div class="fine" style="font-size:11px;color:var(--muted)">' + (rs && !t.man ? 'It runs again from today until its end date, ' + esc(fmtDM(t.oend)) + '. New expenses are added to it again.' : rs ? 'It runs again from today. New expenses are added to it until you end it, and this goes in the trip log.' : st && !t.man ? 'The trip begins today instead of ' + esc(fmtDM(t.start)) + '. Expenses from today are added to it.' : st ? 'From today, new expenses are added to this trip automatically until you end it.' : 'New expenses will no longer be added. Today becomes the last day of the trip.') + '</div><div class="trbtns"><button type="button" class="trb" data-act="tr-conf-no">' + (st ? 'Not now' : 'Keep running') + '</button><button type="button" class="trb ' + (st ? 'pri' : 'red') + '" data-act="tr-conf-yes">' + (rs ? 'Yes, restart' : st ? 'Yes, start' : 'Yes, end') + '</button></div></section>';
+  }
+  function tripEntries(t) { return S.tx.filter(function (e) { return e.trip === t.id && e.type === 'expense' && !e.hid && !e.refunded; }); }
+  function tripDays(t) { if (t.man) { var L0 = tLog(t), n0 = 0; L0.forEach(function (x) { n0 += Math.max(1, Math.round((parseD(x.e || today()) - parseD(x.s)) / 86400000) + 1); }); return n0; } if (t.man && t.st !== 'ended') return t.st === 'running' ? Math.max(1, Math.round((parseD(today()) - parseD(t.start)) / 86400000) + 1) : 0; return Math.round((parseD(t.end) - parseD(t.start)) / 86400000) + 1; }
+  function tripSync(t) { S.tx.forEach(function (e) { if (e.trip !== t.id) return; if (t.nb) { if (!e.nb) { e.nb = true; e.tnb = true; } } else if (e.tnb) { e.nb = false; delete e.tnb; } }); }
+  function tripClean(keepOut) { var ids = {}; S.trips.forEach(function (t) { ids[t.id] = 1; }); S.tx.forEach(function (e) { if (e.trip && !ids[e.trip]) { delete e.trip; if (e.tnb) { if (!keepOut) e.nb = false; delete e.tnb; } } }); }
+  function renderTripSel() {
+    var w = $('tripwrap'); if (!w) return;
+    var cand = ui.type === 'expense' ? tripFor($('date').value || today()) : '', prev = ui.trip || '';
+    w.hidden = !cand;
+    if (!cand) { ui.trip = ''; return; }
+    ui.trip = ui.tripOff ? '' : cand; $('tripchk').checked = !!ui.trip;
+    var tc = tripById(cand); $('triplbl').textContent = tc.name; $('tripsub').textContent = (ui.trip ? 'Added to this trip' : 'Not in this trip') + ' · ' + fmtDM(tc.start) + ' to ' + fmtDM(tc.end);
+    if (ui.trip !== prev) $('nb').checked = !!(ui.trip && tc.nb);
+  }
+  function tripAssign(e, tid) {
+    var t = tid ? tripById(tid) : null;
+    if (t) { e.trip = t.id; if (t.nb && !e.nb) { e.nb = true; e.tnb = true; } else if (!t.nb && e.tnb) { e.nb = false; delete e.tnb; } }
+    else { delete e.trip; if (e.tnb) { e.nb = false; delete e.tnb; } }
+  }
+  function tripApply(rec) {
+    renderTripSel();
+    if (rec.type !== 'expense') { delete rec.trip; delete rec.tnb; return; }
+    var t = ui.trip ? tripById(ui.trip) : null;
+    if (t) { rec.trip = t.id; if (t.nb && rec.nb) rec.tnb = true; else delete rec.tnb; } else { delete rec.trip; delete rec.tnb; }
+  }
+  function renderTrips() {
+    var h = '', tf = ui.tf;
+    if (ui.tv === 'form') {
+      h += '<section class="panel"><h2>' + (tf.id ? 'Edit trip' : 'New trip') + '</h2>' +
+        '<div class="set"><label for="tr-name">Name</label><input id="tr-name" type="text" maxlength="24" placeholder="e.g. Goa trip" value="' + esc(tf.name) + '"></div>' +
+        '<div class="set"><div class="invhead"><span class="flabel">How does it start?</span><button type="button" class="infoic" data-act="tr-info" aria-label="About the start options">i</button></div><div class="tagchips"><button type="button" class="tagc" data-act="tr-man" data-v="0" aria-pressed="' + !tf.man + '">By dates</button><button type="button" class="tagc" data-act="tr-man" data-v="1" aria-pressed="' + !!tf.man + '">Manually</button></div>' +
+        (ui.tfInfo ? '<div class="fine tinfo"><b>By dates.</b> The trip starts and ends on its own on the dates you choose. Expenses dated in that window join it.<br><b>Manually.</b> You pick no dates. Swipe the trip right to start it and left to end it, or use the Start and End buttons. Expenses join it while it is running.</div>' : '') + '</div>' +
+        (tf.man ? '' : '<div class="fields"><div class="fld"><label class="flabel" for="tr-start">Starts</label><input id="tr-start" type="date" value="' + esc(tf.start) + '"></div>' +
+        '<div class="fld"><label class="flabel" for="tr-end">Ends</label><input id="tr-end" type="date" value="' + esc(tf.end) + '"></div></div>') +
+        '<div class="set"><label for="tr-bud">Trip budget (optional)</label><input id="tr-bud" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="12" placeholder="0" value="' + esc(tf.budget) + '"></div>' +
+        '<label class="chk" style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="tr-nb"' + (tf.nb ? ' checked' : '') + '><span>Keep trip spending out of my monthly budget <span class="protag">Pro</span><br><span class="fine" style="font-size:10px;color:var(--muted)">Trip entries are still saved and shown in your history.</span></span></label>' +
+        '<div class="fine" id="tr-err" style="color:var(--bad,#c0392b)" hidden></div>' +
+        '<div class="btns"><button type="button" class="btn" data-act="tr-save">Save trip</button><button type="button" class="btn ghost" data-act="tr-back">Cancel</button></div></section>';
+    } else if (ui.tv === 'pick' && tripById(ui.tid)) {
+      var pt = tripById(ui.tid), c0 = parseD(pt.start).getTime() - 30 * 86400000, c1 = parseD(pt.end).getTime() + 30 * 86400000;
+      var cands = S.tx.filter(function (e) { if (e.type !== 'expense' || e.trip || e.refunded || e.hid || e.adj || e.tourdemo) return false; if (ui.trPF === 'near') { var dd = parseD(e.date).getTime(); return dd >= c0 && dd <= c1; } return true; }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+      var more = cands.length > 80; cands = cands.slice(0, 80);
+      var nsel = Object.keys(ui.trSel).length;
+      h += '<section class="panel"><h2>Add to ' + esc(pt.name) + '</h2><div class="fine" style="font-size:11px;color:var(--muted)">Tick the expenses to include. Their dates stay as they are.</div>' +
+        '<div class="tagchips" style="margin:10px 0"><button type="button" class="tagc" data-act="tr-pf" data-v="near" aria-pressed="' + (ui.trPF === 'near') + '">Near trip dates</button><button type="button" class="tagc" data-act="tr-pf" data-v="all" aria-pressed="' + (ui.trPF === 'all') + '">All expenses</button></div>' +
+        (cands.length ? cands.map(function (e) { var on = !!ui.trSel[e.id]; return '<button type="button" class="tpick' + (on ? ' on' : '') + '" data-act="tr-sel" data-id="' + e.id + '"><span class="tpk">' + (on ? '&#10003;' : '') + '</span><span class="triptx"><b>' + esc(e.cat) + (e.sub ? ' · ' + esc(e.sub) : '') + '</b><small>' + esc(fmtD(e.date)) + (e.note ? ' · ' + esc(e.note) : '') + '</small></span><b>' + mm(e.amt) + '</b></button>'; }).join('') : '<div class="fine" style="color:var(--muted);margin:8px 0">No expenses found. Try All expenses.</div>') +
+        (more ? '<div class="fine" style="font-size:10px;color:var(--muted)">Showing the latest 80.</div>' : '') + '</section>' +
+        '<div class="trbtns"><button type="button" class="trb" data-act="tr-open" data-id="' + esc(pt.id) + '">Cancel</button><button type="button" class="trb pri" data-act="tr-add"' + (nsel ? '' : ' disabled') + '>' + (nsel ? 'Add ' + nsel : 'Add') + '</button></div>';
+    } else if (ui.tv === 'detail' && tripById(ui.tid)) {
+      var t = tripById(ui.tid), ex = tripEntries(t), tot = r2(ex.reduce(function (a, e) { return a + e.amt; }, 0)), td = today();
+      var st = tState(t), started = st !== 1, over = st === 2, days = tripDays(t), elapsed, remDays;
+      if (t.man && st === 0) { elapsed = days; remDays = 0; }
+      else if (t.man && st === 1) { elapsed = 0; remDays = 0; }
+      else { elapsed = !started ? 0 : Math.min(days, Math.round((parseD(td) - parseD(t.start)) / 86400000) + 1); remDays = over ? 0 : started ? Math.max(1, days - elapsed + 1) : days; }
+      var outT = r2(ex.filter(function (e) { return e.date < t.start || (!(t.man && st === 0) && e.date > t.end); }).reduce(function (a, e) { return a + e.amt; }, 0)), avg = elapsed ? r2((tot - outT) / elapsed) : 0, pct = t.budget > 0 ? Math.min(100, Math.round(tot / t.budget * 100)) : 0, rem = r2(t.budget - tot);
+      var sub = (over ? 'Ended' : started ? (t.man ? 'Day ' + elapsed : 'Day ' + elapsed + ' of ' + days) : (t.man ? 'Not started' : 'Starts ' + fmtDM(t.start)));
+      var perDay = (!over && rem > 0 && remDays > 0 && t.budget > 0) ? mm(r2(rem / remDays)) : '';
+      function stat(l, v) { return '<div class="tstat"><small>' + l + '</small><b>' + v + '</b></div>'; }
+      h += '<section class="panel"><div class="tdhead"><div><h2 style="margin:0">' + esc(t.name) + '</h2><small class="tdsub">' + esc(tSub(t)) + '</small></div><span class="tpill s' + st + '">' + ['Active', 'Upcoming', 'Ended'][st] + '</span></div>' +
+        '<div class="tdamt"><div><div class="tbig">' + mm(tot) + '</div><small class="tdsub">spent' + (t.budget > 0 ? ' of ' + mm(t.budget) : '') + '</small></div>' +
+        (t.budget > 0 ? '<div class="tdr"><div class="tbig2' + (rem < 0 ? ' tover' : '') + '">' + (rem >= 0 ? mm(rem) : mm(-rem)) + '</div><small class="tdsub">' + (rem >= 0 ? 'left' : 'over budget') + '</small></div>' : '') + '</div>' +
+        (t.budget > 0 ? '<div class="pbar" style="margin:12px 0"><i style="width:' + pct + '%;' + (rem < 0 ? 'background:var(--bad,#c0392b)' : '') + '"></i></div>' : '') +
+        '<div class="tgrid">' + stat('Daily average', elapsed ? mm(avg) : '-') + stat(perDay ? 'Left per day' : 'Progress', perDay || sub) + '</div>' +
+        (outT > 0 ? '<div class="fine" style="font-size:11px;color:var(--muted);margin-top:10px">Includes ' + mm(outT) + ' dated outside the trip. Not part of the daily average.</div>' : '') + '<div class="fine" style="font-size:10px;color:var(--muted);margin-top:10px">' + (t.nb ? 'Not counted in your monthly budget.' : 'Counted in your monthly budget.') + '</div></section>';
+      var cats = {}; ex.forEach(function (e) { cats[e.cat] = (cats[e.cat] || 0) + e.amt; });
+      var ck = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; });
+      h += '<section class="panel"><h2>By category</h2>' + (ck.length ? ck.map(function (c) { var w = tot > 0 ? Math.max(3, Math.round(cats[c] / tot * 100)) : 0; return '<div style="margin:8px 0"><div style="display:flex;justify-content:space-between"><span>' + esc(c) + '</span><b>' + mm(r2(cats[c])) + '</b></div><div class="pbar"><i style="width:' + w + '%;background:' + catColor('expense', c) + '"></i></div></div>'; }).join('') : '<div class="fine" style="color:var(--muted)">No trip spending yet. ' + (t.man ? (st === 1 ? 'Expenses are added once you start the trip.' : 'New expenses are added to this trip automatically.') : 'New expenses dated ' + esc(fmtDM(t.start)) + ' to ' + esc(fmtDM(t.end)) + ' are added to this trip automatically.') + '</div>') + '</section>';
+      var tlg = tLog(t); if (t.man && tlg.length) h += '<section class="panel"><h2>Trip log</h2><table class="tltb"><thead><tr><th>#</th><th>Started</th><th>Ended</th><th>Days</th></tr></thead><tbody>' + tlg.map(function (x, i) { var n = Math.max(1, Math.round((parseD(x.e || today()) - parseD(x.s)) / 86400000) + 1); return { i: i, h: '<tr><td>' + (i + 1) + '</td><td><b>' + esc(fmtDM(x.s)) + '</b>' + (x.ts ? '<small>' + esc(tlTime(x.ts)) + '</small>' : '') + '</td><td>' + (x.e ? '<b>' + esc(fmtDM(x.e)) + '</b>' + (x.te ? '<small>' + esc(tlTime(x.te)) + '</small>' : '') : '<b class="tlnow">Running</b>') + '</td><td>' + n + '</td></tr>' }; }).reverse().map(function (o) { return o.h; }).join('') + '</tbody></table></section>';
+      if (ui.trConf && ui.trConf.id === t.id) h += tConfHtml();
+      else if (st === 1) h += '<button type="button" class="trb pri" style="display:block;width:100%;margin-bottom:12px" data-act="tr-conf-start" data-id="' + esc(t.id) + '">' + (t.man ? 'Start trip' : 'Start early') + '</button>';
+      else if (st === 2 && tCanRe(t)) h += '<button type="button" class="trb pri" style="display:block;width:100%;margin-bottom:12px" data-act="tr-conf-restart" data-id="' + esc(t.id) + '">Restart trip</button>';
+      else if (st === 0) h += '<button type="button" class="trb red" style="display:block;width:100%;margin-bottom:12px" data-act="tr-conf-end" data-id="' + esc(t.id) + '">End trip</button>';
+      if (ui.trDel === t.id) {
+        var nOut = S.tx.filter(function (e) { return e.trip === t.id && e.tnb; }).length;
+        h += '<section class="panel tdel" id="tdelbox"><h2>Delete this trip?</h2><div style="font-size:14px;margin:6px 0">' + esc(t.name) + '</div><div class="fine" style="font-size:11px;color:var(--muted)">Your expenses stay in your history. They just stop being part of this trip.</div>' +
+          (nOut > 0 ? '<label class="chk" style="margin:12px 0 4px"><input type="checkbox" id="tr-delbud" checked> <span>Count the ' + nOut + (nOut === 1 ? ' expense' : ' expenses') + ' that were left out of my monthly budget in it again</span></label>' : '') +
+          '<div class="trbtns"><button type="button" class="trb" data-act="tr-del-no">Keep trip</button><button type="button" class="trb red" data-act="tr-del-yes" data-id="' + esc(t.id) + '">Yes, delete</button></div></section>';
+      } else {
+        h += '<div class="trbtns"><button type="button" class="trb outl" data-act="tr-edit" data-id="' + esc(t.id) + '">Edit</button><button type="button" class="trb redo" data-act="tr-del" data-id="' + esc(t.id) + '">Delete</button></div><button type="button" class="trb back" data-act="tr-back">Back to trips</button>';
+      }
+    } else {
+      h += '<section class="panel"><h2>Your trips</h2><div class="fine" style="font-size:11px;color:var(--muted);margin-bottom:8px">Track a trip or a few days of spending on its own. Expenses on those dates join it automatically.</div>';
+      if (!S.trips.length) h += '<div class="fine" style="color:var(--muted)">No trips yet.</div>';
+      var tstat = tState;
+      h += tConfHtml();
+      [['Active', 0], ['Upcoming', 1], ['Ended', 2]].forEach(function (g) {
+        var L = S.trips.filter(function (t) { return tstat(t) === g[1]; }).sort(function (a, b) { return g[1] === 2 ? (a.start < b.start ? 1 : -1) : (a.start < b.start ? -1 : 1); });
+        if (!L.length) return;
+        h += '<div class="tsec">' + g[0] + '</div>';
+        L.forEach(function (t) {
+          var tot = r2(tripEntries(t).reduce(function (a, e) { return a + e.amt; }, 0)), si = g[1], dn = tripDays(t), hint = t.man ? (si === 1 ? 'Swipe right to start' : si === 0 ? 'Swipe left to end' : 'Swipe right to restart') : (si === 1 ? 'Swipe right to start early' : si === 0 ? 'Swipe left to end early' : tCanRe(t) ? 'Swipe right to restart' : '');
+          var sws = t.man || si !== 2 || tCanRe(t);
+          h += (sws ? '<div class="tsw" data-s="' + si + '"><div class="tbg"><span class="tbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg>' + (si === 2 ? 'Restart' : t.man ? 'Start' : 'Start early') + '</span><span class="tbr">' + (t.man ? 'End' : 'End early') + '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></span></div>' : '') + '<button type="button" class="tcard' + (si === 0 ? ' act' : si === 2 ? ' end' : '') + '"' + (t.man ? ' data-man="' + si + '"' : '') + ' data-act="tr-open" data-id="' + esc(t.id) + '">' +
+            '<span class="tcrow"><span class="tripic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4m0 1h12l-2 4 2 4H4"/></svg></span><span class="triptx"><b>' + esc(t.name) + '</b><small>' + esc(tSub(t)) + '</small>' + (hint ? '<small class="thint">' + hint + '</small>' : '') + '</span><b class="tamt">' + mm(tot) + '</b></span></button>' + (sws ? '</div>' : '');
+        });
+      });
+      h += '<div class="btns" style="margin-top:14px"><button type="button" class="btn" data-act="tr-new">Add a trip</button></div></section>';
+    }
+    $('tripbody').innerHTML = h;
+  }
+  function tripRead() { var tf = ui.tf; if (!$('tr-name')) return; tf.name = $('tr-name').value.trim(); if ($('tr-start')) { tf.start = $('tr-start').value; tf.end = $('tr-end').value; } tf.budget = $('tr-bud').value.trim(); tf.nb = $('tr-nb').checked; }
+  function tripSave() {
+    var tf = ui.tf; tripRead(); tf.budget = $('tr-bud').value.trim(); tf.nb = $('tr-nb').checked && (isPro() || !!(tf.id && (tripById(tf.id) || {}).nb));
+    var er = $('tr-err'), msg = '';
+    if (!tf.name) msg = 'Give the trip a name.'; else if (!tf.man && (!tf.start || !tf.end)) msg = 'Pick start and end dates.'; else if (!tf.man && tf.end < tf.start) msg = 'The end date is before the start date.';
+    else if (S.trips.some(function (x) { return x.id !== tf.id && x.name.toLowerCase() === tf.name.toLowerCase(); })) msg = 'You already have a trip with this name.';
+    if (!msg && !tf.man) { var ov = tOverlap(tf.start, tf.end, tf.id); if (ov) msg = ov.man ? '"' + ov.name + '" is running. Pick dates after you end it.' : 'These dates overlap "' + ov.name + '" (' + fmtDM(ov.start) + ' to ' + fmtDM(ov.end) + '). Only one trip can be active at a time.'; }
+    if (msg) { er.textContent = msg; er.hidden = false; return; }
+    var bud = parseFloat(tf.budget), t; bud = bud > 0 ? r2(bud) : 0;
+    if (tf.id) {
+      t = tripById(tf.id); t.name = tf.name; t.budget = bud; t.nb = tf.nb;
+      if (tf.man && !t.man) { var s0 = tState(t); t.man = true; t.st = s0 === 0 ? 'running' : s0 === 2 ? 'ended' : 'planned'; }
+      else if (!tf.man && t.man) { t.start = tf.start; t.end = tf.end; delete t.man; delete t.st; delete t.log; delete t.oend; }
+      else if (!tf.man) { t.start = tf.start; t.end = tf.end; delete t.st; delete t.oend; }
+    } else {
+      if (limHit('trip')) return;
+      t = { id: 't' + Date.now().toString(36), name: tf.name, start: tf.man ? today() : tf.start, end: tf.man ? today() : tf.end, budget: bud, nb: tf.nb };
+      if (tf.man) { t.man = true; t.st = 'planned'; }
+      S.trips.push(t);
+    }
+    tripSync(t); save(); ui.tv = 'detail'; ui.tid = t.id; renderTrips(); renderAll();
+  }
   function renderAcctSelect() {
     var has = S.accts.length > 0;
     var acctOff = ui.type === 'investment' && !ui.editing && $('hid').checked;
@@ -1921,7 +2281,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     $('form').classList.toggle('inl', !p); $('form').classList.remove('pop'); $('fscrim').hidden = true; $('addfab').hidden = !p; formSync(); if (typeof renderQuick === 'function') renderQuick();
   }
   function formShow() {
-    formSync(); renderLast();
+    renderTripSel(); formSync(); renderLast();
     if (!popOn()) { window.scrollTo({ top: 0 }); return; }
     $('form').classList.add('pop'); $('fscrim').hidden = false; $('addfab').hidden = true; $('form').scrollTop = 0;
   }
@@ -1932,15 +2292,34 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   function snapPre() { if (!ui.editing && !ui.qEditing && !ui.foundFor) ui.pre = { type: ui.type, sel: ui.sel, sub: ui.sub, acct: ui.acct, plat: ui.plat, tags: (ui.tags || []).slice() }; }
   function restorePre() { var p = ui.pre; ui.pre = null; if (!p) return; ui.type = p.type; ui.sel = p.sel; ui.sub = p.sub; ui.acct = p.acct; ui.plat = p.plat; ui.tags = p.tags; renderChips(); renderAcctSelect(); formSync(); }
   function resetForm() {
-    ui.qErr = ''; ui.editing = null; ui.adding = null; $('nb').checked = false; $('red').checked = false; $('pay').checked = false; $('hid').checked = false; $('chg').checked = false; $('rv').value = ''; $('amt').value = ''; $('note').value = ''; $('date').value = today(); ui.sub = ''; ui.plat = ''; ui.tags = S.tagsInForm ? S.tags.filter(function (x) { return S.tagsD.indexOf(x) >= 0 && S.tagsA.indexOf(x) < 0 && S.tagsHide.indexOf(x) < 0; }) : []; $('pfo').checked = false; $('pfoamt').value = ''; ui.pfoManual = false; ui.pfoSub = ''; ui.pfoAdding = false;
+    ui.qErr = ''; ui.editing = null; ui.adding = null; $('nb').checked = false; $('red').checked = false; $('pay').checked = false; $('hid').checked = false; $('chg').checked = false; $('rv').value = ''; $('amt').value = ''; $('note').value = ''; $('date').value = today(); ui.tripOff = false; ui.trip = ''; ui.sub = ''; ui.plat = ''; ui.tags = S.tagsInForm ? S.tags.filter(function (x) { return S.tagsD.indexOf(x) >= 0 && S.tagsA.indexOf(x) < 0 && S.tagsHide.indexOf(x) < 0; }) : []; $('pfo').checked = false; $('pfoamt').value = ''; ui.pfoManual = false; ui.pfoSub = ''; ui.pfoAdding = false;
     ui.foundFor = null; $('date').removeAttribute('max'); $('foundnote').hidden = true; $('formtitle').textContent = 'Add entry';
      $('cancelbtn').hidden = true; formErrHome(); $('formerr').textContent = '';
     renderChips(); renderAcctSelect(); formSync();
   }
   (function () {
     var sw = null, swFired = false;
+    var TRASH = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+    var COPY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
     function swEls() { return sw.ak ? [].slice.call(sw.el.children) : [sw.el]; }
-    function swReset() { if (sw && sw.el) { swEls().forEach(function (e) { e.style.transform = ''; e.style.transition = ''; }); } sw = null; }
+    function swOpen() {
+      if (sw.ak || sw.ov) return;
+      var it = sw.el, card = it.parentNode, ov = document.createElement('div');
+      ov.className = 'swbg'; var ir = it.getBoundingClientRect(), cr = card.getBoundingClientRect(); ov.style.top = (ir.top - cr.top - card.clientTop) + 'px'; ov.style.height = Math.max(0, Math.floor(ir.height) - 1) + 'px';
+      ov.innerHTML = '<span class="swl">' + TRASH + 'Delete</span><span class="swr">Duplicate' + COPY + '</span>';
+      card.appendChild(ov); sw.ov = ov; sw.bg = it.style.background; it.style.position = 'relative'; it.style.zIndex = '1'; it.style.background = 'var(--surface)'; it.style.willChange = 'transform';
+    }
+    function swPaint(dx) {
+      var ad = Math.abs(dx), tx = Math.sign(dx) * Math.min(150, ad * 0.85), ready = ad > 80;
+      swEls().forEach(function (e) { e.style.transition = 'none'; e.style.transform = 'translateX(' + tx + 'px)'; });
+      if (sw.ov) { sw.ov.setAttribute('data-dir', dx > 0 ? 'r' : 'l'); sw.ov.style.setProperty('--sp', Math.min(1, ad / 80).toFixed(2)); sw.ov.classList.toggle('ready', ready); }
+    }
+    function swReset(anim) {
+      if (!sw) return;
+      var els = swEls(), ov = sw.ov, it = sw.el, bg = sw.bg; sw = null;
+      els.forEach(function (e) { e.style.transition = anim ? 'transform .28s cubic-bezier(.2,.8,.2,1)' : 'none'; e.style.transform = ''; });
+      setTimeout(function () { els.forEach(function (e) { e.style.transition = ''; }); if (ov) { ov.remove(); it.style.position = ''; it.style.zIndex = ''; it.style.background = bg || ''; it.style.willChange = ''; } }, anim ? 300 : 0);
+    }
     document.addEventListener('pointerdown', function (ev) {
       swFired = false;
       var it = ev.target.closest ? ev.target.closest('#list button.item[data-act="toggle"]') : null, ak = false;
@@ -1951,18 +2330,19 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     document.addEventListener('pointermove', function (ev) {
       if (!sw) return;
       var dx = ev.clientX - sw.x, dy = ev.clientY - sw.y;
-      if (!sw.go) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { swReset(); return; } if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) sw.go = true; else return; }
-      var tx = 'translateX(' + Math.max(sw.ak ? 0 : -140, Math.min(dx, 140)) + 'px)'; swEls().forEach(function (e) { e.style.transition = 'none'; e.style.transform = tx; });
+      if (!sw.go) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { swReset(false); return; } if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) { sw.go = true; swOpen(); } else return; }
+      if (sw.ak && dx < 0) dx = 0;
+      swPaint(dx);
     });
     document.addEventListener('pointerup', function (ev) {
       if (!sw) return;
       var dx = ev.clientX - sw.x, dy = ev.clientY - sw.y, id = sw.id, go = sw.go, ak = sw.ak;
-      swReset();
+      swReset(true);
       if (ak) { if (go && dx > 80 && Math.abs(dy) < 40) { swFired = true; ui.acctDel = id; ui.renameAcct = null; ui.pb = null; renderAccounts(); } return; }
-      if (go && dx > 80 && Math.abs(dy) < 40) { swFired = true; ui.open = id; ui.confirmDel = id; ui.dupFor = null; ui.tagFor = null; renderList(); }
-      else if (go && dx < -80 && Math.abs(dy) < 40) { swFired = true; ui.open = id; ui.dupFor = id; ui.confirmDel = null; ui.repayFor = null; ui.tagFor = null; renderList(); }
+      if (go && dx > 80 && Math.abs(dy) < 40) { swFired = true; ui.swo = id; ui.open = id; ui.confirmDel = id; ui.dupFor = null; ui.tagFor = null; renderList(); }
+      else if (go && dx < -80 && Math.abs(dy) < 40) { swFired = true; ui.swo = id; ui.open = id; ui.dupFor = id; ui.confirmDel = null; ui.repayFor = null; ui.tagFor = null; renderList(); }
     });
-    document.addEventListener('pointercancel', swReset);
+    document.addEventListener('pointercancel', function () { swReset(true); });
     window.addEventListener('click', function (ev) { if (swFired) { swFired = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
   })();
   $('q').addEventListener('input', function () { ui.q = $('q').value; ui.open = null; ui.confirmDel = null; renderList(); });
@@ -2042,11 +2422,12 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     }
     var rec = { type: ui.type, amt: r2(amt), cat: ui.type === 'investment' && $('chg').checked ? 'Charges' : ui.sel, sub: ui.type === 'investment' && $('chg').checked ? '' : ui.sub || '', acct: ui.acct === '' || (ui.type === 'investment' && $('hid').checked && !ui.editing) ? null : ui.acct, plat: ui.plat || '', note: $('note').value.trim(), date: date, nb: ui.type === 'expense' && $('nb').checked, red: ui.type === 'investment' && $('red').checked, pay: ui.type === 'investment' && $('pay').checked, hid: ui.type === 'investment' && !ui.editing && $('hid').checked, chg: ui.type === 'investment' && $('chg').checked };
     if (ui.tags.length) rec.tags = ui.tags.slice();
+    tripApply(rec);
     if (rec.red) rec.rv = r2(parseFloat($('rv').value));
     if (rec.chg) { ensureChg(); var chgc = clist('expense')[cidx('expense', chgN())]; chgify(rec); if (rec.sub && chgc && chgc.subs.indexOf(rec.sub) < 0) chgc.subs.push(rec.sub); }
     if (ui.editing) {
       var e = S.tx.filter(function (x) { return x.id === ui.editing; })[0];
-      if (e) { adjust(e, -1); e.type = rec.type; e.amt = rec.amt; e.cat = rec.cat; e.sub = rec.sub; e.acct = rec.acct; e.plat = rec.plat; e.note = rec.note; e.date = rec.date; e.nb = rec.nb; e.red = rec.red; e.pay = rec.pay; e.chg = rec.chg; if (rec.tags) e.tags = rec.tags; else delete e.tags; if (rec.red) e.rv = rec.rv; else delete e.rv; adjust(e, 1); }
+      if (e) { adjust(e, -1); e.type = rec.type; e.amt = rec.amt; e.cat = rec.cat; e.sub = rec.sub; e.acct = rec.acct; e.plat = rec.plat; e.note = rec.note; e.date = rec.date; e.nb = rec.nb; if (rec.trip) e.trip = rec.trip; else delete e.trip; if (rec.tnb) e.tnb = true; else delete e.tnb; e.red = rec.red; e.pay = rec.pay; e.chg = rec.chg; if (rec.tags) e.tags = rec.tags; else delete e.tags; if (rec.red) e.rv = rec.rv; else delete e.rv; adjust(e, 1); }
     } else {
       rec.id = Date.now() * 1000 + Math.floor(Math.random() * 1000);
       var fAdj = ui.foundFor ? S.tx.filter(function (x) { return x.id === ui.foundFor; })[0] : null; if (fAdj) adjLock = true;
@@ -2068,13 +2449,14 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
 
   /* ---------- list ---------- */
   function fMinMax() { var a = parseFloat(ui.fMin), b = parseFloat(ui.fMax); return [isFinite(a) ? a : null, isFinite(b) ? b : null]; }
-  function listFiltered() { var m = fMinMax(); return !!((ui.q || '').trim() || ui.fType || ui.fCat || ui.fTag || m[0] !== null || m[1] !== null); }
+  function listFiltered() { var m = fMinMax(); return !!((ui.q || '').trim() || ui.fType || ui.fCat || ui.fTag || ui.fTrip || m[0] !== null || m[1] !== null); }
   function listFilter(arr) {
     var toks = (ui.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean), m = fMinMax();
     return arr.filter(function (e) {
       if (ui.fType && e.type !== ui.fType) return false;
       if (ui.fCat && e.cat !== ui.fCat) return false;
       if (ui.fTag && (e.tags || []).indexOf(ui.fTag) < 0) return false;
+      if (ui.fTrip && e.trip !== ui.fTrip) return false;
       if (m[0] !== null && e.amt < m[0]) return false;
       if (m[1] !== null && e.amt > m[1]) return false;
       if (toks.length) {
@@ -2091,11 +2473,14 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     ['expense', 'income', 'investment'].forEach(function (ty) { if (ui.fType && ui.fType !== ty) return; clist(ty).forEach(function (c) { if (!seen[c.n]) { seen[c.n] = 1; names.push(c.n); } }); });
     if (ui.fCat && !seen[ui.fCat]) ui.fCat = '';
     ddRender('fcatdd', [{ v: '', t: 'All categories' }].concat(names.map(function (n) { return { v: n, t: n }; })), ui.fCat || '', function (v) { ui.fCat = v; ui.open = null; ui.confirmDel = null; renderList(); }, 'Category');
+    if (ui.fTrip && !tripById(ui.fTrip)) ui.fTrip = '';
+    $('ftripwrap').hidden = !S.trips.length;
+    ddRender('ftripdd', [{ v: '', t: 'All trips' }].concat(S.trips.map(function (t) { return { v: t.id, t: t.name }; })), ui.fTrip || '', function (v) { ui.fTrip = v; ui.open = null; ui.confirmDel = null; renderList(); }, 'Trip filter');
     if (ui.fTag && S.tags.indexOf(ui.fTag) < 0) ui.fTag = '';
     ddRender('ftagdd', [{ v: '', t: 'All tags' }].concat(S.tags.map(function (n) { return { v: n, t: '#' + n }; })), ui.fTag || '', function (v) { ui.fTag = v; ui.open = null; ui.confirmDel = null; renderList(); }, 'Tag');
     $('fall').checked = !!ui.fAll;
     $('fpanel').hidden = !ui.fOpen; $('fbtn').setAttribute('aria-expanded', String(!!ui.fOpen));
-    var n = (ui.fType ? 1 : 0) + (ui.fCat ? 1 : 0) + (ui.fTag ? 1 : 0) + (fMinMax()[0] !== null ? 1 : 0) + (fMinMax()[1] !== null ? 1 : 0) + 0;
+    var n = (ui.fType ? 1 : 0) + (ui.fCat ? 1 : 0) + (ui.fTag ? 1 : 0) + (ui.fTrip ? 1 : 0) + (fMinMax()[0] !== null ? 1 : 0) + (fMinMax()[1] !== null ? 1 : 0) + 0;
     $('fbtn').textContent = n ? 'Filters (' + n + ')' : 'Filters';
   }
   function renderList() {
@@ -2182,7 +2567,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         var e = r.e, open = ui.open === e.id, a = e.acct ? acctById(e.acct) : null;
         var second = [e.note, a ? a.name : '', e.plat || '', e.auto ? 'Autopay' : '', e.refunded ? 'Refunded' : '', e.chg ? 'Charge (reduces gain)' : e.pay ? 'Payout (gain)' : e.red ? 'Redeemed ' + money(e.amt) + (e.rv !== undefined && e.rv !== null ? (gainOf(e) >= 0 ? ' · gain ' : ' · loss ') + money(Math.abs(gainOf(e))) : '') : '', isNB(e) ? 'Not in budget' : '', (e.tags || []).map(function (x) { return '#' + x; }).join(' ')].filter(Boolean).join(' · ');
         var h = '<button class="item" data-act="toggle" data-id="' + e.id + '" aria-expanded="' + open + '"><span class="dot" style="background:' + catColor(e.type, e.cat) + '"></span>' +
-          '<span class="t"><b>' + esc(e.cat) + (e.sub ? ' › ' + esc(e.sub) : '') + (e.tourdemo ? ' <em class="dmtag">Dummy · tour only</em>' : '') + '</b>' + (second || e.cb ? '<span>' + esc(second) + (e.cb ? (second ? ' ' : '') + '<em class="cbtag">Cashback ' + money(e.cb.amt) + '</em>' : '') + '</span>' : '') + '</span>' +
+          '<span class="t"><b>' + esc(e.cat) + (e.sub ? ' › ' + esc(e.sub) : '') + (e.tourdemo ? ' <em class="dmtag">Dummy · tour only</em>' : '') + (e.trip && tripById(e.trip) ? ' <em class="triptag">' + esc(tripById(e.trip).name) + '</em>' : '') + '</b>' + (second || e.cb ? '<span>' + esc(second) + (e.cb ? (second ? ' ' : '') + '<em class="cbtag">Cashback ' + money(e.cb.amt) + '</em>' : '') + '</span>' : '') + '</span>' +
           '<span class="a tnum ' + (isIn(e) ? 'inc' : '') + '"' + (e.refunded ? ' style="text-decoration:line-through;opacity:.55"' : '') + '>' + (isIn(e) ? '+' : '') + money(inAmt(e)) + '</span></button>';
         if (open) {
           if (ui.confirmDel === e.id) h += '<div class="acts">' + cbar('Delete this entry?', 'del-yes', 'del-no', ' data-id="' + e.id + '"') + '</div>';
@@ -2194,7 +2579,10 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
           else if (ui.adjEdit === e.id) h += adjEditPanel(e);
           else if (e.adj) h += '<div class="acts" style="justify-content:flex-end"><button type="button" class="btn ghost sm" data-act="found-open" data-id="' + e.id + '">Fix</button>' + rb('adj-edit', ' data-id="' + e.id + '"', 'Edit adjustment', 'pen', false, 'Edit') + rb('del', ' data-id="' + e.id + '"', 'Delete entry', 'x', false, 'Delete') + '</div>';
           else if (e.refunded) h += '<div class="acts" style="justify-content:flex-end">' + rb('unrefund', ' data-id="' + e.id + '"', 'Undo refund', 'ret', false, 'Undo') + rb('del', ' data-id="' + e.id + '"', 'Delete entry', 'x', false, 'Delete') + '</div>';
-          else h += '<div class="acts" style="justify-content:flex-end">' + (e.type === 'expense' ? rb('refund', ' data-id="' + e.id + '"', 'Refund', 'ref', false, 'Refund') + rb('cashback', ' data-id="' + e.id + '"', 'Cashback', 'cb', false, 'Cashback') : '') + (e.type === 'expense' && e.cat === pfoN() ? rb('repay', ' data-id="' + e.id + '"', 'Mark as repaid', 'ret', false, 'Repaid') : '') + rb('edit', ' data-id="' + e.id + '"', 'Edit entry', 'pen', false, 'Edit') + rb('del', ' data-id="' + e.id + '"', 'Delete entry', 'x', false, 'Delete') + '</div>';
+          else h += '<div class="acts" style="justify-content:flex-end">' + (e.type === 'expense' ? rb('refund', ' data-id="' + e.id + '"', 'Refund', 'ref', false, 'Refund') + rb('cashback', ' data-id="' + e.id + '"', 'Cashback', 'cb', false, 'Cashback') : '') + (e.type === 'expense' && e.cat === pfoN() ? rb('repay', ' data-id="' + e.id + '"', 'Mark as repaid', 'ret', false, 'Repaid') : '') + (e.type === 'expense' && S.trips.length ? rb('etrip', ' data-id="' + e.id + '"', e.trip ? 'Change trip' : 'Add to trip', 'flag', false, 'Trip') : '') + rb('edit', ' data-id="' + e.id + '"', 'Edit entry', 'pen', false, 'Edit') + rb('del', ' data-id="' + e.id + '"', 'Delete entry', 'x', false, 'Delete') + '</div>';
+        }
+        if (ui.tripFor === e.id) {
+          h += '<div class="acts tagpick"><span class="flabel" style="align-self:flex-start">Trip</span><div class="dd" id="etripdd" style="width:100%"></div><button type="button" class="btn ghost sm" data-act="etrip-done">Close</button></div>';
         }
         if (ui.tagFor === e.id) {
           var has = e.tags || [], tl = S.tags.filter(function (x) { return S.tagsA.indexOf(x) < 0; }); has.forEach(function (x) { if (tl.indexOf(x) < 0) tl.push(x); });
@@ -2203,7 +2591,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         }
         return h;
       }).join('');
-      var dh = '<div class="day">' + head + '<div class="card' + (ui.repayFor || ui.refundFor || ui.cbFor ? ' ovv' : '') + '">' + rows + '</div></div>';
+      var dh = '<div class="day">' + head + '<div class="card' + (ui.repayFor || ui.refundFor || ui.cbFor || ui.tripFor ? ' ovv' : '') + '">' + rows + '</div></div>';
       if (secs) { var mk = cyc(d); (byMk[mk] = byMk[mk] || []).push(dh); }
       return dh;
     });
@@ -2212,6 +2600,11 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (ui.refundFor) renderRefund();
     if (ui.cbFor) renderCb();
     if (ui.adjEdit) renderAdjEdit();
+    if (ui.tripFor) renderEtripDd();
+  }
+  function renderEtripDd() {
+    var e = S.tx.filter(function (x) { return x.id === ui.tripFor; })[0]; if (!e || !$('etripdd')) return;
+    ddRender('etripdd', [{ v: '', t: 'No trip' }].concat(S.trips.map(function (x) { return { v: x.id, t: x.name }; })), e.trip || '', function (v) { if (v === (e.trip || '')) return; tripAssign(e, v); save(); ui.tripFor = null; renderAll(); showToast(v ? 'Added to ' + tripById(v).name : 'Removed from trip'); }, 'Trip');
   }
   function adjEditPanel(e) {
     return '<div class="acts rpanel" style="flex-direction:column;align-items:stretch;gap:8px">' +
@@ -2816,7 +3209,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
 
   /* ---------- settings ---------- */
   var bkGen = '', bkSeq = 0;
-  function backupJson() { return JSON.stringify({ tx: S.tx.filter(function (x) { return !x.tourdemo; }), accts: S.accts, xf: S.xf, auto: S.auto, quick: S.quick, plats: S.plats, iplats: S.iplats, isrc: S.isrc, tags: S.tags, rpresets: S.rpresets, tagsA: S.tagsA, tagsInForm: S.tagsInForm, tagsD: S.tagsD, tagsHide: S.tagsHide, invAdjC: S.invAdjC, invAdjPC: S.invAdjPC, budget: S.budget, bsrc: S.bsrc, bpct: S.bpct, bauto: S.bauto, bat: S.bat, cycle: S.cycle, cur: S.cur, curCode: S.curCode, cats: S.cats }); }
+  function backupJson() { return JSON.stringify({ tx: S.tx.filter(function (x) { return !x.tourdemo; }), accts: S.accts, xf: S.xf, auto: S.auto, quick: S.quick, trips: S.trips, plats: S.plats, iplats: S.iplats, isrc: S.isrc, tags: S.tags, rpresets: S.rpresets, tagsA: S.tagsA, tagsInForm: S.tagsInForm, tagsD: S.tagsD, tagsHide: S.tagsHide, invAdjC: S.invAdjC, invAdjPC: S.invAdjPC, budget: S.budget, bsrc: S.bsrc, bpct: S.bpct, bauto: S.bauto, bat: S.bat, cycle: S.cycle, cur: S.cur, curCode: S.curCode, cats: S.cats }); }
   function bkB64(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); }
   function bkUnB64(str) { var s = atob(str.replace(/\s+/g, '')), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
   function bkXor(bytes) { var k = new TextEncoder().encode('spendbook'), out = new Uint8Array(bytes.length); for (var i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ k[i % k.length]; return out; }
@@ -2875,7 +3268,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   }
   var TOUR = [
     { tab: 'entries', sel: '.sum.fold', sum: 0, t: 'Your month at a glance', x: 'This top section shows what you spent this month. Tap Spent this month to open it, then tap Next.' },
-    { tab: 'entries', sel: '.sum.fold', sum: 1, t: 'All or In budget', x: 'Here you see money in and out, and your budget. Tap the All pill to switch to In budget, which leaves out entries marked Do not count toward budget. Tap again to go back.' },
+    { tab: 'entries', sel: '.sum.fold', sum: 1, t: 'All or In budget', x: 'Here you see money in and out, and your budget. Tap the All pill to switch to In budget, which leaves out entries marked Do not count toward budget. While a trip is in progress, one more tap shows only that trip. Tap again to go back.' },
     { tab: 'settings', sel: '#budget', fld: 1, t: 'Set a budget', x: 'Open Settings and enter how much you want to spend each month. The Spent this month card then shows what is left, and the entry form shows what remains in each category. Or tap Calculate from last month to let the app work it out for you.' },
     { tab: 'settings', sel: '#catcards', par: 1, t: 'Budget for a category', x: 'Open a category in the list and enter its own monthly budget, such as Food or Shopping. Your entries are measured against it, and the Add entry form shows how much is left as you type.' },
     { tab: 'entries', sel: '#addfab', top: 1, t: 'Add an entry', x: 'Tap the Add entry button at the bottom of the screen to open the entry form. Then tap Next here.' },
@@ -2910,6 +3303,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     { tab: 'entries', sel: '#pfowrap', top: 1,  t: "Paid for others", x: "Use this when you paid for someone else. Enter how much was theirs and the app splits it into its own entry, so your own spending stays accurate." },
     { tab: 'entries', sel: '#list button.item', card: 1, demo: 'pfo', open: 1,  t: "Paid for others entries", x: "Entries you paid on someone else's behalf are saved under Paid for others. Open one and tap Repaid when the money comes back. You can also edit or delete it like any other entry. This one is only an example." },
     { tab: 'entries', sel: '#list button.item', card: 1, demo: 'pfo', open: 1, repay: 1, t: "Mark as repaid", x: "Tap Repaid when the person pays you back. Enter the amount, choose Paid for you or Directly to account, pick the category the money goes to, and tap Save. The amount moves out of this entry. This one is only an example." },
+    { tab: 'entries', sel: '.mnitem[data-v=trips]', drawer: 1,  t: "Unlimited trips", x: "Create as many trips as you like. Pro also lets a trip keep its spending out of your monthly budget. The free plan has one trip, and its spending always counts toward your budget." },
+    { tab: 'entries', sel: '#tripbody .panel', mpage: 'trips',  t: "Run trips your way", x: "Set dates, or start and end a trip yourself by swiping. Swipe right to start or restart, left to end. Dated trips can start or end early too. Open a trip to see a log of every run." },
     { tab: 'settings', sel: '#cycdd', fld: 1,  t: "Salary day cycle", x: "Start your budget month on the day your salary arrives instead of the 1st. Choose Salary day under Budget cycle, then set the salary category." },
     { tab: 'accounts', sel: '#autopanel',  t: "Autopay rules", x: "Add as many autopay rules as you need. Each one adds an entry automatically every day, week, two weeks or month." },
     { tab: 'entries', sel: '.mnitem[data-v=reports]', drawer: 1,  t: "Export reports", x: "Open Export reports in the menu to download your entries as Excel, CSV or PDF. Backup and restore stay free for everyone." }
@@ -2919,7 +3314,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (on) { var ec = clist('expense')[0], pf = on === 'pfo'; if (pf) ensurePFO(); S.tx.push({ id: Date.now() * 1000 + 777, type: 'expense', amt: pf ? 400 : 250, cat: pf ? pfoN() : (ec ? ec.n : 'Other'), sub: '', note: pf ? 'Dinner for friends' : 'Lunch with friends', date: today(), acct: null, tourdemo: true }); ui.month = cyc(today()); }
   }
   function tourClear() { document.querySelectorAll('.tour-hl').forEach(function (e) { e.classList.remove('tour-hl'); }); }
-  var TOURSET = null, TOPICS = [['Month at a glance', [0, 1]], ['Set a budget', [2, 3]], ['Adding entries', [4, 5, 6, 7, 8, 9, 10, 11, 12]], ['Quick add', [13, 14, 15]], ['Your entries', [16, 17, 18, 19]], ['Stats', [20, 21, 22, 23]], ['Accounts and credit cards', [24, 25]], ['Transfers and autopay', [26, 27]], ['Menu and backup', [28]], ['Pro features', [29, 30, 31, 32, 33, 34, 35, 36, 37, 38], true]];
+  var TOURSET = null, TOPICS = [['Month at a glance', [0, 1]], ['Set a budget', [2, 3]], ['Adding entries', [4, 5, 6, 7, 8, 9, 10, 11, 12]], ['Quick add', [13, 14, 15]], ['Your entries', [16, 17, 18, 19]], ['Stats', [20, 21, 22, 23]], ['Accounts and credit cards', [24, 25]], ['Transfers and autopay', [26, 27]], ['Menu and backup', [28]], ['Pro features', [29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40], true]];
   var PROTOUR0 = 29;
   function tourSteps() { return TOURSET ? TOURSET.map(function (k) { return TOUR[k]; }) : TOUR.slice(0, PROTOUR0); }
   function tourShow(i) {
@@ -2930,6 +3325,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var fc = document.querySelector(st.sel), isF = /^#(form|qpop)/.test(st.sel) || !!(fc && $('form').contains(fc)), popF = isF && popOn();
     if (popF) { if (!$('form').classList.contains('pop')) formShow(); } else if ($('form').classList.contains('pop')) { vkClose(); formHide(); }
     $('qfab').hidden = $('form').classList.contains('pop');
+    if (st.mpage) { if ($('mpage').hidden || $('mp-' + st.mpage).hidden) mnPage(st.mpage); } else if (!$('mpage').hidden) mnHide();
     if (st.drawer) { $('menu').hidden = false; $('burger').setAttribute('aria-expanded', 'true'); } else if (!$('menu').hidden) { $('menu').hidden = true; $('burger').setAttribute('aria-expanded', 'false'); }
     if (!st.demo && st.tab === 'entries' && !S.tx.some(function (x) { return !x.tourdemo; })) { st = Object.assign({}, st, { demo: 1, open: 0 }); }
     if (st.demo) { tourDemo(st.demo); var dm = S.tx.filter(function (x) { return x.tourdemo; })[0]; ui.open = st.open && dm ? dm.id : null; ui.confirmDel = null; ui.repayFor = st.repay && dm ? dm.id : null; if (ui.repayFor) { ui.rp = { cat: '', sub: '', acct: '', mode: 'cat' }; ui.rpErr = ''; } renderAll(); } else if (S.tx.some(function (x) { return x.tourdemo; })) { tourDemo(false); ui.open = null; ui.repayFor = null; renderAll(); }
@@ -2938,14 +3334,17 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (st.sum !== undefined) { ui.sumOpen = !!st.sum; applySum(); }
     var el = [].slice.call(document.querySelectorAll(st.sel)).filter(function (n) { return n.offsetHeight > 0; })[0] || document.querySelector(st.sel); if (el && !el.offsetHeight && el.parentNode) el = el.parentNode; if (st.par && el && el.closest('section')) el = el.closest('section'); if (st.fld && el && el.closest('.fld')) el = el.closest('.fld'); if (st.card && el && el.closest('.card')) el = el.closest('.card');
     if (el) el.classList.add('tour-hl');
+    if (st.drawer && el) { var dsc = function () { try { var mc = el.closest('#menu'); if (mc) { var mr = mc.getBoundingClientRect(), er = el.getBoundingClientRect(); var sc = mc.querySelector('nav, .mnbody, .mnscroll') || mc; (sc.scrollHeight > sc.clientHeight + 2 ? sc : mc).scrollTop += er.top - mr.top - 80; } } catch (e) {} }; dsc(); setTimeout(dsc, 120); }
     box.innerHTML = '<span class="tc">Step ' + (i + 1) + ' of ' + TR.length + '</span><b class="tt">' + esc(st.t) + '</b><div class="tx">' + esc(st.x) + '</div>' +
       '<div class="tb"><button type="button" class="skip" data-act="tour-end">' + (i === TR.length - 1 ? 'Close' : 'Skip tour') + '</button>' + (i > 0 ? '<button type="button" class="btn ghost sm" data-act="tour-back">Back</button>' : '') + '<button type="button" class="btn sm" data-act="' + (i === TR.length - 1 ? 'tour-end' : 'tour-next') + '">' + (i === TOUR.length - 1 ? 'Done' : 'Next') + '</button></div>';
     box.hidden = false; var fixedEl = false; for (var fe = el; fe && fe !== document.body; fe = fe.parentNode) { if (fe.nodeType === 1 && getComputedStyle(fe).position === 'fixed') { fixedEl = true; break; } }
     var pushTop = st.top && !popF && !fixedEl; document.body.style.paddingTop = pushTop ? (box.offsetHeight + 8) + 'px' : ''; document.documentElement.style.setProperty('--tourh', popF ? box.offsetHeight + 'px' : '0px');
-    if (el && !fixedEl) { var y = el.getBoundingClientRect().top + window.pageYOffset - (pushTop ? box.offsetHeight + 16 : 56); if (popF) { y = 0; try { el.scrollIntoView({ block: 'start' }); } catch (er) {} } try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); } }
+    if (el && !fixedEl) { var tscr = function (soft) { if (ui.tour !== i) return; var y = el.getBoundingClientRect().top + window.pageYOffset - (pushTop ? box.offsetHeight + 16 : 56); if (popF) { y = 0; try { el.scrollIntoView({ block: 'start' }); } catch (er) {} } if (soft && Math.abs(el.getBoundingClientRect().top - (pushTop ? box.offsetHeight + 16 : 56)) < 24) return; try { window.scrollTo({ top: Math.max(0, y), behavior: soft ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); } }; tscr(false); if (!popF) { setTimeout(function () { tscr(true); }, 350); setTimeout(function () { tscr(true); }, 900); } }
     if (popF && el) { var tfit = function () {
       if (ui.tour !== i) return;
-      box.classList.remove('tour-top'); var r = el.getBoundingClientRect(), bb = box.getBoundingClientRect();
+      box.classList.remove('tour-top');
+      for (var sv = el.parentNode; sv && sv !== document.body; sv = sv.parentNode) { if (sv.scrollHeight > sv.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(sv).overflowY)) { var sr = sv.getBoundingClientRect(), rr = el.getBoundingClientRect(); if (rr.bottom > sr.bottom - 12) sv.scrollTop += rr.bottom - (sr.bottom - 12); else if (rr.top < sr.top + 6) sv.scrollTop -= sr.top + 6 - rr.top; break; } }
+      var r = el.getBoundingClientRect(), bb = box.getBoundingClientRect();
       if (r.bottom > bb.top - 6 && r.top < bb.bottom) {
         box.classList.add('tour-top'); bb = box.getBoundingClientRect();
         var need = bb.bottom + 10 - r.top;
@@ -2953,7 +3352,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       }
     }; tfit(); setTimeout(tfit, 150); setTimeout(tfit, 450); }
   }
-  function tourEnd() { if (!$('menu').hidden) { $('menu').hidden = true; $('burger').setAttribute('aria-expanded', 'false'); } if (S.tx.some(function (x) { return x.tourdemo; })) { tourDemo(false); ui.open = null; ui.repayFor = null; } if (!$('qsheet').hidden) qsheetHide(); if ($('form').classList.contains('pop')) { vkClose(); formHide(); } document.documentElement.style.removeProperty('--tourh'); ui.tour = -1; TOURSET = null; ui.sumOpen = defSum(); applySum(); renderAll(); document.body.style.paddingTop = ''; tourClear(); document.body.classList.remove('touring'); if ($('tour')) $('tour').hidden = true; }
+  function tourEnd() { if (!$('mpage').hidden) mnHide(); if (!$('menu').hidden) { $('menu').hidden = true; $('burger').setAttribute('aria-expanded', 'false'); } if (S.tx.some(function (x) { return x.tourdemo; })) { tourDemo(false); ui.open = null; ui.repayFor = null; } if (!$('qsheet').hidden) qsheetHide(); if ($('form').classList.contains('pop')) { vkClose(); formHide(); } document.documentElement.style.removeProperty('--tourh'); ui.tour = -1; TOURSET = null; ui.sumOpen = defSum(); applySum(); renderAll(); document.body.style.paddingTop = ''; tourClear(); document.body.classList.remove('touring'); if ($('tour')) $('tour').hidden = true; }
   var TSZ = { small: 0.92, normal: 1, large: 1.12 };
   function tsGet() { try { var v = localStorage.getItem('spendbook.tsize'); return TSZ[v] ? v : 'normal'; } catch (er) { return 'normal'; } }
   function tsApply() { document.documentElement.style.zoom = TSZ[tsGet()] === 1 ? '' : String(TSZ[tsGet()]); }
@@ -3152,7 +3551,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       ui.month = a === 'next' ? cycNext(ui.month) : cycPrev(ui.month); ui.open = null; ui.confirmDel = null; renderAll();
     } else if (a === 'type') { if (ui.type !== t.dataset.v) { ui.type = t.dataset.v; ui.sel = ''; ui.sub = ''; ui.plat = ''; ui.adding = null; renderChips(); renderAcctSelect(); } }
     else if (a === 'togglesum') { ui.sumTouched = true; ui.sumOpen = !ui.sumOpen; applySum(); }
-    else if (a === 'togglefilter') { ui.budgetOnly = !ui.budgetOnly; try { localStorage.setItem('spendbook.sumbudget', ui.budgetOnly ? '1' : '0'); } catch (er) {} applyFilter(); renderHead(); }
+    else if (a === 'togglefilter') { var hasT = !!activeTrip(); if (ui.sumTrip) { ui.sumTrip = false; } else if (ui.budgetOnly) { ui.budgetOnly = false; if (hasT) ui.sumTrip = true; } else { ui.budgetOnly = true; } try { localStorage.setItem('spendbook.sumbudget', ui.sumTrip ? '2' : ui.budgetOnly ? '1' : '0'); } catch (er) {} applyFilter(); renderHead(); }
     else if (a === 'qadd') { /* tap does nothing; swipe right adds */ }
     else if (a === 'platmore') { ui.platAll = ui.platAll || {}; var pk = t.getAttribute('data-k') || ''; ui.platAll[pk] = !ui.platAll[pk]; renderSettings(); }
     else if (a === 'qsheet-open') { if ($('qsheet').hidden) qsheetShow(); else qsheetHide(); }
@@ -3161,6 +3560,9 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'lim-close' || (a === 'lim-bd' && ev.target === t)) { $('limbox').hidden = true; }
     else if (a === 'lim-up') { $('limbox').hidden = true; mnPage('pro'); }
     else if (a === 'pro-buy') { startUpgrade(); }
+    else if (a === 'pro-restore') { billCheck(true); }
+    else if (a === 'pro-codeopen') { ui.codeOpen = true; renderPro(); var ce = $('pro-code'); if (ce) setTimeout(function () { ce.focus(); }, 50); }
+    else if (a === 'pro-codego') { applyCode(); }
     else if (a === 'au-new') { if (limHit('auto')) return; auReset(); ui.auOpen = true; renderAuto(); }
     else if (a === 'au-cancel') { ui.auOpen = false; auReset(); renderAuto(); }
     else if (a === 'au-day') { ui.auDay = Number(t.dataset.v); renderAuto(); }
@@ -3184,7 +3586,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'tagtog') { var tv = t.dataset.v, ti = ui.tags.indexOf(tv); if (ti >= 0) ui.tags.splice(ti, 1); else ui.tags.push(tv); renderTagChips(); }
     else if (a === 'addtag') {
       var nv = $('newtag').value.trim().slice(0, 13);
-      if (nv && !S.tags.some(function (x) { return x.toLowerCase() === nv.toLowerCase(); })) { if (limHit('tag')) return; S.tags.push(nv); $('newtag').value = ''; save(); renderTagChips(); renderSettings(); renderFilters(); }
+      if (nv && S.tags.some(function (x) { return x.toLowerCase() === nv.toLowerCase(); })) { dupFlag($('newtag')); return; }
+      if (nv) { if (limHit('tag')) return; S.tags.push(nv); $('newtag').value = ''; save(); renderTagChips(); renderSettings(); renderFilters(); }
     }
     else if (a === 'tagdef') { var dn = S.tags[Number(t.dataset.i)]; if (dn !== undefined) { var dk = S.tagsD.indexOf(dn); if (dk >= 0) S.tagsD.splice(dk, 1); else S.tagsD.push(dn); save(); renderSettings(); if (!ui.editing) { resetTagsDefault(); } renderTagChips(); } }
     else if (a === 'tagvis') { var vn = S.tags[Number(t.dataset.i)]; if (vn !== undefined) { var vk = S.tagsHide.indexOf(vn); if (vk >= 0) S.tagsHide.splice(vk, 1); else S.tagsHide.push(vn); save(); renderSettings(); renderTagChips(); } }
@@ -3219,7 +3622,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'qdel-yes') { S.quick = S.quick.filter(function (q) { return q.id !== id; }); ui.delQ = null; if (ui.qEditing === id) { ui.qEditing = null; resetForm(); } if (!S.quick.length) ui.quickEdit = false; save(); renderQuick(); }
     else if (a === 'toast-undo') { var u = toastUndo; hideToast(); if (u) u(); }
     else if (a === 'clearfacct') { ui.fAcct = ''; renderList(); }
-    else if (a === 'fclear') { ui.q = ''; ui.fType = ''; ui.fCat = ''; ui.fTag = ''; ui.fMin = ''; ui.fMax = ''; ui.fAll = false; $('q').value = ''; $('fmin').value = ''; $('fmax').value = ''; $('fall').checked = true; renderList(); }
+    else if (a === 'fclear') { ui.q = ''; ui.fType = ''; ui.fCat = ''; ui.fTag = ''; ui.fTrip = ''; ui.fMin = ''; ui.fMax = ''; ui.fAll = false; $('q').value = ''; $('fmin').value = ''; $('fmax').value = ''; $('fall').checked = true; renderList(); }
     else if (a === 'togglecat') { var ck = t.dataset.key; ui.openCat[ck] = !ui.openCat[ck]; renderStats(); renderAccounts(); }
     else if (a === 'inl-new') { ui.adding = t.dataset.k; renderChips(); }
     else if (a === 'inl-cancel') { ui.adding = null; renderChips(); }
@@ -3260,7 +3663,14 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'pfo-cancel') { ui.pfoAdding = false; renderPFO(); }
     else if (a === 'pick') { ui.sel = t.dataset.v; ui.sub = ''; renderChips(); }
     else if (a === 'picksub') { ui.sub = ui.sub === t.dataset.v ? '' : t.dataset.v; renderChips(); }
-    else if (a === 'toggle') { ui.open = ui.tagFor === id ? null : ui.open === id ? null : id; ui.refundFor = null; ui.cbFor = null; ui.confirmDel = null; ui.dupFor = null; ui.tagFor = null; renderList(); }
+    else if (a === 'toggle') { ui.swo = null; ui.open = ui.tagFor === id ? null : ui.open === id ? null : id; ui.refundFor = null; ui.cbFor = null; ui.confirmDel = null; ui.dupFor = null; ui.tagFor = null; ui.tripFor = null; renderList(); }
+    else if (a === 'etrip') { ui.tripFor = ui.tripFor === id ? null : id; ui.open = id; renderList(); }
+    else if (a === 'etrip-done') { ui.tripFor = null; renderList(); }
+    else if (a === 'etrip-set') { var ete = S.tx.filter(function (x) { return x.id === id; })[0]; if (ete) { tripAssign(ete, t.dataset.v); save(); ui.tripFor = null; renderAll(); showToast(t.dataset.v ? 'Added to ' + tripById(t.dataset.v).name : 'Removed from trip'); } }
+    else if (a === 'tr-pick') { ui.tv = 'pick'; ui.trSel = {}; ui.trPF = 'near'; renderTrips(); $('mpage').scrollTop = 0; }
+    else if (a === 'tr-pf') { ui.trPF = t.dataset.v; renderTrips(); }
+    else if (a === 'tr-sel') { var sk = t.dataset.id; if (ui.trSel[sk]) delete ui.trSel[sk]; else ui.trSel[sk] = 1; renderTrips(); }
+    else if (a === 'tr-add') { var tt2 = tripById(ui.tid), cnt = 0; if (tt2) { S.tx.forEach(function (x) { if (ui.trSel[x.id]) { tripAssign(x, tt2.id); cnt++; } }); save(); ui.tv = 'detail'; ui.trSel = {}; renderTrips(); renderAll(); showToast(cnt + (cnt === 1 ? ' expense added' : ' expenses added')); } }
     else if (a === 'etag') {
       var te = S.tx.filter(function (x) { return x.id === id; })[0], tv2 = t.dataset.v;
       if (te) { var tl2 = (te.tags || []).slice(), ix2 = tl2.indexOf(tv2); if (ix2 >= 0) tl2.splice(ix2, 1); else tl2.push(tv2); if (tl2.length) te.tags = tl2; else delete te.tags; save(); renderList(); if (ui.tab === 'stats') renderStats(); }
@@ -3278,7 +3688,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'edit') {
       var e = S.tx.filter(function (x) { return x.id === id; })[0]; if (!e) return;
       ui.foundFor = null; $('date').removeAttribute('max'); $('foundnote').hidden = true; $('formtitle').textContent = 'Edit entry';
-      snapPre(); ui.editing = id; ui.tags = (e.tags || []).slice(); ui.type = e.type; ui.sel = e.cat; ui.sub = e.sub || ''; ui.acct = e.acct || ''; ui.plat = e.plat || ''; $('nb').checked = !!e.nb; $('red').checked = !!e.red; $('pay').checked = !!e.pay; $('chg').checked = !!e.chg; $('rv').value = e.red ? (e.rv !== undefined && e.rv !== null ? e.rv : e.amt) : '';
+      snapPre(); ui.editing = id; ui.tags = (e.tags || []).slice(); ui.type = e.type; ui.sel = e.cat; ui.sub = e.sub || ''; ui.acct = e.acct || ''; ui.plat = e.plat || ''; ui.tripOff = !e.trip; ui.trip = e.trip || ''; $('nb').checked = !!e.nb; $('red').checked = !!e.red; $('pay').checked = !!e.pay; $('chg').checked = !!e.chg; $('rv').value = e.red ? (e.rv !== undefined && e.rv !== null ? e.rv : e.amt) : '';
       $('amt').value = e.amt; $('note').value = e.note; $('date').value = e.date;
       $('formtitle').hidden = false; $('submitbtn').textContent = 'Save'; $('cancelbtn').hidden = false;
       renderChips(); renderAcctSelect(); formShow();
@@ -3289,7 +3699,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'red-pct') { var rav2 = redAvail() || 0, rp = +t.getAttribute('data-p'); $('amt').value = String(rp === 100 ? rav2 : r2(rav2 * rp / 100)); $('amt').dispatchEvent(new Event('input', { bubbles: true })); }
     else if (a === 'form-hide') { if (ui.editing || ui.foundFor || ui.qEditing) { ui.qEditing = null; resetForm(); restorePre(); renderQuick(); renderList(); } vkClose(); formHide(); }
     else if (a === 'del') { ui.confirmDel = id; renderList(); }
-    else if (a === 'dup-no') { ui.dupFor = null; renderList(); }
+    else if (a === 'dup-no') { ui.dupFor = null; if (ui.swo != null && ui.swo === ui.open) ui.open = null; ui.swo = null; renderList(); }
     else if (a === 'found-open') {
       var fo = S.tx.filter(function (x) { return x.id === id; })[0]; if (!fo) return;
       resetForm(); ui.foundFor = id; ui.type = fo.type === 'income' ? 'income' : 'expense'; ui.sel = ''; ui.sub = ''; ui.plat = ''; ui.acct = fo.acct || ''; ui.open = null;
@@ -3328,7 +3738,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       renderList(); renderChips(); renderAcctSelect(); renderQuick(); renderLeft(); formShow();
       $('cancelbtn').hidden = false; showToast('Entry copied. Change anything, then tap Add.');
     }
-    else if (a === 'del-no') { ui.confirmDel = null; renderList(); }
+    else if (a === 'del-no') { ui.confirmDel = null; if (ui.swo != null && ui.swo === ui.open) ui.open = null; ui.swo = null; renderList(); }
     else if (a === 'del-yes') {
       var del = S.tx.filter(function (x) { return x.id === ui.confirmDel; })[0];
       if (del) { if (del.cb) cbReverse(del); adjust(del, -1); }
@@ -3338,6 +3748,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'pro-tour') { if (!isPro()) { limShow('cyc'); return; } TOURSET = TOPICS[TOPICS.length - 1][1]; mnClose(); tourShow(0); }
     else if (a === 'tour-topic') { TOURSET = TOPICS[+t.dataset.v][1]; mnClose(); tourShow(0); }
     else if (a === 'mn-open') { $('menu').hidden = false; $('burger').setAttribute('aria-expanded', 'true'); if (window.SBMenu) window.SBMenu(true); }
+    else if (a === 'mp-back' && !$('mp-trips').hidden && ui.tv && ui.tv !== 'list') { ui.tv = ui.tv === 'pick' ? 'detail' : 'list'; ui.trDel = null; renderTrips(); $('mpage').scrollTop = 0; }
     else if (a === 'mn-close' || a === 'mp-back') { mnClose(); }
     else if (a === 'mn-item') { mnPage(t.dataset.v); }
     else if (a === 'thneg') { try { localStorage.setItem('spendbook.neg', t.dataset.v); } catch (er) {} NEG = negGet(); renderTheme(); renderAll(); }
@@ -3366,11 +3777,27 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'fb-attach') { $('fbpick').click(); }
     else if (a === 'pv-clear') { ui.pvConf = true; renderPriv(); }
     else if (a === 'pv-clear-no') { ui.pvConf = false; renderPriv(); }
-    else if (a === 'pv-clear-yes') { S.invAdjC = {}; S.invAdjPC = {}; S.tx = []; S.accts = []; S.xf = []; S.auto = []; ui.pvConf = false; save(); resetForm(); renderAll(); renderPriv(); showToast('All data deleted.'); }
+    else if (a === 'pv-clear-yes') { S.invAdjC = {}; S.invAdjPC = {}; S.tx = []; S.accts = []; S.xf = []; S.auto = []; S.trips = []; ui.pvConf = false; save(); resetForm(); renderAll(); renderPriv(); showToast('All data deleted.'); }
     else if (a === 'rate-go') { if (PLAY_ID) location.href = 'market://details?id=' + PLAY_ID; else $('ratenote').textContent = 'Ratings open once Spendbook is on Google Play.'; }
+    else if (a === 'ph-test') { if (window.sbNotifyNow) { var rr = window.sbNotifyNow('Spendbook', 'Test notification. Phone reminders are working.'); if (rr && rr.then) rr.then(function (x) { ui.phst = Object.assign({}, ui.phst || {}, { test: x }); var st = $('ph-status'); st.hidden = false; st.textContent = x === 'granted' ? 'Test sent. It should appear in a moment.' : x === 'denied' ? 'Notifications are blocked for Spendbook. Turn them on in your phone Settings, Apps, Spendbook, Notifications.' : String(x); }); } }
     else if (a === 'tour-next') { tourShow((ui.tour || 0) + 1); }
     else if (a === 'tour-back') { tourShow(Math.max(0, (ui.tour || 0) - 1)); }
     else if (a === 'tour-end') { tourEnd(); }
+    else if (a === 'tr-man') { tripRead(); ui.tf.man = t.dataset.v === '1'; renderTrips(); }
+    else if (a === 'tr-info') { tripRead(); ui.tfInfo = !ui.tfInfo; renderTrips(); }
+    else if (a === 'tr-conf-start') { tripConfirm(t.dataset.id, 'start'); }
+    else if (a === 'tr-conf-restart') { tripConfirm(t.dataset.id, 'restart'); }
+    else if (a === 'tr-conf-end') { tripConfirm(t.dataset.id, 'end'); }
+    else if (a === 'tr-conf-no') { ui.trConf = null; renderTrips(); }
+    else if (a === 'tr-conf-yes') { var cf = ui.trConf, ct = cf && tripById(cf.id); if (ct && cf.k !== 'end' && tBlock(ct, cf.k)) { tripConfirm(ct.id, cf.k); return; } if (ct) { var tdx = today(); if ((cf.k === 'start' || cf.k === 'restart') && !ct.man) { if (cf.k === 'restart') { delete ct.st; if (ct.oend) ct.end = ct.oend; delete ct.oend; } else if (ct.start > tdx) ct.start = tdx; } else if (cf.k === 'start' || cf.k === 'restart') { var lg0 = tLog(ct).slice(); if (cf.k === 'start') lg0 = []; lg0.push({ s: tdx, ts: Date.now() }); ct.log = lg0; ct.st = 'running'; if (cf.k === 'start') ct.start = tdx; if (ct.end < tdx) ct.end = tdx; } else { var lg1 = tLog(ct).slice(); if (ct.man) { if (!lg1.length) lg1.push({ s: ct.start }); var l1 = lg1[lg1.length - 1]; lg1[lg1.length - 1] = { s: l1.s, e: tdx, ts: l1.ts, te: Date.now() }; ct.log = lg1; } if (!ct.man && ct.end >= tdx) ct.oend = ct.end; ct.st = 'ended'; if (ct.man || ct.end > tdx) ct.end = tdx; if (ct.start > tdx) ct.start = tdx; } tripSync(ct); save(); } ui.trConf = null; renderTrips(); renderAll(); showToast(cf && cf.k === 'restart' ? 'Trip restarted' : cf && cf.k === 'start' ? 'Trip started' : 'Trip ended'); }
+    else if (a === 'tr-new') { if (limHit('trip')) return; var d0 = today(); ui.tf = { id: '', name: '', start: d0, end: addDays(d0, 3), budget: '', nb: isPro(), man: false }; ui.tfInfo = false; ui.tv = 'form'; renderTrips(); }
+    else if (a === 'tr-open') { if (trSwFired) { trSwFired = false; return; } ui.tid = t.dataset.id; ui.tv = 'detail'; ui.trDel = null; ui.trConf = null; renderTrips(); }
+    else if (a === 'tr-back') { ui.tv = 'list'; ui.trDel = null; ui.trConf = null; renderTrips(); }
+    else if (a === 'tr-edit') { var tt = tripById(t.dataset.id); if (tt) { ui.tf = { id: tt.id, name: tt.name, start: tt.start, end: tt.end, budget: tt.budget ? String(tt.budget) : '', nb: !!tt.nb, man: !!tt.man }; ui.tfInfo = false; ui.tv = 'form'; renderTrips(); } }
+    else if (a === 'tr-save') { tripSave(); }
+    else if (a === 'tr-del') { ui.trDel = t.dataset.id; renderTrips(); var dbx = $('tdelbox'); if (dbx) dbx.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    else if (a === 'tr-del-no') { ui.trDel = null; renderTrips(); }
+    else if (a === 'tr-del-yes') { var kb = $('tr-delbud') ? !$('tr-delbud').checked : false; S.trips = S.trips.filter(function (x) { return x.id !== t.dataset.id; }); tripClean(kb); save(); ui.trDel = null; ui.tv = 'list'; renderTrips(); renderAll(); }
     else if (a === 'thmode') { SBTheme.set({ mode: t.dataset.v }); renderTheme(); renderAll(); }
     else if (a === 'thcolor') { SBTheme.set({ color: t.dataset.v }); renderTheme(); renderAll(); }
     else if (a === 'sample') { ui.confirmSample = true; ui.confirmClear = false; ui.confirmDummyDel = false; renderSettings(); renderList(); scrollConf(ui.tab === 'settings' || !$('mpage').hidden ? '#datactl .cbar' : '#list .empty .cbar'); }
@@ -3390,7 +3817,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       S.tx = S.tx.filter(function (x) { return !isDummy(x); }); S.accts = S.accts.filter(function (x) { return !x.dum; }); if (ui.acct !== '' && !acctById(ui.acct)) ui.acct = ''; ui.confirmDummyDel = false; ui.open = null; save(); renderAll(); renderSettings(); showToast('Dummy data deleted.');
     }
     else if (a === 'clear-no') { ui.confirmClear = false; renderSettings(); }
-    else if (a === 'clear-yes') { S.invAdjC = {}; S.invAdjPC = {}; S.tx = []; S.accts = []; S.xf = []; S.auto = []; ui.confirmClear = false; save(); resetForm(); renderAll(); renderSettings(); showToast('All data deleted.'); }
+    else if (a === 'clear-yes') { S.invAdjC = {}; S.invAdjPC = {}; S.tx = []; S.accts = []; S.xf = []; S.auto = []; S.trips = []; ui.confirmClear = false; save(); resetForm(); renderAll(); renderSettings(); showToast('All data deleted.'); }
     else if (a === 'ctype') { ui.ctype = t.dataset.v; ui.delCat = null; ui.delSub = null; ui.renCat = null; ui.renSub = null; ui.renErr = ''; renderSettings(); }
     else if (a === 'inv-edit') { ui.invEd = { m: t.dataset.m, c: t.dataset.c, s: t.dataset.s || '' }; renderAccounts(); }
     else if (a === 'inv-cancel') { ui.invEd = null; renderAccounts(); }
@@ -3415,7 +3842,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     }
     else if (a === 'addplat') {
       var pk0 = pkOf(t), PL0 = platList(pk0), pinp = $(pk0 === 'i' ? 'newiplat' : pk0 === 'n' ? 'newnplat' : 'newplat'), pv = pinp.value.trim();
-      if (pv && !PL0.some(function (x) { return x.toLowerCase() === pv.toLowerCase(); })) { if (limHit(platLim(pk0))) return; PL0.push(pv); if (PL0.length > 10) { ui.platAll = ui.platAll || {}; ui.platAll[pk0] = true; } pinp.value = ''; save(); renderAcctSelect(); renderSettings(); }
+      if (pv && PL0.some(function (x) { return x.toLowerCase() === pv.toLowerCase(); })) { dupFlag(pinp); return; }
+      if (pv) { if (limHit(platLim(pk0))) return; PL0.push(pv); if (PL0.length > 10) { ui.platAll = ui.platAll || {}; ui.platAll[pk0] = true; } pinp.value = ''; save(); renderAcctSelect(); renderSettings(); }
     } else if (a === 'platren') { ui.platRen = Number(t.dataset.i); ui.platK = t.dataset.k || ''; ui.platDel = null; ui.platErr = ''; renderSettings();
     } else if (a === 'platren-no') { ui.platRen = null; ui.platErr = ''; renderSettings();
     } else if (a === 'platren-save') {
@@ -3444,7 +3872,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'addcat') {
       var v = $('newcat').value.trim();
       if (v && ui.ctype === 'expense' && isPfoName(v) && !isPro()) { limShow('pfo'); return; }
-      if (v && cidx(ui.ctype, v) < 0) { if (limHit('cat')) return; clist(ui.ctype).push(cat(v)); $('newcat').value = ''; save(); renderChips(); renderSettings(); }
+      if (v && cidx(ui.ctype, v) >= 0) { dupFlag($('newcat')); return; }
+      if (v) { if (limHit('cat')) return; clist(ui.ctype).push(cat(v)); $('newcat').value = ''; save(); renderChips(); renderSettings(); }
     } else if (a === 'xfer') {
       var fa = acctById(Number(ui.xfFrom)), ta = acctById(Number(ui.xfTo)), xa = parseFloat($('xf-amt').value), er = $('xf-err');
       if (!fa || !ta) { er.textContent = 'Choose both accounts.'; return; }
@@ -3478,7 +3907,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       ui.delCat = null; save(); renderChips(); renderSettings(); renderList();
     } else if (a === 'addsub') {
       var inp = document.querySelector('[data-subin="' + ix + '"]'), sv = inp ? inp.value.trim() : '', c = clist(ui.ctype)[ix];
-      if (c && sv && c.subs.indexOf(sv) < 0) { if (limHit('sub')) return; c.subs.push(sv); save(); renderChips(); renderSettings(); }
+      if (c && sv && c.subs.indexOf(sv) >= 0) { dupFlag(inp); return; }
+      if (c && sv) { if (limHit('sub')) return; c.subs.push(sv); save(); renderChips(); renderSettings(); }
     } else if (a === 'rmsub') { ui.delSub = ui.delSub && ui.delSub.i === ix && ui.delSub.s === t.dataset.v ? null : { i: ix, s: t.dataset.v }; ui.delCat = null; renderSettings(); }
     else if (a === 'rmsub-no') { ui.delSub = null; renderSettings(); }
     else if (a === 'rmsub-yes') {
@@ -3818,10 +4248,53 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   function ntOn(k) { try { var o = JSON.parse(localStorage.getItem('spendbook.notif') || '{}'); return o[k] !== false; } catch (er) { return true; } }
   function phGet() { var o = {}; try { o = JSON.parse(localStorage.getItem('spendbook.phone') || '{}') || {}; } catch (er) {} return o; }
   function phSet(k, v) { var o = phGet(); o[k] = v; try { localStorage.setItem('spendbook.phone', JSON.stringify(o)); } catch (er) {} }
+  /* ---------- phone reminders (used by the Android app) ---------- */
+  function atTime(ds, h, m) { var p = parseD(ds); p.setHours(h, m, 0, 0); return p.getTime(); }
+  function buildPlan() {
+    var ph = phGet(), out = [], now = Date.now(), td = today();
+    if (ph.daily === true) { var tm = (ph.time || '20:00').split(':'), dh = +tm[0] || 0, dmi = +tm[1] || 0; for (var k = 0; k < 30; k++) { var dt = atTime(addDays(td, k), dh, dmi); if (dt > now) out.push({ at: dt, title: 'Spendbook', body: 'Anything to add from today? It takes a few seconds.' }); } }
+    if (ph.bills === true) S.accts.forEach(function (a) {
+      if (kindOf(a) !== 'card' || !a.billDay) return;
+      var cb = cardBill(a); if (!cb || !cb.unpaid) return;
+      [[addDays(cb.due, -1), 'is due tomorrow'], [cb.due, 'is due today']].forEach(function (d) { var t = atTime(d[0], 9, 0); if (t > now) out.push({ at: t, title: a.name + ' bill ' + d[1], body: money(cb.left) + ' to pay. Open Spendbook to mark it paid.' }); });
+    });
+    if (ph.autopay === true) {
+      var n = 0;
+      S.auto.forEach(function (r) {
+        if (!r.next || !acctById(r.acct)) return;
+        var d = r.next, guard = 0, end = addDays(td, 40);
+        while (d <= end && guard++ < 45 && n < 120) { var t = atTime(d, 11, 0); if (t > now) { out.push({ at: t, title: 'Autopay today', body: r.cat + (r.sub ? ' › ' + r.sub : '') + ' · ' + money(r.amt) }); n++; } d = ruleAfter(r, d); }
+      });
+    }
+    if (ph.backup === true && S.tx.length > 0 && bkFreq() > 0) {
+      var lt = 0; try { lt = +localStorage.getItem('spendbook.lastbk') || 0; if (!lt) lt = +localStorage.getItem('spendbook.bkstart') || 0; } catch (er) {}
+      var due = lt ? atTime(dstr(new Date(lt + bkFreq() * 86400000)), 10, 0) : 0;
+      if (!due || due <= now) due = atTime(addDays(td, 1), 10, 0);
+      out.push({ at: due, title: 'Time for a backup', body: 'Save a copy of your Spendbook data so it is safe if you change phone.' });
+    }
+    return out;
+  }
+  var schedT = 0;
+  function schedNow() { if (!window.sbSchedule) return; try { var r = window.sbSchedule(phGet(), buildPlan()); if (r && r.then) r.then(function (x) { var prev = ui.phst; ui.phst = x; if (x && x.perm === 'denied') { var o = phGet(), was = ['daily', 'bills', 'autopay', 'backup', 'budget'].filter(function (k) { return o[k] === true; }); if (was.length) { was.forEach(function (k) { phSet(k, false); }); ui.phst = { perm: 'denied', off: true }; } else if (prev && prev.off) ui.phst = prev; } if (!$('mp-notif').hidden) renderNotif(); }); } catch (er) {} }
+  function schedSoon() { if (!window.sbSchedule) return; clearTimeout(schedT); schedT = setTimeout(schedNow, 1500); }
+  function budgetAlert() {
+    if (!window.sbNotifyNow || phGet().budget !== true || !(S.budget > 0)) return;
+    var c = cyc(today()), used = sum(S.tx.filter(function (e) { return !e.hid && !e.refunded && !e.tourdemo && !(e.adj && e.type === 'income') && cyc(e.date) === c && !isNB(e); }), 'expense'), bud = r2(S.budget * bFac(c));
+    if (!(bud > 0)) return;
+    used = r2(used); var lvl = used > bud ? 3 : used >= bud ? 2 : used >= bud * 0.8 ? 1 : 0, key = 'spendbook.budnote', last = '';
+    try { last = localStorage.getItem(key) || ''; } catch (er) {}
+    var lp = last.split('|'), lastLvl = lp[0] === String(c) ? +lp[1] || 0 : 0;
+    if (lvl > lastLvl) {
+      try { localStorage.setItem(key, c + '|' + lvl); } catch (er) {}
+      window.sbNotifyNow(lvl === 3 ? 'Over budget' : lvl === 2 ? 'Budget reached' : 'Budget at 80%', lvl === 3 ? 'You have spent ' + money(used) + ' of ' + money(bud) + ' this ' + cw() + '.' : lvl === 2 ? 'You have used all of your ' + money(bud) + ' budget this ' + cw() + '.' : 'You have used ' + money(used) + ' of your ' + money(bud) + ' budget this ' + cw() + '.');
+    } else if (lvl < lastLvl) { try { localStorage.setItem(key, c + '|' + lvl); } catch (er) {} }
+  }
   function renderNotif() {
     ['bills', 'backup', 'autopay'].forEach(function (k) { $('nt-' + k).checked = ntOn(k); });
     var o = phGet(); ['daily', 'bills', 'autopay', 'backup', 'budget'].forEach(function (k) { $('ph-' + k).checked = o[k] === true; });
     $('ph-time').value = o.time || '20:00'; $('ph-timerow').hidden = o.daily !== true;
+    var pst = $('ph-status'), pb = $('ph-testbtn'); if (pb) pb.hidden = !window.sbSchedule;
+    if (pst) { var x = ui.phst; pst.hidden = !(window.sbSchedule && x); if (x) pst.textContent = x.err ? 'Could not set reminders: ' + x.err : x.off ? 'Notifications are off for Spendbook, so the phone reminders were switched off. Turn notifications on in your phone Settings, Apps, Spendbook, Notifications, then tick them again.' : x.perm === 'denied' ? 'Notifications are blocked for Spendbook. Turn them on in your phone Settings, Apps, Spendbook, Notifications.' : x.perm === 'granted' ? 'Notifications allowed. ' + x.count + (x.count === 1 ? ' reminder is' : ' reminders are') + ' scheduled' + (x.pending !== undefined ? ' (' + x.pending + ' waiting on the phone)' : '') + '.' : 'Turn on a phone reminder to set it up.'; }
     $('ph-note').textContent = window.sbSchedule ? 'Your phone will ask for permission the first time you turn one on.' : 'These work in the Android app. Your choices are saved here and used once you install it.';
   }
   document.addEventListener('change', function (ev) {
@@ -3829,7 +4302,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (id === 'rlabelsa') { try { if (ev.target.checked) localStorage.removeItem('spendbook.noacctlabels'); else localStorage.setItem('spendbook.noacctlabels', '1'); } catch (er) {} renderAccounts(); return; }
     if (id === 'rlabels') { try { if (ev.target.checked) localStorage.removeItem('spendbook.nolabels'); else localStorage.setItem('spendbook.nolabels', '1'); } catch (er) {} renderList(); return; }
     if (id === 'hideamt') { try { if (ev.target.checked) localStorage.setItem('spendbook.hide', '1'); else localStorage.removeItem('spendbook.hide'); } catch (er) {} ui.peek = false; renderAll(); return; }
-    if (id.indexOf('ph-') === 0) { phSet(id === 'ph-time' ? 'time' : id.slice(3), id === 'ph-time' ? (ev.target.value || '20:00') : ev.target.checked); renderNotif(); try { if (window.sbSchedule) window.sbSchedule(phGet()); } catch (er) {} return; }
+    if (id.indexOf('ph-') === 0) { phSet(id === 'ph-time' ? 'time' : id.slice(3), id === 'ph-time' ? (ev.target.value || '20:00') : ev.target.checked); renderNotif(); schedNow(); return; }
     if (id.indexOf('nt-') === 0) {
       var o = {}; try { o = JSON.parse(localStorage.getItem('spendbook.notif') || '{}'); } catch (er) {}
       o[id.slice(3)] = ev.target.checked; try { localStorage.setItem('spendbook.notif', JSON.stringify(o)); } catch (er) {}
@@ -3885,14 +4358,14 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   $('xlsx').addEventListener('click', exportReport);
 
   try { if (localStorage.getItem('spendbook.demo20')) { var lbk = +localStorage.getItem('spendbook.lastbk') || 0; if (lbk && Date.now() - lbk > 15 * 86400000) localStorage.removeItem('spendbook.lastbk'); localStorage.removeItem('spendbook.demo20'); } } catch (er) {}
-  function bkStamp() { try { localStorage.setItem('spendbook.lastbk', String(Date.now())); localStorage.removeItem('spendbook.bklater'); } catch (er) {} renderBk(); }
+  function bkStamp() { try { localStorage.setItem('spendbook.lastbk', String(Date.now())); localStorage.removeItem('spendbook.bklater'); } catch (er) {} renderBk(); schedSoon(); }
   function bkFreq() { try { var v = localStorage.getItem('spendbook.bkfreq'); return v === null ? 14 : +v; } catch (er) { return 14; } }
   function bkDays() { var t = 0; try { t = +localStorage.getItem('spendbook.lastbk') || 0; } catch (er) {} return t ? Math.floor((Date.now() - t) / 86400000) : null; }
   function renderBk() {
     var d = bkDays(), lb = $('lastbk'), bn = $('bkbanner'); if (!lb || !bn) return;
     var lt = 0; try { lt = +localStorage.getItem('spendbook.lastbk') || 0; } catch (er) {}
     lb.textContent = d === null ? 'No backup made on this device yet.' : 'Last backup: ' + new Date(lt).toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' (' + (d === 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago') + ').';
-    if ($('bkfreq')) ddRender('bkfreq', [{ v: '7', t: 'Every week' }, { v: '14', t: 'Every 2 weeks' }, { v: '30', t: 'Every month' }, { v: '0', t: 'Never' }], String(bkFreq()), function (v) { try { localStorage.setItem('spendbook.bkfreq', v); } catch (er) {} renderBk(); }, 'Reminder');
+    if ($('bkfreq')) ddRender('bkfreq', [{ v: '7', t: 'Every week' }, { v: '14', t: 'Every 2 weeks' }, { v: '30', t: 'Every month' }, { v: '0', t: 'Never' }], String(bkFreq()), function (v) { try { localStorage.setItem('spendbook.bkfreq', v); } catch (er) {} renderBk(); schedSoon(); }, 'Reminder');
     var later = 0; try { later = +localStorage.getItem('spendbook.bklater') || 0; } catch (er) {}
     var first = 0; try { first = +localStorage.getItem('spendbook.bkstart') || 0; if (!first && S.tx.length > 0) { first = Date.now(); localStorage.setItem('spendbook.bkstart', String(first)); } } catch (er) {}
     var age = first ? Math.floor((Date.now() - first) / 86400000) : 0;
@@ -3946,6 +4419,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         var have = {}; S.tx.forEach(function (x) { have[x.id] = 1; });
         var added = 0;
         (Array.isArray(o.quick) ? o.quick : []).forEach(function (q) { if (q && q.id && q.amt > 0 && !S.quick.some(function (y) { return y.id === q.id; })) S.quick.push({ id: q.id, name: String(q.name || ''), type: q.type === 'income' ? 'income' : q.type === 'investment' ? 'investment' : 'expense', amt: +q.amt, cat: String(q.cat || 'Other'), sub: String(q.sub || ''), acct: q.acct || null, plat: String(q.plat || ''), note: String(q.note || ''), nb: !!q.nb, tags: Array.isArray(q.tags) && q.tags.length ? q.tags.map(String) : undefined }); });
+        (Array.isArray(o.trips) ? o.trips : []).forEach(function (t) { if (t && t.id && t.name && t.start && t.end && t.end >= t.start && !S.trips.some(function (y) { return y.id === t.id; })) S.trips.push({ id: String(t.id), name: String(t.name).slice(0, 24), start: String(t.start), end: String(t.end), budget: +t.budget > 0 ? +t.budget : 0, nb: t.nb !== false, man: t.man ? true : undefined, oend: !t.man && t.oend ? String(t.oend) : undefined, log: t.man && Array.isArray(t.log) ? t.log.filter(function (x) { return x && x.s; }).map(function (x) { var o2 = x.e ? { s: String(x.s), e: String(x.e) } : { s: String(x.s) }; if (+x.ts > 0) o2.ts = +x.ts; if (+x.te > 0) o2.te = +x.te; return o2; }) : undefined, st: t.man ? (t.st === 'running' || t.st === 'ended' ? t.st : 'planned') : (t.st === 'ended' ? 'ended' : undefined) }); });
         (Array.isArray(o.auto) ? o.auto : []).forEach(function (r) { if (r && r.id && r.acct && r.amt > 0 && r.day >= 1 && r.day <= 31 && r.next && acctById(r.acct) && !S.auto.some(function (y) { return y.id === r.id; })) { S.auto.push(r); added++; } });
         (Array.isArray(o.xf) ? o.xf : []).forEach(function (x) {
           if (x && x.id && x.amt > 0 && !S.xf.some(function (y) { return y.id === x.id; })) S.xf.push({ id: x.id, from: x.from, to: x.to, fromName: String(x.fromName || 'Account'), toName: String(x.toName || 'Account'), amt: +x.amt, date: String(x.date || today()), note: String(x.note || '') });
@@ -3953,7 +4427,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         (Array.isArray(o.accts) ? o.accts : []).forEach(function (x) { if (x && x.id && !acctById(x.id)) { var ra = { id: x.id, name: String(x.name || 'Account'), bal: +x.bal || 0 }; if (x.kind && KPH[x.kind]) ra.kind = x.kind; if (x.kind === 'card') { if (+x.limit > 0) ra.limit = +x.limit; var bd = x.billDay || x.payDay; if (bd >= 1 && bd <= 31) { ra.billDay = Math.floor(bd); ra.billFrom = (typeof x.billFrom === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.billFrom)) ? x.billFrom : today(); if (+x.grace > 0 && +x.grace <= 120) ra.grace = Math.floor(+x.grace); } } S.accts.push(ra); } });
         inTx.forEach(function (x) {
           if (x && x.id && x.date && x.amt > 0 && !have[x.id]) {
-            S.tx.push({ id: x.id, type: x.type === 'income' ? 'income' : x.type === 'investment' ? 'investment' : 'expense', amt: +x.amt, cat: String(x.cat || 'Other'), sub: String(x.sub || ''), note: String(x.note || ''), date: String(x.date), acct: x.acct && acctById(x.acct) ? x.acct : null, plat: String(x.plat || ''), nb: !!x.nb, red: x.type === 'investment' && !!x.red, pay: x.type === 'investment' && !!x.pay && !x.red, chg: x.type === 'investment' && !!x.chg && !x.red && !x.pay, hid: x.type === 'investment' && !!x.hid, adj: x.adj ? true : undefined, cb: x.type === 'expense' && x.cb && x.cb.amt > 0 ? (Array.isArray(x.cb.list) ? { amt: +x.cb.amt, list: x.cb.list.map(function (y) { return { amt: +y.amt, to: y.to || '', own: y.own || '', xid: y.xid || 0 }; }) } : { amt: +x.cb.amt, to: x.cb.to || '', own: x.cb.own || '', xid: x.cb.xid || 0 }) : undefined, refunded: x.type === 'expense' && x.refunded ? true : undefined, rf: x.type === 'expense' && x.refunded && x.rf ? x.rf : undefined, rv: x.type === 'investment' && x.red && x.rv !== undefined && x.rv !== null ? +x.rv : undefined, tags: Array.isArray(x.tags) && x.tags.length ? x.tags.map(String) : undefined }); added++;
+            S.tx.push({ id: x.id, type: x.type === 'income' ? 'income' : x.type === 'investment' ? 'investment' : 'expense', amt: +x.amt, cat: String(x.cat || 'Other'), sub: String(x.sub || ''), note: String(x.note || ''), date: String(x.date), acct: x.acct && acctById(x.acct) ? x.acct : null, plat: String(x.plat || ''), nb: !!x.nb, trip: x.trip ? String(x.trip) : undefined, tnb: x.tnb ? true : undefined, red: x.type === 'investment' && !!x.red, pay: x.type === 'investment' && !!x.pay && !x.red, chg: x.type === 'investment' && !!x.chg && !x.red && !x.pay, hid: x.type === 'investment' && !!x.hid, adj: x.adj ? true : undefined, cb: x.type === 'expense' && x.cb && x.cb.amt > 0 ? (Array.isArray(x.cb.list) ? { amt: +x.cb.amt, list: x.cb.list.map(function (y) { return { amt: +y.amt, to: y.to || '', own: y.own || '', xid: y.xid || 0 }; }) } : { amt: +x.cb.amt, to: x.cb.to || '', own: x.cb.own || '', xid: x.cb.xid || 0 }) : undefined, refunded: x.type === 'expense' && x.refunded ? true : undefined, rf: x.type === 'expense' && x.refunded && x.rf ? x.rf : undefined, rv: x.type === 'investment' && x.red && x.rv !== undefined && x.rv !== null ? +x.rv : undefined, tags: Array.isArray(x.tags) && x.tags.length ? x.tags.map(String) : undefined }); added++;
           }
         });
         var oc = o.cats;
@@ -4065,6 +4539,9 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   $('amt').addEventListener('input', pfoSync);
   $('pfo').addEventListener('change', function () { if ($('pfo').checked && !isPro()) { $('pfo').checked = false; limShow('pfo'); } ui.pfoManual = false; ui.pfoAdding = false; renderPFO(); });
   $('pfoamt').addEventListener('input', function () { ui.pfoManual = true; });
+  $('date').addEventListener('change', renderTripSel);
+  $('tripchk').addEventListener('change', function () { ui.tripOff = !$('tripchk').checked; renderTripSel(); });
+  document.addEventListener('change', function (ev) { var x = ev.target; if (x && x.id === 'tr-nb' && x.checked && !isPro()) { x.checked = false; limShow('tnb'); } });
   $('nb').addEventListener('change', function () { if ($('nb').checked && !isPro()) { $('nb').checked = false; limShow('nb'); } renderLeft(); });
   $('date').addEventListener('change', renderLeft);
 
@@ -4084,7 +4561,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   }
   var APP_VERSION = '1.0', PLAY_ID = '', FEEDBACK_EMAIL = 'goeasydigi@gmail.com', PRIVACY_URL = '';
   $('mnver').textContent = 'v' + APP_VERSION;
-  var MNT = { backup: 'Backup and restore', reports: 'Export reports', data: 'Data tools', pro: 'Spendbook Pro', theme: 'Appearance', notif: 'Notifications', help: 'Help and tips', tour: 'Guided tour', feedback: 'Send feedback', rate: 'Rate the app', about: 'Privacy policy' };
+  var MNT = { trips: 'Trips', backup: 'Backup and restore', reports: 'Export reports', data: 'Data tools', pro: 'Spendbook Pro', theme: 'Appearance', notif: 'Notifications', help: 'Help and tips', tour: 'Guided tour', feedback: 'Send feedback', rate: 'Rate the app', about: 'Privacy policy' };
   function mnHide() { $('menu').hidden = true; $('mpage').hidden = true; $('burger').setAttribute('aria-expanded', 'false'); }
   function mnClose() {
     var wasPad = !$('pad').hidden || !$('kb').hidden; if (wasPad) vkClose();
@@ -4098,6 +4575,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (v === 'theme' || v === 'data') { try { renderSettings(); } catch (er) {} }
     if (v === 'reports') renderReports();
     if (v === 'pro') renderPro();
+    if (v === 'trips') { ui.tv = 'list'; renderTrips(); }
     if (v === 'tour') $('tourtopics').innerHTML = TOPICS.filter(function (x) { return !x[2] || GATED; }).map(function (x) { var k = TOPICS.indexOf(x), lock = x[2] && !isPro(); return '<button type="button" class="chip" data-act="tour-topic" data-v="' + k + '"' + (lock ? ' disabled aria-disabled="true" style="opacity:.55"' : '') + '>' + esc(x[0]) + (x[2] ? ' <span class="protag">' + (lock ? 'Pro only' : 'Pro') + '</span>' : '') + '</button>'; }).join('');
     if (v === 'help') helpFilter();
     if (v === 'feedback') renderFb();
@@ -4213,10 +4691,10 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   }
 
   function applyFilter() {
-    var on = !!ui.budgetOnly, el = $('sumfilter');
-    el.setAttribute('aria-pressed', String(on));
-    el.textContent = on ? 'In budget' : 'All';
-    el.title = on ? 'Showing spending without entries marked Not in budget. Tap to show all.' : 'Tap to hide entries marked Not in budget';
+    var tm = !!(ui.sumTrip && activeTrip()), on = !!ui.budgetOnly && !tm, el = $('sumfilter');
+    el.setAttribute('aria-pressed', String(on || tm));
+    el.textContent = tm ? 'Trip' : on ? 'In budget' : 'All';
+    el.title = tm ? 'Showing only the trip in progress. Tap to show all.' : on ? 'Showing spending without entries marked Not in budget. Tap to show all.' : 'Tap to hide entries marked Not in budget';
   }
   function defSum() { return popOn() && S.tx.length > 0; }
   function applySum() {
@@ -4388,8 +4866,9 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   }
   function quickAdd(id) {
     var q = S.quick.filter(function (x) { return x.id === id; })[0]; if (!q) return;
-    var rec = { id: Date.now() * 1000 + Math.floor(Math.random() * 1000), type: q.type, amt: q.amt, cat: q.cat, sub: q.sub || '', acct: q.acct && acctById(q.acct) ? q.acct : null, plat: q.plat || '', note: q.note || '', date: today(), nb: !!q.nb, red: !!q.red, pay: !!q.pay, chg: !!q.chg, rv: q.rv };
+    var rec = { id: Date.now() * 1000 + Math.floor(Math.random() * 1000), type: q.type, amt: q.amt, cat: q.cat, sub: q.sub || '', acct: q.acct && acctById(q.acct) ? q.acct : null, plat: q.plat || '', note: q.note || '', date: today(), nb: !!q.nb, trip: tripFor(today()) || undefined, red: !!q.red, pay: !!q.pay, chg: !!q.chg, rv: q.rv };
     if (q.tags && q.tags.length) rec.tags = q.tags.slice();
+    if (rec.trip) { var qt = tripById(rec.trip); if (qt && qt.nb && !rec.nb) { rec.nb = true; rec.tnb = true; } } else delete rec.trip;
     q.uses = (q.uses || 0) + 1;
     S.tx.push(rec); adjust(rec, 1); cycCache = null; ui.month = cyc(today()); save(); renderAll();
     showToast('Added ' + (isIn(q) ? '+' : '') + money(inAmt(q)) + ' \u00B7 ' + qLabel(q), function () {
@@ -4403,7 +4882,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   }
   window.SBClosePad = function () { vkClose(); };
   window.SB = { getTab: function () { return ui.tab; }, setTab: function (n) { ui.tab = n; renderTabs(); renderAll(); window.scrollTo(0, 0); } };
-  function syncPro() { var a = $('mnprosec'), b = document.querySelector('.mnitem[data-v=pro]'); if (a) a.hidden = !GATED; if (b) b.hidden = !GATED; if ($('toppro')) $('toppro').hidden = !(GATED && S.pro === true); document.body.classList.toggle('ispro', isPro()); }
+  function syncPro() { var a = $('mnprosec'), b = document.querySelector('.mnitem[data-v=pro]'); if (a) a.hidden = !GATED; if (b) b.hidden = !GATED; if ($('toppro')) $('toppro').hidden = !(GATED && isPro()); document.body.classList.toggle('ispro', isPro()); }
   function renderAll() {
     syncPro();
     if (!ui.sumTouched && !(ui.tour >= 0) && ui.sumOpen !== defSum()) { ui.sumOpen = defSum(); applySum(); }
@@ -4652,7 +5131,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
 
   load(); ensurePFO(); ensureChg(); probe();
   ui.sumOpen = defSum();
-  try { ui.budgetOnly = localStorage.getItem('spendbook.sumbudget') === '1'; } catch (er) {}
+  try { var sb0 = localStorage.getItem('spendbook.sumbudget'); ui.budgetOnly = sb0 === '1'; ui.sumTrip = sb0 === '2'; } catch (er) {}
   try { ui.incNB = localStorage.getItem('spendbook.incnb') !== '0'; } catch (er) {}
   try { $('totinv').checked = localStorage.getItem('spendbook.totinv') === '1'; } catch (er) {}
   $('tagsform').addEventListener('change', function () { S.tagsInForm = $('tagsform').checked; save(); if (!ui.editing) resetTagsDefault(); renderTagChips(); renderSettings(); });
@@ -4722,7 +5201,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   applySum(); applyFilter();
   ui.month = cyc(today());
   resetForm(); applyFormMode(); renderTabs(); renderAll();
-  runAutopay(); document.addEventListener('visibilitychange', function () { if (!document.hidden) runAutopay(); });
+  runAutopay(); schedSoon(); setTimeout(function () { billCheck(false); }, 1200); document.addEventListener('visibilitychange', function () { if (!document.hidden) { runAutopay(); schedSoon(); billCheck(false); } });
 })();
   /* ---------- Back button: other tabs go back to Entries; Entries asks before leaving ---------- */
   // Chrome ignores history entries added without a tap, so every entry is added from a tap/key press (on touch screens a tap only counts when the finger lifts).
@@ -4785,6 +5264,5 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     document.getElementById('exitleave').addEventListener('click', function () { leaving = true; document.getElementById('exitbox').hidden = true; try { history.back(); } catch (er) {} });
   })();
 </script>
-
 
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body></html>
