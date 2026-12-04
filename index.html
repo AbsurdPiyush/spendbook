@@ -894,6 +894,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         <h2>Year summary</h2>
         <div class="kpis" id="ykpis"></div>
       </section>
+      <div class="seg" id="ycalseg" hidden><button type="button" data-act="ycal" data-v="cyc" aria-pressed="true">Cycles</button><button type="button" data-act="ycal" data-v="mon" aria-pressed="false">Months</button></div>
       <section class="panel">
         <h2>Where income went</h2>
         <div id="ychartA"></div>
@@ -2873,10 +2874,20 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     }).join('') + (keys.length > 10 ? '<button type="button" class="btn ghost" style="margin-top:12px" data-act="bdmore" data-k="' + bdK + '">' + (bdAll ? 'Show less' : 'Show ' + bdHid + ' more') + '</button>' : '') : '<div class="muted">Nothing recorded in this ' + cw() + ' yet.</div>');
   }
   function renderYear() {
-    var y = ui.year, ys = String(y), MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], ML = 'JFMAMJJASOND', ycyc = salOn() ? cycPer().filter(function (p) { return p.start.slice(0, 4) === ys; }).map(function (p) { return p.start; }) : [], NC = 12, ykOf = function (i) { for (var q = 0; q < ycyc.length; q++) if (+ycyc[q].slice(5, 7) - 1 === i) return ycyc[q]; return ''; },
-      colOf = function (d) { var k = cyc(d); if (salOn()) { var ky = k.slice(0, 4); if (ky < ys) return 0; if (ky > ys) return 11; } return +k.slice(5, 7) - 1; },
-      ycl = function (i) { return salOn() ? (ykOf(i) ? cycLabel(ykOf(i), true) : MN[i]) : cycOn() ? cycLabel(ys + '-' + pad(i + 1), true) : MN[i]; };
-    var items = S.tx.filter(function (e) { return !e.hid && !e.refunded && !(e.adj && e.type === 'income') && cyc(e.date).slice(0, 4) === ys; });
+    var y = ui.year, ys = String(y), MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], ML = 'JFMAMJJASOND', salV = salOn(), calV = salV && !!ui.yCal, cycV = salV && !calV;
+    var cols = [];
+    if (cycV) {
+      var pers = cycPer().filter(function (p) { return p.start.slice(0, 4) === ys; }), cn0 = 0, fm = pers.length ? +pers[0].start.slice(5, 7) - 1 : 12;
+      for (var m0 = 0; m0 < fm; m0++) cols.push({ key: null, x: ML.charAt(m0), name: MN[m0] + ' ' + ys, start: ys + '-' + pad(m0 + 1) + '-01' });
+      pers.forEach(function (p) { cols.push({ key: p.start, x: p.kind === 'month' ? ML.charAt(+p.start.slice(5, 7) - 1) : 'C' + (++cn0), name: cycLabel(p.start, true), start: p.start, d: p.kind === 'month' ? 0 : cycDays(p.start) }); });
+      while (cols.length < 12) cols.push({ key: null, x: '', name: 'Not started yet', start: '9999-12-31' });
+    }
+    var NC = cycV ? cols.length : 12,
+      colOf = function (d) { if (cycV) { var k0 = cyc(d); for (var q = 0; q < cols.length; q++) if (cols[q].key === k0) return q; return 0; } if (calV) return +d.slice(5, 7) - 1; return +cyc(d).slice(5, 7) - 1; },
+      ycl = function (i) { return cycV ? cols[i].name : calV ? MN[i] : cycOn() ? cycLabel(ys + '-' + pad(i + 1), true) : MN[i]; },
+      xlab = function (i) { return cycV ? cols[i].x : ML.charAt(i); };
+    $('ycalseg').hidden = !salV; if (salV) { $('ycalseg').children[0].setAttribute('aria-pressed', String(!calV)); $('ycalseg').children[1].setAttribute('aria-pressed', String(calV)); }
+    var items = S.tx.filter(function (e) { return !e.hid && !e.refunded && !(e.adj && e.type === 'income') && (calV ? e.date.slice(0, 4) : cyc(e.date).slice(0, 4)) === ys; });
     var sp = [], inc = [], cs = [], i, nbOn = !ui.incNB, nbe = nbTest(), hasNB = nbOn && items.some(nbe);
     var ec = [], spAll = [];
     for (i = 0; i < NC; i++) { spAll.push(0); sp.push(0); inc.push(0); cs.push(0); ec.push(0); }
@@ -2886,7 +2897,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       else if (e.type === 'income') inc[m] += e.amt;
     });
     var tS = sum(items, 'expense'), tI = sum(items, 'income'), tV = items.filter(function (e) { return e.type === 'investment'; }).reduce(function (a, e) { return a + invAmt(e); }, 0);
-    var nowD = new Date(), cn = cyc(today()), months = salOn() ? (y < +today().slice(0, 4) ? 12 : y === +today().slice(0, 4) ? +today().slice(5, 7) : 0) : y < +cn.slice(0, 4) ? 12 : y === +cn.slice(0, 4) ? +cn.slice(5, 7) : 0;
+    var nowD = new Date(), cn = cyc(today()), months = cycV ? cols.filter(function (c) { return c.start <= today(); }).length : calV ? (y < +today().slice(0, 4) ? 12 : y === +today().slice(0, 4) ? +today().slice(5, 7) : 0) : y < +cn.slice(0, 4) ? 12 : y === +cn.slice(0, 4) ? +cn.slice(5, 7) : 0;
         var avg = months ? tS / months : 0;
     var cbY = r2(items.reduce(function (a, e) { return a + (e.type === 'expense' && e.cb ? e.cb.amt : 0); }, 0));
     $('ylabel').textContent = y;
@@ -2906,11 +2917,11 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       (yInv.some(function (e) { return e.red; }) ? yg('Investment summary',
       '<div><small>Redeemed</small><b class="tnum">' + mm(yRedP) + '</b>' + (yRedV !== yRedP ? '<span class="ksub">Received ' + mm(yRedV) + '</span>' : '') + '</div>' +
       '<div><small>Net invested</small><b class="tnum" style="' + (yNet < 0 ? 'color:var(--warn)' : '') + '">' + (yNet < 0 ? '\u2212' : '') + mm(Math.abs(yNet)) + '</b></div>') : '');
-    var W = 360, H = 190, L = 40, R = 8, T = 16, B = 28, pw = W - L - R, ph = H - T - B, bw = pw / NC;
+    var W = 360, H = cycV ? 202 : 190, L = 40, R = 8, T = 16, B = cycV ? 40 : 28, pw = W - L - R, ph = H - T - B, bw = pw / NC;
     function grid(top) { var g = ''; [0, .5, 1].forEach(function (f) { var yy = T + ph - ph * f, v = top * f; g += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '"/><text x="' + (L - 6) + '" y="' + (yy + 3) + '" text-anchor="end">' + (v >= 1000 ? (v / 1000) + 'k' : v) + '</text>'; }); return g; }
     function band(i) { return ui.yMon === i ? '<rect class="sel" x="' + (L + i * bw) + '" y="' + T + '" width="' + bw + '" height="' + ph + '" rx="4"/>' : ''; }
     function hit(i, lbl) { return '<rect class="hit" data-act="ymon" data-i="' + i + '" x="' + (L + i * bw) + '" y="' + T + '" width="' + bw + '" height="' + (ph + B) + '" role="button" aria-label="' + lbl + '"/>'; }
-    function xl(i) { return '<text x="' + (L + i * bw + bw / 2) + '" y="' + (H - 12) + '" text-anchor="middle">' + ML.charAt(i) + '</text>'; }
+    function xl(i) { var cx = L + i * bw + bw / 2; return '<text x="' + cx + '" y="' + (T + ph + 16) + '" text-anchor="middle">' + xlab(i) + '</text>' + (cycV && cols[i].d ? '<text x="' + cx + '" y="' + (T + ph + 28) + '" text-anchor="middle" style="font-size:8px;fill:var(--muted)">' + cols[i].d + 'd</text>' : ''); }
     // chart A: where income went (spent + saved stack up to income; overspend in warn colour)
     var tops = spAll.map(function (v, k) { return Math.max(v, inc[k]); }), topA = niceMaxF(Math.max.apply(null, tops)), mxA = Math.max.apply(null, tops), sw = bw * .56;
     var a = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Where income went each month of ' + y + ': spent, saved or overspent">' + grid(topA);
@@ -3593,6 +3604,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (a === 'pieslice') { var pk = t.getAttribute('data-k'); ui.pieSel = ui.pieSel === pk ? '' : pk; renderStats(); return; }
     if (a === 'pieview') { ui.pie = t.dataset.v === 'pie'; try { localStorage.setItem('spendbook.pie', ui.pie ? '1' : ''); } catch (er) {} renderStats(); return; }
     if (a === 'statview') { ui.statView = t.dataset.v; ui.yMon = null; renderStats(); return; }
+    if (a === 'ycal') { ui.yCal = t.dataset.v === 'mon'; ui.yMon = null; renderYear(); return; }
     if (a === 'ymon') { var yi = Number(t.dataset.i); ui.yMon = ui.yMon === yi ? null : yi; renderYear(); return; }
     if ((a === 'prev' || a === 'next') && ui.tab === 'stats' && ui.statView === 'year') { ui.year += a === 'next' ? 1 : -1; ui.yMon = null; renderStats(); return; }
     if ((a === 'prev' || a === 'next') && ui.tab === 'stats') { ui.sMonth = a === 'next' ? cycNext(sMon()) : cycPrev(sMon()); renderStats(); return; }
