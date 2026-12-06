@@ -3052,7 +3052,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         '<div><small>Spent</small><b class="tnum">' + mm(bspent) + '</b></div>' +
         '<div><small>Daily average</small><b class="tnum">' + mm(exps.length ? bspent / elapsed : 0) + '</b></div>' +
         '<div><small>Biggest expense</small><b class="tnum">' + (big ? mm(big.amt) : '\u2013') + '</b></div>' +
-        '<div><small>' + (isCur ? 'Projected spend' : (cycOn() ? 'Cycle spend' : 'Month spend')) + '</small><b class="tnum">' + mm(isCur && exps.length ? bspent / elapsed * dim : bspent) + '</b></div>') + invGroup;
+        (!isCur && S.budget > 0 ? (function () { var lb = r2(S.budget * bFac(ui.month) - bspent); return '<div><small>' + (lb < 0 ? 'Over budget' : 'Left from budget') + '</small><b class="tnum" style="' + (lb < 0 ? 'color:var(--warn)' : 'color:var(--good)') + '">' + mm(Math.abs(lb)) + '</b></div>'; })() :
+        '<div><small>' + (isCur ? 'Projected spend' : (cycOn() ? 'Cycle spend' : 'Month spend')) + '</small><b class="tnum">' + mm(isCur && exps.length ? bspent / elapsed * dim : bspent) + '</b></div>')) + invGroup;
     (function () {
       var rc = $('recap'), ex = nbFilter(items).filter(function (e) { return e.type === 'expense'; }), rsp = sum(ex, 'expense');
       if (!ex.length) { rc.hidden = true; return; }
@@ -5327,6 +5328,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     document.getElementById('exitleave').addEventListener('click', function () { leaving = true; document.getElementById('exitbox').hidden = true; try { history.back(); } catch (er) {} });
   })();
 </script>
+
 
 
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body></html>
