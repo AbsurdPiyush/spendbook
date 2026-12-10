@@ -1947,10 +1947,10 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     $('nbwrap').hidden = ui.type !== 'expense';
     renderTripSel();
     if (ui.type !== 'investment') { $('red').checked = false; $('pay').checked = false; $('chg').checked = false; }
-    if (ui.type !== 'investment' || ui.editing) $('hid').checked = false;
+    if (ui.type !== 'investment' || (ui.editing && !ui.editHid)) $('hid').checked = false;
     $('invopts').hidden = ui.type !== 'investment'
     $('redwrap').hidden = ui.type !== 'investment'; $('paywrap').hidden = ui.type !== 'investment'; $('chgwrap').hidden = ui.type !== 'investment';
-    $('hidwrap').hidden = ui.type !== 'investment' || !!ui.editing; $('date').disabled = $('hid').checked;
+    $('hidwrap').hidden = ui.type !== 'investment' || (!!ui.editing && !ui.editHid); $('date').disabled = $('hid').checked;
     syncInvTiles();
     var isRed = ui.type === 'investment' && $('red').checked, isPay = ui.type === 'investment' && $('pay').checked;
     var isChg = ui.type === 'investment' && $('chg').checked;
@@ -2288,7 +2288,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   }
   function renderAcctSelect() {
     var has = S.accts.length > 0;
-    var acctOff = ui.type === 'investment' && !ui.editing && $('hid').checked;
+    var acctOff = ui.type === 'investment' && (!ui.editing || ui.editHid) && $('hid').checked;
     if (acctOff) ui.acct = '';
     $('acctdd').parentNode.classList.toggle('off', acctOff || !!ui.foundFor);
     $('acctdd').parentNode.hidden = false; $('platdd').parentNode.classList.toggle('full', false);
@@ -2328,7 +2328,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   function snapPre() { if (!ui.editing && !ui.qEditing && !ui.foundFor) ui.pre = { type: ui.type, sel: ui.sel, sub: ui.sub, acct: ui.acct, plat: ui.plat, tags: (ui.tags || []).slice() }; }
   function restorePre() { var p = ui.pre; ui.pre = null; if (!p) return; ui.type = p.type; ui.sel = p.sel; ui.sub = p.sub; ui.acct = p.acct; ui.plat = p.plat; ui.tags = p.tags; renderChips(); renderAcctSelect(); formSync(); }
   function resetForm() {
-    ui.qErr = ''; ui.editing = null; ui.adding = null; $('nb').checked = false; $('red').checked = false; $('pay').checked = false; $('hid').checked = false; $('chg').checked = false; $('rv').value = ''; $('amt').value = ''; $('note').value = ''; $('date').value = today(); ui.tripOff = false; ui.trip = ''; ui.sub = ''; ui.plat = ''; ui.tags = S.tagsInForm ? S.tags.filter(function (x) { return S.tagsD.indexOf(x) >= 0 && S.tagsA.indexOf(x) < 0 && S.tagsHide.indexOf(x) < 0; }) : []; $('pfo').checked = false; $('pfoamt').value = ''; ui.pfoManual = false; ui.pfoSub = ''; ui.pfoAdding = false;
+    ui.qErr = ''; ui.editing = null; ui.editHid = false; ui.adding = null; $('nb').checked = false; $('red').checked = false; $('pay').checked = false; $('hid').checked = false; $('chg').checked = false; $('rv').value = ''; $('amt').value = ''; $('note').value = ''; $('date').value = today(); ui.tripOff = false; ui.trip = ''; ui.sub = ''; ui.plat = ''; ui.tags = S.tagsInForm ? S.tags.filter(function (x) { return S.tagsD.indexOf(x) >= 0 && S.tagsA.indexOf(x) < 0 && S.tagsHide.indexOf(x) < 0; }) : []; $('pfo').checked = false; $('pfoamt').value = ''; ui.pfoManual = false; ui.pfoSub = ''; ui.pfoAdding = false;
     ui.foundFor = null; $('date').removeAttribute('max'); $('foundnote').hidden = true; $('formtitle').textContent = 'Add entry';
      $('cancelbtn').hidden = true; formErrHome(); $('formerr').textContent = '';
     renderChips(); renderAcctSelect(); formSync();
@@ -2425,13 +2425,14 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   };
   function syncInvTiles() {
     var cur = ['red', 'pay', 'chg', 'hid'].filter(function (k) { return $(k).checked; })[0] || '';
-    if ($('invdesc')) $('invdesc').textContent = INVDESC[cur];
+    if ($('invdesc')) $('invdesc').textContent = ui.editing && ui.editHid ? 'An existing holding stays existing. To change its type, delete it and add it again.' : INVDESC[cur];
     document.querySelectorAll('#invtiles .itile').forEach(function (b) {
-      var v = b.dataset.v; b.hidden = v === 'hid' && !!ui.editing; b.setAttribute('aria-checked', String(v === cur));
+      var v = b.dataset.v, lk = !!(ui.editing && ui.editHid); b.hidden = v === 'hid' && !!ui.editing && !ui.editHid; b.setAttribute('aria-checked', String(v === cur));
+      b.disabled = lk && v !== 'hid'; b.style.opacity = lk && v !== 'hid' ? '.4' : '';
     });
   }
   $('invtiles').addEventListener('click', function (ev) {
-    var b = ev.target.closest && ev.target.closest('.itile'); if (!b) return;
+    var b = ev.target.closest && ev.target.closest('.itile'); if (!b || (ui.editing && ui.editHid)) return;
     var v = b.dataset.v;
     if (!v) { ['red', 'pay', 'chg', 'hid'].forEach(function (k) { $(k).checked = false; }); $('red').dispatchEvent(new Event('change')); }
     else { $(v).checked = true; $(v).dispatchEvent(new Event('change')); }
@@ -2477,7 +2478,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       if (!(pa > 0)) { formErr('Enter the amount paid for others.', $('pfobox').querySelector('.catrow')); return; }
       if (r2(pa) > r2(amt)) { formErr('Amount for others cannot be more than the total.', $('pfobox').querySelector('.catrow')); return; }
     }
-    var rec = { type: ui.type, amt: r2(amt), cat: ui.type === 'investment' && $('chg').checked ? 'Charges' : ui.sel, sub: ui.type === 'investment' && $('chg').checked ? '' : ui.sub || '', acct: ui.acct === '' || (ui.type === 'investment' && $('hid').checked && !ui.editing) ? null : ui.acct, plat: ui.plat || '', note: $('note').value.trim(), date: date, nb: ui.type === 'expense' && $('nb').checked, red: ui.type === 'investment' && $('red').checked, pay: ui.type === 'investment' && $('pay').checked, hid: ui.type === 'investment' && !ui.editing && $('hid').checked, chg: ui.type === 'investment' && $('chg').checked };
+    var rec = { type: ui.type, amt: r2(amt), cat: ui.type === 'investment' && $('chg').checked ? 'Charges' : ui.sel, sub: ui.type === 'investment' && $('chg').checked ? '' : ui.sub || '', acct: ui.acct === '' || (ui.type === 'investment' && $('hid').checked && (!ui.editing || ui.editHid)) ? null : ui.acct, plat: ui.plat || '', note: $('note').value.trim(), date: date, nb: ui.type === 'expense' && $('nb').checked, red: ui.type === 'investment' && $('red').checked, pay: ui.type === 'investment' && $('pay').checked, hid: ui.type === 'investment' && !ui.editing && $('hid').checked, chg: ui.type === 'investment' && $('chg').checked };
     if (ui.tags.length) rec.tags = ui.tags.slice();
     tripApply(rec);
     if (rec.red) rec.rv = r2(parseFloat($('rv').value));
@@ -2623,7 +2624,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
           return '<div class="item"><span class="dot" style="background:var(--muted)"></span><span class="t"><b>' + (out ? 'Transfer to ' : 'Transfer from ') + esc(other) + '</b>' + (x.note ? '<span>' + esc(x.note) + '</span>' : '') + '</span><span class="a tnum">' + (out ? '−' : '+') + money(x.amt) + '</span></div>';
         }
         var e = r.e, open = ui.open === e.id, a = e.acct ? acctById(e.acct) : null;
-        var second = [e.note, a ? a.name : '', e.plat || '', e.hid ? 'Existing · no transaction date' : '', e.auto ? 'Autopay' : '', e.refunded ? 'Refunded' : '', e.chg ? 'Charge (reduces gain)' : e.pay ? 'Payout (gain)' : e.red ? 'Redeemed ' + money(e.amt) + (e.rv !== undefined && e.rv !== null ? (gainOf(e) >= 0 ? ' · gain ' : ' · loss ') + money(Math.abs(gainOf(e))) : '') : '', isNB(e) ? 'Not in budget' : '', (e.tags || []).map(function (x) { return '#' + x; }).join(' ')].filter(Boolean).join(' · ');
+        var second = [e.note, a ? a.name : '', e.plat || '', e.hid ? 'Existing · without date' : '', e.auto ? 'Autopay' : '', e.refunded ? 'Refunded' : '', e.chg ? 'Charge (reduces gain)' : e.pay ? 'Payout (gain)' : e.red ? 'Redeemed ' + money(e.amt) + (e.rv !== undefined && e.rv !== null ? (gainOf(e) >= 0 ? ' · gain ' : ' · loss ') + money(Math.abs(gainOf(e))) : '') : '', isNB(e) ? 'Not in budget' : '', (e.tags || []).map(function (x) { return '#' + x; }).join(' ')].filter(Boolean).join(' · ');
         var h = '<button class="item" data-act="toggle" data-id="' + e.id + '" aria-expanded="' + open + '"><span class="dot" style="background:' + catColor(e.type, e.cat) + '"></span>' +
           '<span class="t"><b>' + esc(e.cat) + (e.sub ? ' › ' + esc(e.sub) : '') + (e.tourdemo ? ' <em class="dmtag">Dummy · tour only</em>' : '') + (e.trip && tripById(e.trip) ? ' <em class="triptag">' + esc(tripById(e.trip).name) + '</em>' : '') + '</b>' + (second || e.cb ? '<span>' + esc(second) + (e.cb ? (second ? ' ' : '') + '<em class="cbtag">Cashback ' + money(e.cb.amt) + '</em>' : '') + '</span>' : '') + '</span>' +
           '<span class="a tnum ' + (isIn(e) ? 'inc' : '') + '"' + (e.refunded ? ' style="text-decoration:line-through;opacity:.55"' : '') + '>' + (isIn(e) ? '+' : '') + money(inAmt(e)) + '</span></button>';
@@ -3809,7 +3810,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'edit') {
       var e = S.tx.filter(function (x) { return x.id === id; })[0]; if (!e) return;
       ui.foundFor = null; $('date').removeAttribute('max'); $('foundnote').hidden = true; $('formtitle').textContent = 'Edit entry';
-      snapPre(); ui.editing = id; ui.tags = (e.tags || []).slice(); ui.type = e.type; ui.sel = e.cat; ui.sub = e.sub || ''; ui.acct = e.acct || ''; ui.plat = e.plat || ''; ui.tripOff = !e.trip; ui.trip = e.trip || ''; $('nb').checked = !!e.nb; $('red').checked = !!e.red; $('pay').checked = !!e.pay; $('chg').checked = !!e.chg; $('rv').value = e.red ? (e.rv !== undefined && e.rv !== null ? e.rv : e.amt) : '';
+      snapPre(); ui.editing = id; ui.tags = (e.tags || []).slice(); ui.type = e.type; ui.sel = e.cat; ui.sub = e.sub || ''; ui.acct = e.acct || ''; ui.plat = e.plat || ''; ui.tripOff = !e.trip; ui.trip = e.trip || ''; $('nb').checked = !!e.nb; ui.editHid = !!e.hid; $('hid').checked = !!e.hid; $('red').checked = !!e.red; $('pay').checked = !!e.pay; $('chg').checked = !!e.chg; $('rv').value = e.red ? (e.rv !== undefined && e.rv !== null ? e.rv : e.amt) : '';
       $('amt').value = e.amt; $('note').value = e.note; $('date').value = e.date;
       $('formtitle').hidden = false; $('submitbtn').textContent = 'Save'; $('cancelbtn').hidden = false;
       renderChips(); renderAcctSelect(); formShow();
