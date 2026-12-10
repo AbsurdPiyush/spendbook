@@ -1406,7 +1406,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   var KEY = 'spendbook.v1';
   function cat(n, subs) { return { n: n, subs: subs || [], budget: 0 }; }
   var S = {
-    tx: [], accts: [], xf: [], auto: [], quick: [], trips: [], plats: ['Amazon', 'Uber'], iplats: ['Trading App'], isrc: ['Employer'], tags: ['trip'], rpresets: [], tagsA: [], tagsInForm: false, tagsD: [], tagsHide: [], invAdjC: {}, invAdjPC: {}, budget: 0, cur: '₹', curCode: 'INR',
+    tx: [], accts: [], xf: [], auto: [], quick: [], trips: [], plats: ['Amazon', 'Uber'], iplats: ['Trading App'], isrc: ['Employer'], tags: ['trip'], rpresets: [], tagsA: [], tagsInForm: false, tagsD: [], tagsHide: [], invAdjC: {}, invAdjPC: {}, invAdjPS: {}, budget: 0, cur: '₹', curCode: 'INR',
     cats: {
       expense: [cat('Food'), cat('Bills'), cat('Shopping'), cat('Other')],
       income: [cat('Salary'), cat('Other')],
@@ -1626,6 +1626,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   function cycPrev(key) { if (salOn()) { var P = cycPer(), i = perIdx(key); return P[Math.max(0, i - 1)].start; } var p = key.split('-'), d = new Date(+p[0], +p[1] - 2, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
   function cycNext(key) { if (salOn()) { var P = cycPer(), i = perIdx(key); return P[Math.min(P.length - 1, i + 1)].start; } var p = key.split('-'), d = new Date(+p[0], +p[1], 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
   function cycDays(key) { var r = cycPlan(key); return Math.round((parseD(r[1]) - parseD(r[0])) / 86400000) + 1; }
+  function madeD(e) { if (e.made) return e.made; var t = e.id > 1e15 ? Math.floor(e.id / 1000) : 0; return t ? dstr(new Date(t)) : e.date; }
+  function listD(e) { return e.hid ? madeD(e) : e.date; }
   function dstr(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function today() { return dstr(new Date()); }
   function parseD(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
@@ -1769,8 +1771,9 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       S.tagsInForm = o.tagsInForm === true;
       if (Array.isArray(o.tagsHide)) S.tagsHide = o.tagsHide.map(String).filter(function (n) { return S.tags.indexOf(n) >= 0; });
       if (Array.isArray(o.tagsD)) S.tagsD = o.tagsD.map(String).filter(function (n) { return S.tags.indexOf(n) >= 0; });
-      if (o.invAdjC && typeof o.invAdjC === 'object') S.invAdjC = o.invAdjC;
+      if (o.invAdjC && typeof o.invAdjC === 'object') { S.invAdjC = o.invAdjC; Object.keys(S.invAdjC).forEach(function (c) { var mm0 = S.invAdjC[c], k0 = '\u0000nosub'; if (mm0 && mm0[k0] !== undefined) { mm0[''] = r2((mm0[''] || 0) + mm0[k0]); delete mm0[k0]; } }); }
       if (o.invAdjPC && typeof o.invAdjPC === 'object') S.invAdjPC = o.invAdjPC;
+      if (o.invAdjPS && typeof o.invAdjPS === 'object') S.invAdjPS = o.invAdjPS;
       if (typeof o.budget === 'number') S.budget = o.budget;
       if (o.bsrc === 'inc' || o.bsrc === 'spend') S.bsrc = o.bsrc; if (+o.bpct >= 1 && +o.bpct <= 100) S.bpct = Math.round(+o.bpct); S.bauto = !!o.bauto; if (typeof o.bat === 'string') S.bat = o.bat;
       if (o.cycle && typeof o.cycle === 'object') S.cycle = { mode: o.cycle.mode, day: o.cycle.day, wait: o.cycle.wait, scat: o.cycle.scat, ssub: o.cycle.ssub, smin: o.cycle.smin, sgap: o.cycle.sgap, exp: o.cycle.exp };
@@ -1787,7 +1790,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   function save() {
     cycCache = null;
     try { schedSoon(); budgetAlert(); } catch (er) {}
-    try { localStorage.setItem(KEY, JSON.stringify({ pro: S.pro === true, tx: S.tx.filter(function (x) { return !x.tourdemo; }), accts: S.accts, xf: S.xf, auto: S.auto, quick: S.quick, trips: S.trips, plats: S.plats, iplats: S.iplats, isrc: S.isrc, tags: S.tags, rpresets: S.rpresets, tagsA: S.tagsA, tagsInForm: S.tagsInForm, tagsD: S.tagsD, tagsHide: S.tagsHide, invAdjC: S.invAdjC, invAdjPC: S.invAdjPC, budget: S.budget, bsrc: S.bsrc, bpct: S.bpct, bauto: S.bauto, bat: S.bat, cycle: S.cycle, cur: S.cur, curCode: S.curCode, cats: S.cats })); $('storewarn').hidden = true; }
+    try { localStorage.setItem(KEY, JSON.stringify({ pro: S.pro === true, tx: S.tx.filter(function (x) { return !x.tourdemo; }), accts: S.accts, xf: S.xf, auto: S.auto, quick: S.quick, trips: S.trips, plats: S.plats, iplats: S.iplats, isrc: S.isrc, tags: S.tags, rpresets: S.rpresets, tagsA: S.tagsA, tagsInForm: S.tagsInForm, tagsD: S.tagsD, tagsHide: S.tagsHide, invAdjC: S.invAdjC, invAdjPC: S.invAdjPC, invAdjPS: S.invAdjPS, budget: S.budget, bsrc: S.bsrc, bpct: S.bpct, bauto: S.bauto, bat: S.bat, cycle: S.cycle, cur: S.cur, curCode: S.curCode, cats: S.cats })); $('storewarn').hidden = true; }
     catch (e) { $('storewarn').hidden = false; }
   }
   function probe() { try { localStorage.setItem('spendbook.probe', '1'); localStorage.removeItem('spendbook.probe'); } catch (e) { $('storewarn').hidden = false; } }
@@ -1966,7 +1969,23 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   function redHold() {
     var h = {}, K = '\u0001';
     S.tx.forEach(function (e) { if (e.type !== 'investment' || e.chg || e.id === ui.editing) return; var k = e.cat + K + (e.sub || '') + K + (e.plat || ''); h[k] = r2((h[k] || 0) + invAmt(e)); });
-    Object.keys(S.invAdjPC || {}).forEach(function (pl) { Object.keys(S.invAdjPC[pl]).forEach(function (c) { var k = c + K + '' + K + pl; h[k] = r2((h[k] || 0) + S.invAdjPC[pl][c]); }); });
+    var PS = S.invAdjPS || {}, PC = S.invAdjPC || {}, legacy = {};
+    function addH(c, sb, pl, v) { var k1 = c + K + sb + K + pl; h[k1] = r2((h[k1] || 0) + v); }
+    Object.keys(PC).forEach(function (pl) { Object.keys(PC[pl]).forEach(function (c) {
+      var bys = (PS[pl] || {})[c] || {}, left = PC[pl][c];
+      Object.keys(bys).forEach(function (sb) { addH(c, sb, pl, bys[sb]); left -= bys[sb]; });
+      if (Math.abs(left) > 0.004) { legacy[c] = legacy[c] || {}; legacy[c][pl] = r2(left); }
+    }); });
+    // Older balance edits saved only their platform. When all of a category's older edits sit on one platform,
+    // the subcategory split shown in Accounts tells where each part belongs; otherwise they stay under No subcategory.
+    Object.keys(legacy).forEach(function (c) {
+      var pls = Object.keys(legacy[c]), need = {}, ac = S.invAdjC[c] || {};
+      Object.keys(ac).forEach(function (sb) { need[sb] = ac[sb]; });
+      Object.keys(PS).forEach(function (pl) { var bys = PS[pl][c] || {}; Object.keys(bys).forEach(function (sb) { need[sb] = (need[sb] || 0) - bys[sb]; }); });
+      var tot = Object.keys(need).reduce(function (t, sb) { return t + need[sb]; }, 0);
+      if (pls.length === 1 && Math.abs(tot - legacy[c][pls[0]]) < 0.01) Object.keys(need).forEach(function (sb) { if (Math.abs(need[sb]) > 0.004) addH(c, sb, pls[0], need[sb]); });
+      else pls.forEach(function (pl) { addH(c, '', pl, legacy[c][pl]); });
+    });
     var out = []; Object.keys(h).forEach(function (k) { if (h[k] > 0.004) { var p = k.split(K); out.push({ c: p[0], s: p[1], p: p[2], v: h[k] }); } });
     return out;
   }
@@ -1998,7 +2017,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var box = $('redinfo'); box.hidden = !on; if (!on) { box.innerHTML = ''; return; }
     var av = redAvail();
     box.innerHTML = !redHold().length ? '<div class="fine">Nothing is invested yet, so there is nothing to redeem.</div>' : av === null ? '<div class="fine">Pick the category, subcategory and platform to see how much you can redeem.</div>' :
-      '<div class="fine">Available to redeem: <b>' + money(av) + '</b></div><div class="redq">' + [25, 50, 75, 100].map(function (q) { return '<button type="button" class="rqb" data-act="red-pct" data-p="' + q + '"' + (av > 0 ? '' : ' disabled') + '>' + (q === 100 ? 'All' : q === 50 ? 'Half' : q + '%') + '</button>'; }).join('') + '</div>';
+      '<div class="fine">Available to redeem in ' + esc([ui.sel].concat(ui.sub ? [ui.sub] : (clist('investment')[cidx('investment', ui.sel)] || { subs: [] }).subs.length ? ['No subcategory'] : []).concat([ui.plat || 'No platform']).join(' \u203a ')) + ': <b>' + money(av) + '</b></div><div class="redq">' + [25, 50, 75, 100].map(function (q) { return '<button type="button" class="rqb" data-act="red-pct" data-p="' + q + '"' + (av > 0 ? '' : ' disabled') + '>' + (q === 100 ? 'All' : q === 50 ? 'Half' : q + '%') + '</button>'; }).join('') + '</div>';
     redMark(); rvGL();
   }
   function redMark() {
@@ -2468,6 +2487,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       if (e) { adjust(e, -1); e.type = rec.type; e.amt = rec.amt; e.cat = rec.cat; e.sub = rec.sub; e.acct = rec.acct; e.plat = rec.plat; e.note = rec.note; e.date = rec.date; e.nb = rec.nb; if (rec.trip) e.trip = rec.trip; else delete e.trip; if (rec.tnb) e.tnb = true; else delete e.tnb; e.red = rec.red; e.pay = rec.pay; e.chg = rec.chg; if (rec.tags) e.tags = rec.tags; else delete e.tags; if (rec.red) e.rv = rec.rv; else delete e.rv; adjust(e, 1); }
     } else {
       rec.id = Date.now() * 1000 + Math.floor(Math.random() * 1000);
+      if (rec.hid) rec.made = today();
       var fAdj = ui.foundFor ? S.tx.filter(function (x) { return x.id === ui.foundFor; })[0] : null; if (fAdj) adjLock = true;
       if (pfoOn) {
         ensurePFO();
@@ -2535,17 +2555,17 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (ui.loadFor !== ui.month) { ui.loadN = 0; ui.loadAll = false; ui.loadFor = ui.month; }
     var keys = [], base = null;
     normMonth(); var kk = ui.month; keys.push(kk);
-    function olderThan(k) { return S.tx.filter(function (e) { return !e.hid && cyc(e.date) < k; }); }
+    function olderThan(k) { return S.tx.filter(function (e) { return (!e.hid || e.type === 'investment') && cyc(listD(e)) < k; }); }
     for (var li = 0; li < (ui.loadN || 0); li++) { var pk0 = cycPrev(kk); if (pk0 === kk) break; kk = pk0; keys.push(kk); }
     if (!hasF && ui.loadAll) { while (olderThan(kk).length) { var pk2 = cycPrev(kk); if (pk2 === kk) break; kk = pk2; keys.push(kk); } }
     base = kk;
     var showAll = hasF && (ui.fAll || ui.loadAll);
-    var items = showAll ? S.tx.filter(function (e) { return !e.hid; }) : S.tx.filter(function (e) { return !e.hid && keys.indexOf(cyc(e.date)) >= 0; });
+    var items = showAll ? S.tx.filter(function (e) { return !e.hid || e.type === 'investment'; }) : S.tx.filter(function (e) { return (!e.hid || e.type === 'investment') && keys.indexOf(cyc(listD(e))) >= 0; });
     var loadBtn = '';
     if (!showAll) {
       var pk1 = cycPrev(base), olds = olderThan(base);
       if (pk1 !== base && olds.length) {
-        var dm = {}; olds.forEach(function (e) { dm[cyc(e.date)] = 1; });
+        var dm = {}; olds.forEach(function (e) { dm[cyc(listD(e))] = 1; });
         loadBtn = '<div class="loadwrap"><button type="button" class="btn ghost" data-act="loadprev">Load ' + esc(cycLabel(pk1)) + '</button>' + (Object.keys(dm).length > 1 ? '<button type="button" class="btn ghost" data-act="loadall">Load all months</button>' : '') + '</div>';
       }
     }
@@ -2553,7 +2573,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (filt) items = items.filter(function (e) { return e.acct === Number(filt); });
     items = listFilter(items);
     var xfs = filt && filt !== 'none' && !hasF ? S.xf.filter(function (x) { return keys.indexOf(cyc(x.date)) >= 0 && (x.from === Number(filt) || x.to === Number(filt)); }) : [];
-    var all = items.map(function (e) { return { k: 't', d: e.date, id: e.id, e: e }; }).concat(xfs.map(function (x) { return { k: 'x', d: x.date, id: x.id, x: x }; }));
+    var all = items.map(function (e) { return { k: 't', d: listD(e), id: e.id, e: e }; }).concat(xfs.map(function (x) { return { k: 'x', d: x.date, id: x.id, x: x }; }));
     all.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : b.id - a.id; });
     var sm = $('listsum');
     if (hasF) {
@@ -2585,7 +2605,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     all.forEach(function (r) { if (!groups[r.d]) { groups[r.d] = []; order.push(r.d); } groups[r.d].push(r); });
     var byMk = {}, secs = !hasF && keys.length > 1;
     var dayHtml = order.map(function (d) {
-      var g = groups[d], ents = g.filter(function (r) { return r.k === 't'; }).map(function (r) { return r.e; }), nn = net(ents);
+      var g = groups[d], ents = g.filter(function (r) { return r.k === 't' && !r.e.hid; }).map(function (r) { return r.e; }), nn = net(ents);
       var figs;
       if (filt && filt !== 'none' && !hasF) {
         var acc = acctById(Number(filt)), eff = 0;
@@ -2603,7 +2623,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
           return '<div class="item"><span class="dot" style="background:var(--muted)"></span><span class="t"><b>' + (out ? 'Transfer to ' : 'Transfer from ') + esc(other) + '</b>' + (x.note ? '<span>' + esc(x.note) + '</span>' : '') + '</span><span class="a tnum">' + (out ? '−' : '+') + money(x.amt) + '</span></div>';
         }
         var e = r.e, open = ui.open === e.id, a = e.acct ? acctById(e.acct) : null;
-        var second = [e.note, a ? a.name : '', e.plat || '', e.auto ? 'Autopay' : '', e.refunded ? 'Refunded' : '', e.chg ? 'Charge (reduces gain)' : e.pay ? 'Payout (gain)' : e.red ? 'Redeemed ' + money(e.amt) + (e.rv !== undefined && e.rv !== null ? (gainOf(e) >= 0 ? ' · gain ' : ' · loss ') + money(Math.abs(gainOf(e))) : '') : '', isNB(e) ? 'Not in budget' : '', (e.tags || []).map(function (x) { return '#' + x; }).join(' ')].filter(Boolean).join(' · ');
+        var second = [e.note, a ? a.name : '', e.plat || '', e.hid ? 'Existing · no transaction date' : '', e.auto ? 'Autopay' : '', e.refunded ? 'Refunded' : '', e.chg ? 'Charge (reduces gain)' : e.pay ? 'Payout (gain)' : e.red ? 'Redeemed ' + money(e.amt) + (e.rv !== undefined && e.rv !== null ? (gainOf(e) >= 0 ? ' · gain ' : ' · loss ') + money(Math.abs(gainOf(e))) : '') : '', isNB(e) ? 'Not in budget' : '', (e.tags || []).map(function (x) { return '#' + x; }).join(' ')].filter(Boolean).join(' · ');
         var h = '<button class="item" data-act="toggle" data-id="' + e.id + '" aria-expanded="' + open + '"><span class="dot" style="background:' + catColor(e.type, e.cat) + '"></span>' +
           '<span class="t"><b>' + esc(e.cat) + (e.sub ? ' › ' + esc(e.sub) : '') + (e.tourdemo ? ' <em class="dmtag">Dummy · tour only</em>' : '') + (e.trip && tripById(e.trip) ? ' <em class="triptag">' + esc(tripById(e.trip).name) + '</em>' : '') + '</b>' + (second || e.cb ? '<span>' + esc(second) + (e.cb ? (second ? ' ' : '') + '<em class="cbtag">Cashback ' + money(e.cb.amt) + '</em>' : '') + '</span>' : '') + '</span>' +
           '<span class="a tnum ' + (isIn(e) ? 'inc' : '') + '"' + (e.refunded ? ' style="text-decoration:line-through;opacity:.55"' : '') + '>' + (isIn(e) ? '+' : '') + money(inAmt(e)) + '</span></button>';
@@ -3120,10 +3140,12 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     });
     return { ent: ent, esub: esub };
   }
+  function noSubEnt(c) { var d = invSums(), es = d.esub[c] || {}; return r2((d.ent[c] || 0) - Object.keys(es).reduce(function (t, k) { return t + es[k]; }, 0)); }
   function invAdjSum(c, skipBlank) { var m = S.invAdjC[c] || {}, s = 0; Object.keys(m).forEach(function (k) { if (!(skipBlank && k === '')) s += m[k]; }); return s; }
   function invEditBar(m, c, s, cur) {
     var v = ui.invEd && ui.invEd.val !== undefined ? ui.invEd.val : cur, er = ui.invEd && ui.invEd.err ? '<div class="err" role="alert">' + esc(ui.invEd.err) + '</div>' : '';
-    return '<div style="display:flex;flex-direction:column;gap:6px;margin-top:6px"><div class="fld"><span class="flabel">Platform (needed when the balance changes)</span><div class="dd" id="invplatdd"></div></div>' +
+    var ci0 = m === 'c' ? cidx('investment', c) : -1, hasSub = ci0 >= 0 && clist('investment')[ci0].subs.length > 0;
+    return '<div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">' + (hasSub ? '<div class="catrow"><div class="fld"><span class="flabel">Subcategory</span><div class="dd" id="invsubdd"></div></div><div class="fld"><span class="flabel">Platform</span><div class="dd right" id="invplatdd"></div></div></div><div class="fine">The change goes to this subcategory and platform.</div>' : '<div class="fld"><span class="flabel">Platform (needed when the balance changes)</span><div class="dd" id="invplatdd"></div></div>') +
       rbar('', '<input id="invin" type="text" inputmode="decimal" value="' + esc(String(v)) + '" aria-label="Balance">', 'inv-save', 'inv-cancel', ' data-m="' + m + '" data-c="' + esc(c) + '" data-s="' + esc(s) + '"') + er + '</div>';
   }
   function invPlatDD() {
@@ -3133,6 +3155,13 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       var inp = $('invin'); if (inp) ui.invEd.val = inp.value;
       ui.invEd.plat = v; ui.invEd.err = ''; renderAccounts();
     }, 'Platform');
+    if ($('invsubdd')) {
+      var ci1 = cidx('investment', ui.invEd.c), sl = ci1 >= 0 ? clist('investment')[ci1].subs : [];
+      ddRender('invsubdd', sl.map(function (x) { return { v: x, t: x }; }).concat([{ v: '', t: 'No subcategory' }]), ui.invEd.sub || '', function (v) {
+        var inp2 = $('invin'); if (inp2) ui.invEd.val = inp2.value;
+        ui.invEd.sub = v; ui.invEd.err = ''; renderAccounts();
+      }, 'Subcategory');
+    }
   }
   function renderInv() {
     var d = invSums(), ent = d.ent, esub = d.esub, names = clist('investment').map(function (c) { return c.n; });
@@ -3155,12 +3184,12 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         var ci = cidx('investment', n), subs = ci >= 0 ? clist('investment')[ci].subs.slice() : [], es = esub[n] || {}, am = S.invAdjC[n] || {};
         Object.keys(es).concat(Object.keys(am)).forEach(function (s) { if (s && subs.indexOf(s) < 0) subs.push(s); });
         var used = 0, srows = subs.map(function (s) { var b = r2((es[s] || 0) + (am[s] || 0)); used += b; return [s, b]; });
-        var rest = r2(r.bal - used);
+        var rest = r2((ent[n] || 0) - Object.keys(es).reduce(function (t, k) { return t + es[k]; }, 0) + (am[''] || 0));
         body = '<div class="subrows" style="--cc:' + cc + '">' + srows.map(function (x) {
           var sp = r.bal > 0 ? Math.max(0, x[1]) / r.bal * 100 : 0;
           return '<div class="subrow"><span class="nm">' + esc(x[0]) + '</span><span class="tnum" style="display:inline-flex;align-items:center;gap:6px"><b>' + money(x[1]) + '</b> <span class="muted">' + sp.toFixed(0) + '%</span>' + rb('inv-edit', ' data-m="s" data-c="' + esc(n) + '" data-s="' + esc(x[0]) + '"', 'Edit balance of ' + x[0], 'pen', true) + '</span><div class="bar"><i style="width:' + sp.toFixed(1) + '%"></i></div></div>' +
             (ed && ed.m === 's' && ed.c === n && ed.s === x[0] ? invEditBar('s', n, x[0], x[1]) : '');
-        }).join('') + (srows.length && rest ? '<div class="subrow"><span class="nm">No subcategory</span><span class="tnum"><b>' + money(rest) + '</b></span></div>' : '') +
+        }).join('') + (srows.length && (rest || am[''] !== undefined) ? '<div class="subrow"><span class="nm">No subcategory</span><span class="tnum" style="display:inline-flex;align-items:center;gap:6px"><b>' + money(rest) + '</b>' + rb('inv-edit', ' data-m="n" data-c="' + esc(n) + '"', 'Edit balance of No subcategory', 'pen', true) + '</span>' + (ed && ed.m === 'n' && ed.c === n ? invEditBar('n', n, '', rest) : '') + '</div>' : '') +
           (srows.length ? '' : '<div class="muted">No subcategories yet. Add some in Settings under Categories, then set their balances here.</div>') + '</div>';
       }
       return '<div>' + head + bar + body + '</div>';
@@ -3296,7 +3325,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
 
   /* ---------- settings ---------- */
   var bkGen = '', bkSeq = 0;
-  function backupJson() { return JSON.stringify({ tx: S.tx.filter(function (x) { return !x.tourdemo; }), accts: S.accts, xf: S.xf, auto: S.auto, quick: S.quick, trips: S.trips, plats: S.plats, iplats: S.iplats, isrc: S.isrc, tags: S.tags, rpresets: S.rpresets, tagsA: S.tagsA, tagsInForm: S.tagsInForm, tagsD: S.tagsD, tagsHide: S.tagsHide, invAdjC: S.invAdjC, invAdjPC: S.invAdjPC, budget: S.budget, bsrc: S.bsrc, bpct: S.bpct, bauto: S.bauto, bat: S.bat, cycle: S.cycle, cur: S.cur, curCode: S.curCode, cats: S.cats }); }
+  function backupJson() { return JSON.stringify({ tx: S.tx.filter(function (x) { return !x.tourdemo; }), accts: S.accts, xf: S.xf, auto: S.auto, quick: S.quick, trips: S.trips, plats: S.plats, iplats: S.iplats, isrc: S.isrc, tags: S.tags, rpresets: S.rpresets, tagsA: S.tagsA, tagsInForm: S.tagsInForm, tagsD: S.tagsD, tagsHide: S.tagsHide, invAdjC: S.invAdjC, invAdjPC: S.invAdjPC, invAdjPS: S.invAdjPS, budget: S.budget, bsrc: S.bsrc, bpct: S.bpct, bauto: S.bauto, bat: S.bat, cycle: S.cycle, cur: S.cur, curCode: S.curCode, cats: S.cats }); }
   function bkB64(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); }
   function bkUnB64(str) { var s = atob(str.replace(/\s+/g, '')), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
   function bkXor(bytes) { var k = new TextEncoder().encode('spendbook'), out = new Uint8Array(bytes.length); for (var i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ k[i % k.length]; return out; }
@@ -3869,7 +3898,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'fb-attach') { $('fbpick').click(); }
     else if (a === 'pv-clear') { ui.pvConf = true; renderPriv(); }
     else if (a === 'pv-clear-no') { ui.pvConf = false; renderPriv(); }
-    else if (a === 'pv-clear-yes') { S.invAdjC = {}; S.invAdjPC = {}; S.tx = []; S.accts = []; S.xf = []; S.auto = []; S.trips = []; ui.pvConf = false; save(); resetForm(); renderAll(); renderPriv(); showToast('All data deleted.'); }
+    else if (a === 'pv-clear-yes') { S.invAdjC = {}; S.invAdjPC = {}; S.invAdjPS = {}; S.tx = []; S.accts = []; S.xf = []; S.auto = []; S.trips = []; ui.pvConf = false; save(); resetForm(); renderAll(); renderPriv(); showToast('All data deleted.'); }
     else if (a === 'rate-go') { if (PLAY_ID) location.href = 'market://details?id=' + PLAY_ID; else $('ratenote').textContent = 'Ratings open once Spendbook is on Google Play.'; }
     else if (a === 'ph-test') { if (window.sbNotifyNow) { var rr = window.sbNotifyNow('Spendbook', 'Test notification. Phone reminders are working.'); if (rr && rr.then) rr.then(function (x) { ui.phst = Object.assign({}, ui.phst || {}, { test: x }); var st = $('ph-status'); st.hidden = false; st.textContent = x === 'granted' ? 'Test sent. It should appear in a moment.' : x === 'denied' ? 'Notifications are blocked for Spendbook. Turn them on in your phone Settings, Apps, Spendbook, Notifications.' : String(x); }); } }
     else if (a === 'tour-next') { tourShow((ui.tour || 0) + 1); }
@@ -3909,27 +3938,36 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       S.tx = S.tx.filter(function (x) { return !isDummy(x); }); S.accts = S.accts.filter(function (x) { return !x.dum; }); if (ui.acct !== '' && !acctById(ui.acct)) ui.acct = ''; ui.confirmDummyDel = false; ui.open = null; save(); renderAll(); renderSettings(); showToast('Dummy data deleted.');
     }
     else if (a === 'clear-no') { ui.confirmClear = false; renderSettings(); }
-    else if (a === 'clear-yes') { S.invAdjC = {}; S.invAdjPC = {}; S.tx = []; S.accts = []; S.xf = []; S.auto = []; S.trips = []; ui.confirmClear = false; save(); resetForm(); renderAll(); renderSettings(); showToast('All data deleted.'); }
+    else if (a === 'clear-yes') { S.invAdjC = {}; S.invAdjPC = {}; S.invAdjPS = {}; S.tx = []; S.accts = []; S.xf = []; S.auto = []; S.trips = []; ui.confirmClear = false; save(); resetForm(); renderAll(); renderSettings(); showToast('All data deleted.'); }
     else if (a === 'ctype') { ui.ctype = t.dataset.v; ui.delCat = null; ui.delSub = null; ui.renCat = null; ui.renSub = null; ui.renErr = ''; renderSettings(); }
     else if (a === 'inv-edit') { ui.invEd = { m: t.dataset.m, c: t.dataset.c, s: t.dataset.s || '' }; renderAccounts(); }
     else if (a === 'inv-cancel') { ui.invEd = null; renderAccounts(); }
     else if (a === 'inv-save') {
       var iv = parseFloat($('invin').value), ic = t.dataset.c, is = t.dataset.s || '', im = t.dataset.m;
       if (isNaN(iv)) { $('invin').focus(); return; }
-      var isd = invSums(), cb = im === 's' ? ((isd.esub[ic] || {})[is] || 0) + ((S.invAdjC[ic] || {})[is] || 0) : (isd.ent[ic] || 0) + invAdjSum(ic), delta = r2(iv - cb);
+      var isd = invSums(), cb = im === 'n' ? noSubEnt(ic) + ((S.invAdjC[ic] || {})[''] || 0) : im === 's' ? ((isd.esub[ic] || {})[is] || 0) + ((S.invAdjC[ic] || {})[is] || 0) : (isd.ent[ic] || 0) + invAdjSum(ic), delta = r2(iv - cb);
       if (Math.abs(delta) < 0.005) { ui.invEd = null; renderAccounts(); return; }
       var ip = ui.invEd && ui.invEd.plat;
       if (!S.iplats.length) { ui.invEd.val = $('invin').value; ui.invEd.err = 'Add a platform first (Settings).'; renderAccounts(); return; }
       if (!ip) { ui.invEd.val = $('invin').value; ui.invEd.err = 'Pick the platform for this change.'; renderAccounts(); return; }
       var mp = S.invAdjC[ic] = S.invAdjC[ic] || {};
-      if (im === 's') mp[is] = r2(iv - ((isd.esub[ic] || {})[is] || 0));
-      else mp[''] = r2(iv - (isd.ent[ic] || 0) - invAdjSum(ic, true));
+      if (im === 'n') mp[''] = r2(iv - noSubEnt(ic));
+      else if (im === 's') mp[is] = r2(iv - ((isd.esub[ic] || {})[is] || 0));
+      else { var tk = ui.invEd.sub || ''; mp[tk] = r2((mp[tk] || 0) + delta); }
       Object.keys(mp).forEach(function (k) { if (Math.abs(mp[k]) < 0.005) delete mp[k]; });
       if (!Object.keys(mp).length) delete S.invAdjC[ic];
       var pp = S.invAdjPC[ip] = S.invAdjPC[ip] || {};
       pp[ic] = r2((pp[ic] || 0) + delta);
       Object.keys(pp).forEach(function (k) { if (Math.abs(pp[k]) < 0.005) delete pp[k]; });
       if (!Object.keys(pp).length) delete S.invAdjPC[ip];
+      var tsub = im === 's' ? is : im === 'c' ? (ui.invEd.sub || '') : '';
+      if (tsub) {
+        var psp = S.invAdjPS = S.invAdjPS || {}, psc = (psp[ip] = psp[ip] || {}), pss = (psc[ic] = psc[ic] || {});
+        pss[tsub] = r2((pss[tsub] || 0) + delta);
+        if (Math.abs(pss[tsub]) < 0.005) delete pss[tsub];
+        if (!Object.keys(pss).length) delete psc[ic];
+        if (!Object.keys(psc).length) delete psp[ip];
+      }
       ui.invEd = null; save(); renderAll();
     }
     else if (a === 'addplat') {
@@ -3944,6 +3982,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       else if (PL1.some(function (x, j) { return j !== ri2 && x.toLowerCase() === nn.toLowerCase(); })) { ui.platErr = 'That name already exists.'; renderSettings(); }
       else {
         PL1[ri2] = nn;
+        if (pk1 === 'i' && S.invAdjPS && S.invAdjPS[old]) { var mvs = S.invAdjPS[old]; delete S.invAdjPS[old]; var tgs = S.invAdjPS[nn] = S.invAdjPS[nn] || {}; Object.keys(mvs).forEach(function (c) { var tc = tgs[c] = tgs[c] || {}; Object.keys(mvs[c]).forEach(function (sb) { tc[sb] = r2((tc[sb] || 0) + mvs[c][sb]); }); }); }
         if (pk1 === 'i' && S.invAdjPC[old]) { var mv = S.invAdjPC[old]; delete S.invAdjPC[old]; var tg = S.invAdjPC[nn] = S.invAdjPC[nn] || {}; Object.keys(mv).forEach(function (c) { tg[c] = r2((tg[c] || 0) + mv[c]); }); }
         S.tx.forEach(function (x) { if (x.plat === old && x.type === pkType(pk1)) x.plat = nn; });
         S.quick.forEach(function (x) { if (x.plat === old && x.type === pkType(pk1)) x.plat = nn; });
@@ -4548,6 +4587,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
           var src = o.invAdjC[c]; if (!src || typeof src !== 'object') return; S.invAdjC[c] = S.invAdjC[c] || {};
           Object.keys(src).forEach(function (s) { if (typeof S.invAdjC[c][s] !== 'number' && isFinite(+src[s])) S.invAdjC[c][s] = +src[s]; });
         });
+        if (o.invAdjPS && typeof o.invAdjPS === 'object') { S.invAdjPS = S.invAdjPS || {}; Object.keys(o.invAdjPS).forEach(function (p) { var sp = o.invAdjPS[p]; if (!sp || typeof sp !== 'object') return; var dp = S.invAdjPS[p] = S.invAdjPS[p] || {}; Object.keys(sp).forEach(function (c) { var sc = sp[c]; if (!sc || typeof sc !== 'object' || dp[c]) return; dp[c] = {}; Object.keys(sc).forEach(function (sb) { if (isFinite(+sc[sb])) dp[c][sb] = +sc[sb]; }); }); }); }
         if (o.invAdjPC && typeof o.invAdjPC === 'object') Object.keys(o.invAdjPC).forEach(function (p) {
           var src = o.invAdjPC[p]; if (!src || typeof src !== 'object') return; S.invAdjPC[p] = S.invAdjPC[p] || {};
           Object.keys(src).forEach(function (c) { if (typeof S.invAdjPC[p][c] !== 'number' && isFinite(+src[c])) S.invAdjPC[p][c] = +src[c]; });
@@ -4809,6 +4849,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var old = c.n; c.n = nn;
     if (ui.ctype === 'income' && S.cycle && S.cycle.scat === old) { S.cycle.scat = nn; cycCache = null; }
     if (ui.ctype === 'investment' && S.invAdjC[old]) { S.invAdjC[nn] = S.invAdjC[old]; delete S.invAdjC[old]; }
+    if (ui.ctype === 'investment') [S.invAdjPC || {}, S.invAdjPS || {}].forEach(function (M) { Object.keys(M).forEach(function (pl) { if (M[pl][old] !== undefined) { M[pl][nn] = M[pl][old]; delete M[pl][old]; } }); });
     S.tx.concat(S.quick).forEach(function (x) { if (x.type === ui.ctype && x.cat === old) x.cat = nn; });
     var ok = ui.ctype + '|' + old, nk = ui.ctype + '|' + nn;
     if (ui.setOpen[ok] !== undefined) { ui.setOpen[nk] = ui.setOpen[ok]; delete ui.setOpen[ok]; }
@@ -4826,6 +4867,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     c.subs[k] = nn;
     if (ui.ctype === 'income' && S.cycle && S.cycle.scat === c.n && S.cycle.ssub === old) { S.cycle.ssub = nn; cycCache = null; }
     if (ui.ctype === 'investment' && S.invAdjC[c.n] && S.invAdjC[c.n][old] !== undefined) { S.invAdjC[c.n][nn] = S.invAdjC[c.n][old]; delete S.invAdjC[c.n][old]; }
+    if (ui.ctype === 'investment' && S.invAdjPS) Object.keys(S.invAdjPS).forEach(function (pl) { var cm = S.invAdjPS[pl][c.n]; if (cm && cm[old] !== undefined) { cm[nn] = cm[old]; delete cm[old]; } });
     S.tx.forEach(function (x) { if (x.type === ui.ctype && x.cat === c.n && x.sub === old) x.sub = nn; });
     if (ui.type === ui.ctype && ui.sel === c.n && ui.sub === old) ui.sub = nn;
     renDone(); save(); renderChips(); renderAll();
