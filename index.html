@@ -205,6 +205,9 @@ button { cursor: pointer; }
 .svedit { flex: none; background: var(--surface) !important; } .svedit svg { margin-right: 4px; }
 [data-tab-panel="settings"] > section[data-sv][hidden] { display: none; }
 [data-tab-panel="settings"] > section[data-sv]:not(#cyclepanel) > h2 { display: none; }
+.bkbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.trfil { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+.trtag { font-size: 10px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: rgba(180,83,26,.14); color: var(--warn); margin-left: 6px; white-space: nowrap; }
 .xlb { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; color: var(--muted); margin: 4px 2px -6px; }
 .xcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; }
 .xcard.xpad { padding: 12px; gap: 10px; }
@@ -484,6 +487,8 @@ body:has(#menu:not([hidden])) .fab, body:has(#mpage:not([hidden])) .fab { displa
 .chk { display: flex; align-items: center; gap: 10px; min-height: 28px; font-size: 14px; }
 .chk[hidden] { display: none; }
 .chk input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; margin: 0; }
+.chk.tgl { justify-content: space-between; min-height: 32px; } .chk input.swt { width: 36px; height: 20px; }
+.chk input.swt::after { width: 14px; height: 14px; top: 3px; left: 3px; } .chk input.swt:checked::after { transform: translateX(16px); }
 .bleft { font-size: 13px; color: var(--muted); margin-top: -4px; }
 .bleft b { color: var(--fg); font-weight: 600; }
 .bleft.over, .bleft.over b { color: var(--warn); }
@@ -932,9 +937,9 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       </div>
       <label class="triprow" id="tripwrap" hidden><span class="tripic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4m0 1h12l-2 4 2 4H4"/></svg></span><span class="triptx"><b id="triplbl">Trip</b><small id="tripsub"></small></span><input type="checkbox" id="tripchk" class="swt" role="switch" checked aria-label="Part of this trip"></label>
       <div class="fld" id="tagwrap" hidden><span class="flabel">Tags</span><div class="tagchips" id="tagchips"></div></div>
-      <label class="chk" id="nbwrap"><input type="checkbox" id="nb"> Don't count this toward budget <span class="protag">Pro</span></label>
+      <label class="chk tgl" id="nbwrap"><span>Don't count this toward budget <span class="protag">Pro</span></span><input type="checkbox" id="nb" class="swt" role="switch"></label>
       <div id="pfowrap" hidden>
-        <label class="chk"><input type="checkbox" id="pfo"> Paid for others <span class="protag">Pro</span></label>
+        <label class="chk tgl"><span>Paid for others <span class="protag">Pro</span></span><input type="checkbox" id="pfo" class="swt" role="switch"></label>
         <div id="pfobox" hidden>
           <div class="catrow">
             <div class="fld"><label class="flabel" for="pfoamt">Amount paid for others</label><input id="pfoamt" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" placeholder="0" aria-label="Amount paid for others" maxlength="12"></div>
@@ -1256,18 +1261,14 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   <div class="mpbody">
     <div class="mpp" id="mp-backup" hidden>
     <div class="xstat" id="lastbk"></div>
-    <div class="xlb">Back up</div>
+    <div class="xlb">Back up and restore</div>
     <div class="xcard xpad" id="bkpanel">
-      <div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18M12 12v8M9 15l3-3 3 3"/></svg></span><span class="xtx"><b>Save a backup file</b><small>Choose where to save or share it</small></span></div>
+      <div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></span><span class="xtx"><b>Your backup file</b><small>Save a copy, or add one back to this phone</small></span></div>
       <label class="xfld"><span class="xib" style="background:none;width:auto;height:auto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></span><input id="bkpw" type="text" maxlength="40" autocomplete="off" placeholder="Passphrase" aria-label="Backup passphrase" style="-webkit-text-security: disc"><small>optional</small></label>
-      <div class="fine">With a passphrase the file is encrypted. Forget it and that backup can't be opened.</div>
-      <button class="btn" type="button" data-act="bksave" style="width:100%"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Back up now</button>
+      <div class="fine">With a passphrase the backup is encrypted. Forget it and that backup can't be opened.</div>
+      <div class="bkbtns"><button class="btn" type="button" data-act="bksave"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Back up now</button><button class="btn ghost" type="button" data-act="bkpick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.6 14a8 8 0 1 0 1.7-8.4L4 10"/></svg>Restore</button></div>
+      <div class="fine">Restore adds the backup to this phone. Entries already here are kept and not doubled.</div>
       <div class="err" id="copymsg" style="color:var(--good)"></div>
-    </div>
-    <div class="xlb">Restore</div>
-    <div class="xcard xpad">
-      <div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.6 14a8 8 0 1 0 1.7-8.4L4 10"/></svg></span><span class="xtx"><b>Restore from a file</b><small>Adds the backup to this phone. Entries already here are kept and not doubled.</small></span></div>
-      <button class="btn ghost" type="button" data-act="bkpick" style="width:100%"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>Choose backup file</button>
       <div class="err" id="restoremsg"></div>
     </div>
     <div class="xlb">Reminder</div>
@@ -2146,7 +2147,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     $('pfoamt').value = a > 0 ? String(r2(a / 2)) : '';
   }
   function renderPFO() {
-    var show = ui.type === 'expense' && !ui.editing && !ui.qEditing && ui.sel !== pfoN() && ui.sel !== chgN();
+    var show = ui.type === 'expense' && !ui.qEditing && ui.sel !== pfoN() && ui.sel !== chgN();
     $('pfowrap').hidden = !show;
     if (!show) { $('pfo').checked = false; ui.pfoAdding = false; }
     var on = show && $('pfo').checked;
@@ -2264,7 +2265,10 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   function tripClean(keepOut) { var ids = {}; S.trips.forEach(function (t) { ids[t.id] = 1; }); S.tx.forEach(function (e) { if (e.trip && !ids[e.trip]) { delete e.trip; if (e.tnb) { if (!keepOut) e.nb = false; delete e.tnb; } } }); }
   function renderTripSel() {
     var w = $('tripwrap'); if (!w) return;
-    var cand = ui.type === 'expense' ? tripFor($('date').value || today()) : '', prev = ui.trip || '';
+    var ed = ui.editing ? S.tx.filter(function (x) { return x.id === ui.editing; })[0] : null;
+    // the trip for the entry's date; an expense already in a trip keeps showing that trip when no trip covers its date
+    var byDate = ui.type === 'expense' ? tripFor($('date').value || today()) : '';
+    var cand = ui.type === 'expense' ? (byDate || ((ed && ed.trip && tripById(ed.trip)) ? ed.trip : '')) : '', prev = ui.trip || '';
     w.hidden = !cand;
     if (!cand) { ui.trip = ''; return; }
     ui.trip = ui.tripOff ? '' : cand; $('tripchk').checked = !!ui.trip;
@@ -2282,6 +2286,40 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var t = ui.trip ? tripById(ui.trip) : null;
     if (t) { rec.trip = t.id; if (t.nb && rec.nb) rec.tnb = true; else delete rec.tnb; } else { delete rec.trip; delete rec.tnb; }
   }
+  function trPickCands() {
+    var pt = tripById(ui.tid), c0 = parseD(pt.start).getTime() - 30 * 86400000, c1 = parseD(pt.end).getTime() + 30 * 86400000, q = (ui.trQ || '').trim().toLowerCase();
+    return S.tx.filter(function (e) {
+      if (e.type !== 'expense' || e.trip === pt.id || e.refunded || e.hid || e.adj || e.tourdemo) return false;
+      if (e.trip && !tripById(e.trip)) { /* old trip gone: treat as no trip */ }
+      if (ui.trPF === 'near') { var dd = parseD(e.date).getTime(); if (dd < c0 || dd > c1) return false; }
+      if (ui.trCat && e.cat !== ui.trCat) return false;
+      if (ui.trSub && (e.sub || '') !== ui.trSub) return false;
+      if (ui.trAcct && (ui.trAcct === 'none' ? e.acct : String(e.acct) !== ui.trAcct)) return false;
+      var et = e.trip && tripById(e.trip) ? e.trip : '';
+      if (ui.trTr === 'none' && et) return false; if (ui.trTr && ui.trTr !== 'none' && et !== ui.trTr) return false;
+      if (q && [e.cat, e.sub || '', e.note || '', String(e.amt)].join(' ').toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id; });
+  }
+  function trPick() {
+    var pt = tripById(ui.tid); if (!pt || !$('trpl')) return;
+    var cats = clist('expense').map(function (c) { return c.n; }), ci = cats.indexOf(ui.trCat), subs = ci >= 0 ? clist('expense')[ci].subs : [];
+    if (ui.trCat && ci < 0) ui.trCat = ''; if (ui.trSub && subs.indexOf(ui.trSub) < 0) ui.trSub = '';
+    ddRender('trf-cat', [{ v: '', t: 'All' }].concat(cats.map(function (n) { return { v: n, t: n }; })), ui.trCat || '', function (v) { ui.trCat = v; ui.trSub = ''; ui.trN = 80; trPick(); }, 'Category');
+    ddRender('trf-sub', [{ v: '', t: 'All' }].concat(subs.map(function (n) { return { v: n, t: n }; })), ui.trSub || '', function (v) { ui.trSub = v; ui.trN = 80; trPick(); }, 'Subcategory');
+    $('trf-sub').classList.toggle('off', !ui.trCat);
+    ddRender('trf-acct', [{ v: '', t: 'All' }].concat(S.accts.map(function (a) { return { v: String(a.id), t: a.name }; })).concat([{ v: 'none', t: 'No account' }]), ui.trAcct || '', function (v) { ui.trAcct = v; ui.trN = 80; trPick(); }, 'Account');
+    ddRender('trf-trip', [{ v: '', t: 'Any' }, { v: 'none', t: 'Not in a trip' }].concat(S.trips.filter(function (x) { return x.id !== pt.id; }).map(function (x) { return { v: x.id, t: 'In ' + x.name }; })), ui.trTr || '', function (v) { ui.trTr = v; ui.trN = 80; trPick(); }, 'Trip');
+    var all = trPickCands(), n = ui.trN || 80, L = all.slice(0, n);
+    $('trpn').textContent = all.length ? 'Showing ' + L.length + ' of ' + all.length + ' \u00b7 Their dates stay as they are' : '';
+    $('trpl').innerHTML = (L.length ? L.map(function (e) { var on = !!ui.trSel[e.id], ot = e.trip ? tripById(e.trip) : null; return '<button type="button" class="tpick' + (on ? ' on' : '') + '" data-act="tr-sel" data-id="' + e.id + '"><span class="tpk">' + (on ? '&#10003;' : '') + '</span><span class="triptx"><b>' + esc(e.cat) + (e.sub ? ' \u00b7 ' + esc(e.sub) : '') + (ot ? '<span class="trtag">In ' + esc(ot.name) + '</span>' : '') + '</b><small>' + esc(fmtD(e.date)) + (e.note ? ' \u00b7 ' + esc(e.note) : '') + '</small></span><b>' + mm(e.amt) + '</b></button>'; }).join('') : '<div class="fine" style="color:var(--muted);margin:8px 0">No expenses match. Try All dates or clear a filter.</div>') +
+      (all.length > n ? '<button type="button" class="xlink" data-act="tr-more">Show ' + Math.min(80, all.length - n) + ' more</button>' : '');
+    var ids = Object.keys(ui.trSel), nsel = ids.length, mv = {};
+    S.tx.forEach(function (x) { if (ui.trSel[x.id] && x.trip && x.trip !== pt.id && tripById(x.trip)) mv[x.trip] = (mv[x.trip] || 0) + 1; });
+    var mk = Object.keys(mv), mt = mk.reduce(function (a, k) { return a + mv[k]; }, 0);
+    $('trmv').hidden = !mt; $('trmv').textContent = mt ? mt + (mt === 1 ? ' selected expense will move from ' : ' selected expenses will move from ') + mk.map(function (k) { return tripById(k).name; }).join(', ') + ' to ' + pt.name + '.' : '';
+    $('trpadd').disabled = !nsel; $('trpadd').textContent = nsel ? 'Add ' + nsel : 'Add';
+  }
   function renderTrips() {
     var h = '', tf = ui.tf;
     if (ui.tv === 'form') {
@@ -2296,15 +2334,15 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         '<div class="fine" id="tr-err" style="color:var(--bad,#c0392b)" hidden></div>' +
         '<div class="btns"><button type="button" class="btn" data-act="tr-save">Save trip</button><button type="button" class="btn ghost" data-act="tr-back">Cancel</button></div></section>';
     } else if (ui.tv === 'pick' && tripById(ui.tid)) {
-      var pt = tripById(ui.tid), c0 = parseD(pt.start).getTime() - 30 * 86400000, c1 = parseD(pt.end).getTime() + 30 * 86400000;
-      var cands = S.tx.filter(function (e) { if (e.type !== 'expense' || e.trip || e.refunded || e.hid || e.adj || e.tourdemo) return false; if (ui.trPF === 'near') { var dd = parseD(e.date).getTime(); return dd >= c0 && dd <= c1; } return true; }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-      var more = cands.length > 80; cands = cands.slice(0, 80);
-      var nsel = Object.keys(ui.trSel).length;
-      h += '<section class="panel"><h2>Add to ' + esc(pt.name) + '</h2><div class="fine" style="font-size:11px;color:var(--muted)">Tick the expenses to include. Their dates stay as they are.</div>' +
-        '<div class="tagchips" style="margin:10px 0"><button type="button" class="tagc" data-act="tr-pf" data-v="near" aria-pressed="' + (ui.trPF === 'near') + '">Near trip dates</button><button type="button" class="tagc" data-act="tr-pf" data-v="all" aria-pressed="' + (ui.trPF === 'all') + '">All expenses</button></div>' +
-        (cands.length ? cands.map(function (e) { var on = !!ui.trSel[e.id]; return '<button type="button" class="tpick' + (on ? ' on' : '') + '" data-act="tr-sel" data-id="' + e.id + '"><span class="tpk">' + (on ? '&#10003;' : '') + '</span><span class="triptx"><b>' + esc(e.cat) + (e.sub ? ' · ' + esc(e.sub) : '') + '</b><small>' + esc(fmtD(e.date)) + (e.note ? ' · ' + esc(e.note) : '') + '</small></span><b>' + mm(e.amt) + '</b></button>'; }).join('') : '<div class="fine" style="color:var(--muted);margin:8px 0">No expenses found. Try All expenses.</div>') +
-        (more ? '<div class="fine" style="font-size:10px;color:var(--muted)">Showing the latest 80.</div>' : '') + '</section>' +
-        '<div class="trbtns"><button type="button" class="trb" data-act="tr-open" data-id="' + esc(pt.id) + '">Cancel</button><button type="button" class="trb pri" data-act="tr-add"' + (nsel ? '' : ' disabled') + '>' + (nsel ? 'Add ' + nsel : 'Add') + '</button></div>';
+      var pt = tripById(ui.tid);
+      h += '<section class="panel"><h2>Add to ' + esc(pt.name) + '</h2>' +
+        '<label class="xfld" style="margin-top:4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><input id="trq" type="text" maxlength="30" autocomplete="off" placeholder="Search category, note or amount" value="' + esc(ui.trQ || '') + '"></label>' +
+        '<div class="tagchips" style="margin:10px 0 8px"><button type="button" class="tagc" data-act="tr-pf" data-v="near" aria-pressed="' + (ui.trPF === 'near') + '">Near trip dates</button><button type="button" class="tagc" data-act="tr-pf" data-v="all" aria-pressed="' + (ui.trPF === 'all') + '">All dates</button></div>' +
+        '<div class="trfil"><div class="fld"><span class="flabel">Category</span><div class="dd" id="trf-cat"></div></div><div class="fld"><span class="flabel">Subcategory</span><div class="dd right" id="trf-sub"></div></div>' +
+        '<div class="fld"><span class="flabel">Account</span><div class="dd" id="trf-acct"></div></div><div class="fld"><span class="flabel">Trip</span><div class="dd right" id="trf-trip"></div></div></div>' +
+        '<div class="fine" id="trpn" style="margin:10px 2px 6px"></div><div id="trpl"></div></section>' +
+        '<div class="fine" id="trmv" style="color:var(--warn);margin:-6px 2px 8px" hidden></div>' +
+        '<div class="trbtns"><button type="button" class="trb" data-act="tr-open" data-id="' + esc(pt.id) + '">Cancel</button><button type="button" class="trb pri" data-act="tr-add" id="trpadd" disabled>Add</button></div>';
     } else if (ui.tv === 'detail' && tripById(ui.tid)) {
       var t = tripById(ui.tid), ex = tripEntries(t), tot = r2(ex.reduce(function (a, e) { return a + e.amt; }, 0)), td = today();
       var st = tState(t), started = st !== 1, over = st === 2, days = tripDays(t), elapsed, remDays;
@@ -2367,6 +2405,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       });
     }
     $('tripbody').innerHTML = h;
+    if (ui.tv === 'pick' && tripById(ui.tid)) trPick();
   }
   function tripRead() { var tf = ui.tf; if (!$('tr-name')) return; tf.name = $('tr-name').value.trim(); if ($('tr-start')) { tf.start = $('tr-start').value; tf.end = $('tr-end').value; } tf.budget = $('tr-bud').value.trim(); tf.nb = $('tr-nb').checked; }
   function tripSave() {
@@ -2576,7 +2615,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       if (!miss && $('red').checked && !(rvv >= 0)) { miss = 'Enter the redemption value.'; $('rv').focus(); }
       if (miss) { formErr(miss, /redeem at most|Nothing is invested/.test(miss) ? $('bleft') : /subcategory/.test(miss) ? $('subdd') : /category/.test(miss) ? $('catdd') : /platform/i.test(miss) ? $('platdd') : /redemption/i.test(miss) ? $('rv') : $('acctdd')); return; }
     }
-    var pfoOn = ui.type === 'expense' && !ui.editing && !ui.qEditing && ui.sel !== pfoN() && ui.sel !== chgN() && $('pfo').checked, pa = 0;
+    var pfoOn = ui.type === 'expense' && !ui.qEditing && ui.sel !== pfoN() && ui.sel !== chgN() && $('pfo').checked, pa = 0;
     if (pfoOn) {
       pa = parseFloat($('pfoamt').value);
       if (!(pa > 0)) { formErr('Enter the amount paid for others.', $('pfobox').querySelector('.catrow')); return; }
@@ -2590,6 +2629,14 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (ui.editing) {
       var e = S.tx.filter(function (x) { return x.id === ui.editing; })[0];
       if (e) { adjust(e, -1); e.type = rec.type; e.amt = rec.amt; e.cat = rec.cat; e.sub = rec.sub; e.acct = rec.acct; e.plat = rec.plat; e.note = rec.note; e.date = rec.date; e.nb = rec.nb; if (rec.trip) e.trip = rec.trip; else delete e.trip; if (rec.tnb) e.tnb = true; else delete e.tnb; e.red = rec.red; e.pay = rec.pay; e.chg = rec.chg; if (rec.tags) e.tags = rec.tags; else delete e.tags; if (rec.red) e.rv = rec.rv; else delete e.rv; adjust(e, 1); }
+      // Paid for others turned on while editing: this entry keeps the rest, a new entry holds the others' share
+      if (e && pfoOn) {
+        ensurePFO(); adjust(e, -1);
+        var pr2 = JSON.parse(JSON.stringify(e)); pr2.amt = r2(pa); pr2.cat = pfoN(); pr2.sub = ui.pfoSub || ''; pr2.id = Date.now() * 1000 + Math.floor(Math.random() * 1000); delete pr2.rv; delete pr2.tags; if (e.tags) pr2.tags = e.tags.slice();
+        var rem2 = r2(amt - pa);
+        if (rem2 > 0) { e.amt = rem2; adjust(e, 1); } else S.tx = S.tx.filter(function (x) { return x !== e; });
+        S.tx.push(pr2); adjust(pr2, 1);
+      }
     } else {
       rec.id = Date.now() * 1000 + Math.floor(Math.random() * 1000);
       if (rec.hid) rec.made = today();
@@ -3500,7 +3547,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     { tab: 'entries', sel: '#acctdd', top: 1, fld: 1, t: 'Account', x: "Choose the bank, card or wallet the money moved through, and its balance updates. Leave it as No account if you do not track it. Add accounts in the Accounts tab." },
     { tab: 'entries', sel: '#platdd', top: 1, fld: 1, t: 'Paid to', x: "Who you paid. For income this becomes Income source, and for investments it becomes Platform. Add new names here, or in Settings." },
     { tab: 'entries', sel: '#form .fields', top: 1, t: 'Note and date', x: "Add a short note if you like. The date starts as today, so change it when you are adding an older entry." },
-    { tab: 'entries', sel: '#nbwrap', top: 1, t: 'Extra options', x: "Tick Don't count this toward budget to leave the entry out of your budget (a Pro feature). Paid for others (also Pro) appears for expenses you paid on someone's behalf. Tags can be created in Settings and picked here once you have some." },
+    { tab: 'entries', sel: '#nbwrap', top: 1, t: 'Extra options', x: "Turn on Don't count this toward budget to leave the entry out of your budget (a Pro feature). Paid for others (also Pro) appears for expenses you paid on someone's behalf. Tags can be created in Settings and picked here once you have some." },
     { tab: 'entries', sel: '#qpop .qchip.add, #form .qchip.add', top: 1, t: 'Save as a Quick add', x: 'Fill the form once, then tap Save to Quick add and give it a name. Next time you can add the same entry in one swipe.' },
     { tab: 'entries', sel: '#qfab', top: 1, t: 'Quick add button', x: 'This lightning button opens your Quick adds. Tap it any time to add a saved entry in one move. Tap Next to see what it opens.' },
     { tab: 'entries', sel: '#qsheet', top: 1, qs: 1, t: 'Your Quick adds', x: 'Every entry you save shows up here as a chip. Swipe a chip right to add it for today, swipe left to delete it, or press and hold to edit it. Tap + Save to Quick add to save the entry in the form.' },
@@ -3936,9 +3983,10 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'etrip') { ui.tripFor = ui.tripFor === id ? null : id; ui.open = id; renderList(); }
     else if (a === 'etrip-done') { ui.tripFor = null; renderList(); }
     else if (a === 'etrip-set') { var ete = S.tx.filter(function (x) { return x.id === id; })[0]; if (ete) { tripAssign(ete, t.dataset.v); save(); ui.tripFor = null; renderAll(); showToast(t.dataset.v ? 'Added to ' + tripById(t.dataset.v).name : 'Removed from trip'); } }
-    else if (a === 'tr-pick') { ui.tv = 'pick'; ui.trSel = {}; ui.trPF = 'near'; renderTrips(); $('mpage').scrollTop = 0; }
-    else if (a === 'tr-pf') { ui.trPF = t.dataset.v; renderTrips(); }
-    else if (a === 'tr-sel') { var sk = t.dataset.id; if (ui.trSel[sk]) delete ui.trSel[sk]; else ui.trSel[sk] = 1; renderTrips(); }
+    else if (a === 'tr-pick') { ui.tv = 'pick'; ui.trSel = {}; ui.trPF = 'near'; ui.trQ = ''; ui.trCat = ''; ui.trSub = ''; ui.trAcct = ''; ui.trTr = ''; ui.trN = 80; renderTrips(); $('mpage').scrollTop = 0; }
+    else if (a === 'tr-pf') { ui.trPF = t.dataset.v; ui.trN = 80; renderTrips(); }
+    else if (a === 'tr-more') { ui.trN = (ui.trN || 80) + 80; trPick(); }
+    else if (a === 'tr-sel') { var sk = t.dataset.id; if (ui.trSel[sk]) delete ui.trSel[sk]; else ui.trSel[sk] = 1; trPick(); }
     else if (a === 'tr-add') { var tt2 = tripById(ui.tid), cnt = 0; if (tt2) { S.tx.forEach(function (x) { if (ui.trSel[x.id]) { tripAssign(x, tt2.id); cnt++; } }); save(); ui.tv = 'detail'; ui.trSel = {}; renderTrips(); renderAll(); showToast(cnt + (cnt === 1 ? ' expense added' : ' expenses added')); } }
     else if (a === 'etag') {
       var te = S.tx.filter(function (x) { return x.id === id; })[0], tv2 = t.dataset.v;
@@ -3957,7 +4005,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'edit') {
       var e = S.tx.filter(function (x) { return x.id === id; })[0]; if (!e) return;
       ui.foundFor = null; $('date').removeAttribute('max'); $('foundnote').hidden = true; $('formtitle').textContent = 'Edit entry';
-      snapPre(); ui.editing = id; ui.tags = (e.tags || []).slice(); ui.type = e.type; ui.sel = e.cat; ui.sub = e.sub || ''; ui.acct = e.acct || ''; ui.plat = e.plat || ''; ui.tripOff = !e.trip; ui.trip = e.trip || ''; $('nb').checked = !!e.nb; ui.editHid = !!e.hid; $('hid').checked = !!e.hid; $('red').checked = !!e.red; $('pay').checked = !!e.pay; $('chg').checked = !!e.chg; $('rv').value = e.red ? (e.rv !== undefined && e.rv !== null ? e.rv : e.amt) : '';
+      snapPre(); ui.editing = id; $('pfo').checked = false; ui.pfoManual = false; $('pfoamt').value = ''; ui.pfoSub = ''; ui.tags = (e.tags || []).slice(); ui.type = e.type; ui.sel = e.cat; ui.sub = e.sub || ''; ui.acct = e.acct || ''; ui.plat = e.plat || ''; ui.tripOff = !e.trip; ui.trip = e.trip || ''; $('nb').checked = !!e.nb; ui.editHid = !!e.hid; $('hid').checked = !!e.hid; $('red').checked = !!e.red; $('pay').checked = !!e.pay; $('chg').checked = !!e.chg; $('rv').value = e.red ? (e.rv !== undefined && e.rv !== null ? e.rv : e.amt) : '';
       $('amt').value = e.amt; $('note').value = e.note; $('date').value = e.date;
       $('formtitle').hidden = false; $('submitbtn').textContent = 'Save'; $('cancelbtn').hidden = false;
       renderChips(); renderAcctSelect(); formShow();
@@ -4624,7 +4672,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     [].forEach.call(pg.querySelectorAll('.hlist'), function (l) { var vis = l.querySelector('details.hcard:not([hidden])'); l.hidden = !vis; if (l.previousElementSibling && l.previousElementSibling.classList.contains('hgrp')) l.previousElementSibling.hidden = !vis; });
     $('hnote').textContent = q.length ? (any ? any + (any === 1 ? ' topic found.' : ' topics found.') : 'No topic found. Try another word.') : 'Tap a topic to see how it works.';
   }
-  document.addEventListener('input', function (ev) { if (ev.target.id === 'hsearch') helpFilter(); if (ev.target.id === 'fbtext' && $('fbcount')) $('fbcount').textContent = ev.target.value.length + ' / 300'; });
+  document.addEventListener('input', function (ev) { if (ev.target.id === 'trq') { ui.trQ = ev.target.value; ui.trN = 80; trPick(); } if (ev.target.id === 'hsearch') helpFilter(); if (ev.target.id === 'fbtext' && $('fbcount')) $('fbcount').textContent = ev.target.value.length + ' / 300'; });
   var FBT = [['bug', 'Bug'], ['idea', 'Idea'], ['praise', 'Praise']], fbFile = null, FB_BUG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7a3 3 0 0 1 6 0M7 10h10v5a5 5 0 0 1-10 0zM12 10v10M4 9l3 2M20 9l-3 2M4 15h3M17 15h3M5 20l2.5-2M19 20l-2.5-2"/></svg>', FB_IDEA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>', FB_HEART = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
   function renderFb() {
     var ft = ui.fbType || 'idea', FBI = { bug: [FB_BUG, "Something's wrong", 'What went wrong, and what did you expect?'], idea: [FB_IDEA, 'Add or change', 'What would you like added or changed?'], praise: [FB_HEART, 'What you like', 'What do you like about Spendbook?'] };
