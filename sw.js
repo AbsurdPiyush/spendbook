@@ -1,5 +1,5 @@
 // Bump VERSION every time index.html changes so phones pick up the update.
-const VERSION = 'spendbook-v28';
+const VERSION = 'spendbook-v29';
 const FILES = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

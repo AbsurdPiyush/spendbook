@@ -2499,7 +2499,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       } else { S.tx.push(rec); adjust(rec, 1); }
       if (fAdj) { adjLock = false; foundApply(fAdj, S.tx.filter(function (x) { return x.id === rec.id || x.id === rec.id + 1; })); }
     }
-    cycCache = null; if (!rec.hid) ui.month = cyc(date);
+    cycCache = null; // the list stays on the month being viewed, whatever date the entry has
     var wasEd = !!ui.editing; save(); resetForm(); renderAll(); formHide();
     if (rec.hid) showToast('Existing investment added', function () {
       S.tx = S.tx.filter(function (x) { return x.id !== rec.id; }); adjust(rec, -1); save(); renderAll();
@@ -5005,7 +5005,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (q.tags && q.tags.length) rec.tags = q.tags.slice();
     if (rec.trip) { var qt = tripById(rec.trip); if (qt && qt.nb && !rec.nb) { rec.nb = true; rec.tnb = true; } } else delete rec.trip;
     q.uses = (q.uses || 0) + 1;
-    S.tx.push(rec); adjust(rec, 1); cycCache = null; ui.month = cyc(today()); save(); renderAll();
+    S.tx.push(rec); adjust(rec, 1); cycCache = null; save(); renderAll();
     showToast('Added ' + (isIn(q) ? '+' : '') + money(inAmt(q)) + ' \u00B7 ' + qLabel(q), function () {
       S.tx = S.tx.filter(function (x) { return x.id !== rec.id; }); adjust(rec, -1); if (q.uses > 0) q.uses--; save(); renderAll();
     });
