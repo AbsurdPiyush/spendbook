@@ -1941,6 +1941,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       box.innerHTML = '<span class="inline"><input type="text" id="inl' + ui.adding + '" maxlength="24" placeholder="' + (ui.adding === 'plat' ? (ui.type === 'investment' ? 'Platform, e.g. Zerodha' : ui.type === 'income' ? 'Income source, e.g. Employer' : 'Paid to, e.g. Swiggy') : 'New ' + lb + ' name') + '" aria-label="' + (ui.adding === 'plat' ? platWord() + ' name' : 'New ' + lb + ' name') + '"><button type="button" class="btn sm" data-act="inl-save" data-k="' + ui.adding + '">Add</button><button type="button" class="btn ghost sm" data-act="inl-cancel">Cancel</button></span>';
     } else { box.hidden = true; box.innerHTML = ''; }
     $('t-expense').setAttribute('aria-pressed', String(ui.type === 'expense'));
+    ['t-expense', 't-income'].forEach(function (k) { var tb = $(k); if (tb) { var lk = !!(ui.editing && ui.editHid); tb.disabled = lk; tb.style.opacity = lk ? '.4' : ''; } });
     $('t-income').setAttribute('aria-pressed', String(ui.type === 'income'));
     $('t-investment').setAttribute('aria-pressed', String(ui.type === 'investment'));
     if (!ui.editing) $('submitbtn').textContent = 'Add';
@@ -3669,7 +3670,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if ((a === 'prev' || a === 'next') && ui.tab === 'stats') { ui.sMonth = a === 'next' ? cycNext(sMon()) : cycPrev(sMon()); renderStats(); return; }
     if (a === 'prev' || a === 'next') {
       ui.month = a === 'next' ? cycNext(ui.month) : cycPrev(ui.month); ui.open = null; ui.confirmDel = null; renderAll();
-    } else if (a === 'type') { if (ui.type !== t.dataset.v) { ui.type = t.dataset.v; ui.sel = ''; ui.sub = ''; ui.plat = ''; ui.adding = null; renderChips(); renderAcctSelect(); } }
+    } else if (a === 'type') { if (ui.editing && ui.editHid) return; if (ui.type !== t.dataset.v) { ui.type = t.dataset.v; ui.sel = ''; ui.sub = ''; ui.plat = ''; ui.adding = null; renderChips(); renderAcctSelect(); } }
     else if (a === 'togglesum') { ui.sumTouched = true; ui.sumOpen = !ui.sumOpen; applySum(); }
     else if (a === 'togglefilter') { var hasT = !!activeTrip(); if (ui.sumTrip) { ui.sumTrip = false; } else if (ui.budgetOnly) { ui.budgetOnly = false; if (hasT) ui.sumTrip = true; } else { ui.budgetOnly = true; } try { localStorage.setItem('spendbook.sumbudget', ui.sumTrip ? '2' : ui.budgetOnly ? '1' : '0'); } catch (er) {} applyFilter(); renderHead(); }
     else if (a === 'qadd') { /* tap does nothing; swipe right adds */ }
