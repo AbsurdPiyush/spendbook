@@ -515,6 +515,12 @@ textarea { min-height: 84px; resize: vertical; font-size: 12px; font-family: ui-
 .invrow .chk { width: auto; flex: none; gap: 4px; font-size: 12px; white-space: nowrap; min-height: 28px; }
 .invrow .chk input { width: 15px; height: 15px; margin: 0; }
 .invhead { display: flex; align-items: center; gap: 8px; min-height: 15px; }
+.invtiles { display: flex; gap: 6px; }
+.invdesc { min-height: 2.7em; margin-top: 2px; }
+.itile { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px 6px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--muted); font: inherit; font-size: 11px; cursor: pointer; }
+.itile span { color: var(--fg); white-space: nowrap; }
+.itile[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.itile[aria-checked="true"] span { color: var(--accent-fg); font-weight: 600; }
 .invhead .flabel { display: block; }
 .infoic { width: 15px; height: 15px; min-height: 0; min-width: 0; padding: 0; border-radius: 50%; border: 1.3px solid var(--accent); background: transparent; color: var(--accent); font: italic 700 10px Georgia, serif; line-height: 1; display: inline-flex; align-items: center; justify-content: center; position: relative; }
 .infoic::after { content: ''; position: absolute; inset: -10px; }
@@ -812,17 +818,19 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       <div class="amtrow"><span class="cur" id="curlabel">₹</span><input id="amt" type="text" readonly inputmode="none" autocomplete="off" placeholder="0" aria-label="Amount"><button class="btn addbtn" type="submit" id="submitbtn">Add</button></div>
       <div class="bleft" id="bleft" aria-live="polite" hidden></div>
       <div class="lastc" id="lastc" hidden></div>
-      <div id="redinfo" hidden></div>
-      <div class="fld" id="rvwrap" hidden><label class="flabel" for="rv"><span id="rvlt">Redemption value</span><span id="rvgl"></span></label><input id="rv" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" placeholder="0" aria-label="Redemption value" maxlength="12"></div>
       <div class="invopts" id="invopts" hidden>
         <div class="invhead"><span class="flabel">Entry type</span><button type="button" class="infoic" id="invinfobtn" data-act="invinfo" aria-label="What do Redeem, Payout, Charges and Existing mean?" aria-haspopup="dialog">i</button></div>
-        <div class="invrow">
+        <div class="invtiles" id="invtiles" role="radiogroup" aria-label="Entry type"><button type="button" class="itile" data-v="" role="radio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg><span>Buy</span></button><button type="button" class="itile" data-v="red" role="radio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-4-4 4-4M5 10h11a4 4 0 0 1 0 8h-1"/></svg><span>Redeem</span></button><button type="button" class="itile" data-v="pay" role="radio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg><span>Payout</span></button><button type="button" class="itile" data-v="chg" role="radio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span>Charges</span></button><button type="button" class="itile" data-v="hid" role="radio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4"/></svg><span>Existing</span></button></div>
+        <div class="fine invdesc" id="invdesc"></div>
+        <div class="invrow" hidden>
           <label class="chk" id="redwrap" hidden><input type="checkbox" id="red"> Redeem</label>
           <label class="chk" id="paywrap" hidden><input type="checkbox" id="pay"> Payout</label>
           <label class="chk" id="chgwrap" hidden><input type="checkbox" id="chg"> Charges</label>
           <label class="chk" id="hidwrap" hidden><input type="checkbox" id="hid"> Existing</label>
         </div>
       </div>
+      <div id="redinfo" hidden></div>
+      <div class="fld" id="rvwrap" hidden><label class="flabel" for="rv"><span id="rvlt">Redemption value</span><span id="rvgl"></span></label><input id="rv" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" placeholder="0" aria-label="Redemption value" maxlength="12"></div>
       <div class="catrow">
         <div class="fld"><span class="flabel">Category</span><div class="dd" id="catdd"></div></div>
         <div class="fld"><span class="flabel">Subcategory</span><div class="dd right" id="subdd"></div></div>
@@ -1940,6 +1948,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     $('invopts').hidden = ui.type !== 'investment'
     $('redwrap').hidden = ui.type !== 'investment'; $('paywrap').hidden = ui.type !== 'investment'; $('chgwrap').hidden = ui.type !== 'investment';
     $('hidwrap').hidden = ui.type !== 'investment' || !!ui.editing; $('date').disabled = $('hid').checked;
+    syncInvTiles();
     var isRed = ui.type === 'investment' && $('red').checked, isPay = ui.type === 'investment' && $('pay').checked;
     var isChg = ui.type === 'investment' && $('chg').checked;
     $('catdd').classList.toggle('off', isChg); $('subdd').classList.toggle('off', isChg);
@@ -1947,8 +1956,6 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (!ui.editing) $('submitbtn').textContent = isRed ? 'Redeem' : isPay ? 'Payout' : isChg ? 'Add charge' : 'Add';
     $('amt').setAttribute('aria-label', isRed ? 'Amount to take off the investment' : isPay ? 'Payout value' : 'Amount');
     renderLeft();
-    if (isPay) { var bp = $('bleft'); bp.hidden = false; bp.textContent = 'Amount = payout value. It is added to your account and counted as investment gain; the invested balance stays the same.'; }
-    if (isChg) { var bc = $('bleft'); bc.hidden = false; bc.textContent = 'Amount is taken from the account and counted as a charge. It reduces your realised gain; the invested balance stays the same.'; }
     renderRedInfo(isRed);
     renderLast();
     if (isRed) { $('bleft').hidden = true; }
@@ -2390,6 +2397,27 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   })();
   $('eye').addEventListener('click', function () { if (hideOn()) { ui.peek = !ui.peek; renderAll(); } else { ui.showBal = !ui.showBal; renderAccounts(); } });
   $('eye2').addEventListener('click', function () { ui.peek = !ui.peek; renderAll(); });
+  var INVDESC = {
+    '': 'Money you invest. It is taken from the account and adds to what you have invested.',
+    red: 'You sell or withdraw part of a holding. Amount is the invested money you take out, and Redemption value is what you receive.',
+    pay: 'Dividend or interest paid to you. It is added to the account as profit. What you have invested stays the same.',
+    chg: 'Fees or taxes such as brokerage or exit load, taken from the account as a loss. What you have invested stays the same.',
+    hid: 'A holding you had before Spendbook. It adds to what you have invested, with no date, account or balance change.'
+  };
+  function syncInvTiles() {
+    var cur = ['red', 'pay', 'chg', 'hid'].filter(function (k) { return $(k).checked; })[0] || '';
+    if ($('invdesc')) $('invdesc').textContent = INVDESC[cur];
+    document.querySelectorAll('#invtiles .itile').forEach(function (b) {
+      var v = b.dataset.v; b.hidden = v === 'hid' && !!ui.editing; b.setAttribute('aria-checked', String(v === cur));
+    });
+  }
+  $('invtiles').addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.itile'); if (!b) return;
+    var v = b.dataset.v;
+    if (!v) { ['red', 'pay', 'chg', 'hid'].forEach(function (k) { $(k).checked = false; }); $('red').dispatchEvent(new Event('change')); }
+    else { $(v).checked = true; $(v).dispatchEvent(new Event('change')); }
+    syncInvTiles();
+  });
   $('hid').addEventListener('change', function () { if ($('hid').checked) { $('red').checked = false; $('pay').checked = false; $('chg').checked = false; } renderChips(); renderAcctSelect(); });
   $('red').addEventListener('change', function () { if ($('red').checked) { $('pay').checked = false; $('hid').checked = false; $('chg').checked = false; } renderChips(); renderAcctSelect(); });
   $('chg').addEventListener('change', function () { if ($('chg').checked) { $('red').checked = false; $('pay').checked = false; $('hid').checked = false; } renderChips(); renderAcctSelect(); });
@@ -3208,7 +3236,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         /* Payment log sits in the actions bar below */
       }
       if (ui.recFor === a.id) {
-        h += '<div class="aedit"><div class="cbar rn"><span class="ct">' + (isCard ? 'Actual spend' : 'Actual balance') + '</span><input id="recamt" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="12" value="" aria-label="' + (isCard ? 'Actual spend' : 'Actual balance') + '"></div><div class="err" id="recerr" role="alert"></div><div class="abtns"><button type="button" class="pb yes" data-act="rec-save" data-id="' + a.id + '">Reconcile</button><button type="button" class="pb" data-act="rec-cancel">Cancel</button></div></div>';
+        h += '<div class="aedit"><span class="flabel">' + (isCard ? 'Actual spend' : 'Actual balance') + '</span><div class="cbar rn"><input id="recamt" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="12" value="" placeholder="0" aria-label="' + (isCard ? 'Actual spend' : 'Actual balance') + '"></div><div class="err" id="recerr" role="alert"></div><div class="abtns"><button type="button" class="pb yes" data-act="rec-save" data-id="' + a.id + '">Reconcile</button><button type="button" class="pb" data-act="rec-cancel">Cancel</button></div></div>';
       } else if (open && ui.renameAcct !== a.id && ui.acctDel !== a.id && !(ui.pb && ui.pb.id === a.id)) {
         if (a.recAt) h += '<div class="muted" style="font-size:11px">Last reconciled ' + esc(fmtD(a.recAt)) + '</div>';
         h += '<div class="acts" style="justify-content:flex-end;padding:6px 0 0">' + rb('rec-open', ' data-id="' + a.id + '"', 'Reconcile with bank balance', 'rec', false, 'Reconcile', 'a') + rb('rec-ok', ' data-id="' + a.id + '"', 'Mark balance as matching today', 'chk', false, 'Matches', 'a') + rb('acct-edit', ' data-id="' + a.id + '"', 'Edit account ' + a.name, 'pen', false, 'Edit', 'a') + rb('acct-del', ' data-id="' + a.id + '"', 'Delete account ' + a.name, 'x', false, 'Delete', 'a') + '</div>' + (isCard && a.bal < 0 ? '<div class="acts" style="justify-content:flex-end;padding:6px 0 0"><button type="button" class="btn ghost sm" data-act="pb-open" data-id="' + a.id + '">Log payment</button></div>' : '');
