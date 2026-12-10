@@ -150,6 +150,91 @@ button { cursor: pointer; }
 .hcard[open] .hchev { transform: rotate(-135deg); }
 .hcard ol { margin: 0 0 12px; padding: 10px 14px 10px 32px; background: var(--bg); border-radius: 12px; font-size: 14px; color: var(--text); display: flex; flex-direction: column; gap: 6px; }
 .hfoot { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+.bkpwf { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 0 12px; min-height: 46px; color: var(--muted); }
+.bkpwf:focus-within { border-color: var(--accent); color: var(--accent); }
+.bkpwf input { flex: 1; min-width: 0; border: 0 !important; background: transparent !important; padding: 10px 0 !important; outline: none; box-shadow: none !important; color: var(--fg); font-size: 16px; }
+.bkpwf small { font-size: 11px; color: var(--muted); }
+.xfld { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 0 12px; min-height: 46px; color: var(--muted); }
+.xfld:focus-within { border-color: var(--accent); color: var(--accent); }
+.xfld input { flex: 1; min-width: 0; border: 0 !important; background: transparent !important; padding: 10px 0 !important; outline: none; box-shadow: none !important; color: var(--fg); font-size: 16px; margin: 0 !important; }
+.tdname { font-size: 20px; font-weight: 700; display: block; }
+.xfld.nodi { padding-right: 8px; }
+.tgrid.t3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 8px; margin: 0 0 16px; }
+.tact { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.tact.red { color: #d9534f; }
+.tdelb { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 12px; margin: 0 0 12px; background: none; border: 0; color: #d9534f; font: inherit; font-weight: 600; cursor: pointer; }
+.tcard.hero { background: var(--accent-soft) !important; padding: 14px; }
+.tcard.slim { padding: 10px 12px; }
+.tripic.big { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--accent-fg); }
+.btn svg + * , .btn > svg { flex: none; }
+.nchip { display: inline-flex; align-items: center; flex: none; font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); cursor: pointer; }
+.nchip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.nchip:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); color: var(--fg); font-weight: 600; }
+.nchip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+#mp-notif .xrow { gap: 8px; } #mp-notif .xrow .xib { margin-right: 4px; }
+.ntime { max-width: 116px; border: 1px solid var(--line) !important; border-radius: 999px !important; padding: 4px 8px !important; font-size: 13px !important; min-height: 0 !important; width: auto !important; background: var(--bg) !important; color: var(--fg); }
+#datactl { display: flex; flex-direction: column; gap: 12px; }
+.dtr { width: 100%; text-align: left; background: none; border-left: 0; border-right: 0; border-bottom: 0; font: inherit; color: inherit; cursor: pointer; }
+.xcard > .dtr:first-child { border-top: 0; }
+.dtr.off { opacity: .45; }
+.dtc { color: var(--muted); display: inline-flex; }
+.dtr.red .xtx b { color: #d9534f; } .dtr.red .xib { color: #d9534f; background: rgba(217,83,79,.12); }
+.dtz { border-color: rgba(217,83,79,.45); } .xlb.dtl { color: #d9534f; }
+.dtcf { padding: 0 12px 12px; } .dtcf .xlink { padding: 8px 0 0; }
+.aprow { width: 100%; text-align: left; background: none; border-left: 0; border-right: 0; border-bottom: 0; font: inherit; color: inherit; cursor: pointer; }
+.xcard > .aprow:first-child { border-top: 0; }
+.apv { font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.apdot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.apc { color: var(--muted); display: inline-flex; transition: transform .15s; } .apc.up { transform: rotate(180deg); }
+.apx { padding: 0 12px 12px; } .apx[hidden] { display: none; }
+.apmodes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.apm { display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: 0; padding: 0; font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; }
+.apscr { width: 100%; height: 92px; border-radius: 12px; border: 1px solid var(--line); padding: 10px 8px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box; }
+.apscr i { display: block; height: 7px; border-radius: 4px; }
+.apm[aria-pressed="true"] { color: var(--fg); font-weight: 600; } .apm[aria-pressed="true"] .apscr { border: 2px solid var(--accent); padding: 9px 7px; }
+.xfld small { font-size: 11px; color: var(--muted); }
+.xtile small { font-size: 11px; font-weight: 400; color: var(--muted); }
+.fbmsgf { min-height: 56px; }
+.fbatt { display: flex; align-items: center; gap: 10px; width: 100%; border: 1.5px dashed var(--line); border-radius: 12px; padding: 12px; background: var(--surface); color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.fbatt small { margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 400; } .fbatt[hidden] { display: none; }
+.fbx { background: none; border: 0; color: var(--muted); padding: 6px; cursor: pointer; display: inline-flex; }
+.setback { display: flex; align-items: center; gap: 10px; font-size: 18px; margin: -4px 0 8px; } .setback[hidden] { display: none; }
+#sethub { display: flex; flex-direction: column; gap: 12px; margin-bottom: 4px; } #sethub[hidden] { display: none; }
+.svdots { display: inline-flex; gap: 3px; margin-right: 4px; } .svdots i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.svedit { flex: none; background: var(--surface) !important; } .svedit svg { margin-right: 4px; }
+[data-tab-panel="settings"] > section[data-sv][hidden] { display: none; }
+[data-tab-panel="settings"] > section[data-sv]:not(#cyclepanel) > h2 { display: none; }
+.xlb { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; color: var(--muted); margin: 4px 2px -6px; }
+.xcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; }
+.xcard.xpad { padding: 12px; gap: 10px; }
+.xrow { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-top: 1px solid var(--line); min-height: 52px; }
+.xcard > .xrow:first-child { border-top: 0; }
+.xcard.xpad .xrow { padding: 0; border-top: 0; min-height: 0; }
+.xib { width: 32px; height: 32px; border-radius: 10px; background: var(--bg); display: inline-flex; align-items: center; justify-content: center; flex: none; color: var(--muted); }
+.xtx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.xtx b { font-size: 15px; font-weight: 600; }
+.xtx small { font-size: 12px; color: var(--muted); line-height: 1.35; }
+.xrow .dd { max-width: 60%; }
+.xrow .dd-btn { min-height: 36px; border: 0; background: transparent; padding: 6px 0 6px 8px; justify-content: flex-end; color: var(--muted); }
+.xstat { border-radius: 16px; padding: 14px; border: 1px solid var(--accent); background: var(--accent-soft); display: flex; flex-direction: column; gap: 10px; }
+.xstat.warn { background: rgba(180,83,26,.12); border-color: rgba(180,83,26,.45); }
+.xstat.off { background: var(--surface); border-color: var(--line); }
+.xstat .xhead { display: flex; align-items: center; gap: 12px; }
+.xstat .xbig { width: 44px; height: 44px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; flex: none; background: var(--surface); color: var(--accent); }
+.xstat.warn .xbig { color: var(--warn); } .xstat.off .xbig { color: var(--muted); background: var(--bg); }
+.xstat .xtx b { font-size: 16px; } .xstat .xtx small { color: var(--accent); } .xstat.warn .xtx small { color: var(--warn); } .xstat.off .xtx small { color: var(--muted); }
+.xnum { font-size: 24px; font-weight: 700; }
+.xtiles { display: flex; gap: 8px; }
+.xtile { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 13px; color: var(--muted); }
+.xtile[aria-pressed="true"] { border: 2px solid var(--accent); padding: 9px 0; background: var(--accent-soft); color: var(--fg); font-weight: 600; }
+.xmini { flex: 1; min-width: 0; background: var(--surface); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; }
+.xmini small { font-size: 12px; color: var(--muted); } .xmini b { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xsub { font-size: 12px; color: var(--muted); margin-bottom: -4px; }
+.xlink { background: none; border: 0; color: var(--accent); font-weight: 600; font-size: 14px; padding: 10px; display: inline-flex; gap: 6px; align-items: center; justify-content: center; width: 100%; }
+.btn svg { margin-right: 6px; }
+.chip svg { vertical-align: -2px; margin-right: 4px; }
+.tagchips .chip svg + button { margin-left: 0; }
 .mpp { display: flex; flex-direction: column; gap: 12px; } .mpp[hidden] { display: none; }
 body.padopen .mpbody { padding-bottom: 440px; } body.kbopen .mpbody { padding-bottom: 340px; }
 .top h1 { font-size: 20px; margin: 0; font-weight: 700; }
@@ -1068,7 +1153,9 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
 
   <!-- SETTINGS -->
   <div data-tab-panel="settings" hidden>
-    <section class="panel" id="budgetpanel">
+    <div id="sethub"></div>
+    <div class="setback" id="setback" hidden><button type="button" class="burger" data-act="sv-back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="setbackt"></b></div>
+    <section class="panel" id="budgetpanel" data-sv="budget">
       <h2>Budget and currency</h2>
       <div class="fields">
         <div class="fld"><label class="flabel" for="budget">Spending budget</label><input id="budget" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></div>
@@ -1085,7 +1172,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       </div>
       <div class="fine" id="budnote">Budget is per month. Leave it at 0 for none.</div>
     </section>
-    <section class="panel" id="cyclepanel">
+    <section class="panel" id="cyclepanel" data-sv="budget">
       <h2>Budget cycle</h2>
       <div class="fields">
         <div class="fld" style="grid-column:1 / -1"><div class="invhead"><span class="flabel">Budget cycle</span><button type="button" class="infoic" id="cycinfobtn" data-act="cycinfo" aria-label="About budget cycles" aria-haspopup="dialog">i</button></div><div class="dd" id="cycdd"></div></div>
@@ -1102,7 +1189,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       </div>
       <div class="fine" id="cycnote" hidden></div>
     </section>
-    <section class="panel">
+    <section class="panel" data-sv="cats">
       <h2>Categories and subcategories</h2>
       <div class="seg s3" role="group" aria-label="Category type">
         <button type="button" data-act="ctype" data-v="expense" id="c-expense" aria-pressed="true">Expense</button>
@@ -1112,13 +1199,13 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       <div class="inline"><input id="newcat" type="text" maxlength="24" placeholder="New category" aria-label="New category"><button class="btn" data-act="addcat" type="button">Add</button></div>
       <div id="catcards" style="display:flex;flex-direction:column;gap:8px"></div>
     </section>
-    <section class="panel">
+    <section class="panel" data-sv="plat">
       <h2>Paid to</h2>
       <div class="muted">Shops, people or services you pay often. Pick one under "Paid to" when adding an entry.</div>
       <div id="platlist" class="platlist"></div>
       <div class="inline"><input id="newplat" type="text" maxlength="20" placeholder="New name, e.g. Swiggy" aria-label="New Paid to name"><button class="btn" data-act="addplat" type="button">Add</button></div>
     </section>
-    <section class="panel">
+    <section class="panel" data-sv="tags">
       <h2>Tags</h2>
       <div class="muted">Labels like "trip" or "office". Press and hold an entry in the list to add them. Search and filter by them.</div>
       <label class="chk"><input type="checkbox" id="tagsform"> Show tags in the new entry form</label>
@@ -1126,13 +1213,13 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       <div id="taglist" class="platlist"></div>
       <div class="inline"><input id="newtag" type="text" maxlength="13" placeholder="New tag, e.g. trip" aria-label="New tag name"><button class="btn" data-act="addtag" type="button">Add</button></div>
     </section>
-    <section class="panel">
+    <section class="panel" data-sv="nplat">
       <h2>Income sources</h2>
       <div class="muted">Employers, clients or banks that pay you. Pick one under "Income source" when adding an Income entry.</div>
       <div id="nplatlist" class="platlist"></div>
       <div class="inline"><input id="newnplat" type="text" maxlength="20" placeholder="New source, e.g. Employer" aria-label="New income source name"><button class="btn" data-act="addplat" data-k="n" type="button">Add</button></div>
     </section>
-    <section class="panel">
+    <section class="panel" data-sv="iplat">
       <h2>Platforms</h2>
       <div class="muted">Brokers, apps or banks you invest through. Pick one under "Platform" when adding an Invest entry.</div>
       <div id="iplatlist" class="platlist"></div>
@@ -1168,39 +1255,45 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   <div class="mphead"><button type="button" class="burger" data-act="mp-back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="mptitle"></b></div>
   <div class="mpbody">
     <div class="mpp" id="mp-backup" hidden>
-    <section class="panel" id="bkpanel">
-      <h2>Backup and restore</h2>
-      <div class="muted">Your data lives only on this device. Save a backup file so you can restore it later.</div>
-      <label for="bkpw" class="muted">Passphrase (optional)</label>
-      <input id="bkpw" type="text" maxlength="40" autocomplete="off" placeholder="Lock the backup with a passphrase" aria-label="Backup passphrase" style="-webkit-text-security: disc">
-      <div class="fine">Without a passphrase the backup is only scrambled, so it is unreadable at a glance but not secure. With one, it is properly encrypted and can only be restored with the same passphrase. If you forget it, that backup cannot be recovered.</div>
-      <div class="btns">
-        <button class="btn" type="button" data-act="bksave">Backup</button>
-        <button class="btn ghost" type="button" data-act="bkpick">Restore</button>
-      </div>
-      <div class="fine" id="lastbk"></div>
-      <div class="fld"><span class="flabel">Remind me to back up</span><div class="dd" id="bkfreq"></div><div class="fine">Shows a banner when your last backup is older than this.</div></div>
+    <div class="xstat" id="lastbk"></div>
+    <div class="xlb">Back up</div>
+    <div class="xcard xpad" id="bkpanel">
+      <div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18M12 12v8M9 15l3-3 3 3"/></svg></span><span class="xtx"><b>Save a backup file</b><small>Choose where to save or share it</small></span></div>
+      <label class="xfld"><span class="xib" style="background:none;width:auto;height:auto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></span><input id="bkpw" type="text" maxlength="40" autocomplete="off" placeholder="Passphrase" aria-label="Backup passphrase" style="-webkit-text-security: disc"><small>optional</small></label>
+      <div class="fine">With a passphrase the file is encrypted. Forget it and that backup can't be opened.</div>
+      <button class="btn" type="button" data-act="bksave" style="width:100%"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Back up now</button>
       <div class="err" id="copymsg" style="color:var(--good)"></div>
+    </div>
+    <div class="xlb">Restore</div>
+    <div class="xcard xpad">
+      <div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.6 14a8 8 0 1 0 1.7-8.4L4 10"/></svg></span><span class="xtx"><b>Restore from a file</b><small>Adds the backup to this phone. Entries already here are kept and not doubled.</small></span></div>
+      <button class="btn ghost" type="button" data-act="bkpick" style="width:100%"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>Choose backup file</button>
       <div class="err" id="restoremsg"></div>
-      <textarea id="bk" hidden></textarea>
-      <input type="file" id="bkfile" accept=".txt,.spendbook,text/plain" hidden>
-    </section>
+    </div>
+    <div class="xlb">Reminder</div>
+    <div class="xcard xpad">
+      <div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg></span><span class="xtx"><b>Remind me to back up</b><small>A banner shows when your last backup is older than this</small></span></div>
+      <div class="seg s4" id="bkfreq"></div>
+    </div>
+    <textarea id="bk" hidden></textarea>
+    <input type="file" id="bkfile" accept=".txt,.spendbook,text/plain" hidden>
     </div>
     <div class="mpp" id="mp-reports" hidden>
-      <section class="panel"><h2>Export reports</h2><div class="muted">Choose what to include, then download it as an Excel, CSV or PDF file.</div>
-        <div class="fld" id="rp-pwrap" hidden><span class="flabel">Saved presets</span><div class="tagchips" id="rp-presets"></div></div>
-        <div class="fld"><span class="flabel">Period</span><div class="dd" id="rp-period"></div></div>
-        <div class="fields" id="rp-custom" hidden><div class="fld"><label class="flabel" for="rpfrom">From</label><input type="date" id="rpfrom"></div><div class="fld"><label class="flabel" for="rpto">To</label><input type="date" id="rpto"></div></div>
-        <div class="fields"><div class="fld"><span class="flabel">Type</span><div class="dd" id="rp-type"></div></div><div class="fld"><span class="flabel">Account</span><div class="dd right" id="rp-acct"></div></div></div>
-        <div class="fields"><div class="fld"><span class="flabel">Category</span><div class="dd" id="rp-cat"></div></div><div class="fld"><span class="flabel">Tag</span><div class="dd right" id="rp-tag"></div></div></div>
-        <div class="fld"><span class="flabel">File type</span><div class="seg s3" id="rp-fmt"><button type="button" data-act="rp-fmt" data-v="xlsx" aria-pressed="true">Excel</button><button type="button" data-act="rp-fmt" data-v="csv" aria-pressed="false">CSV</button><button type="button" data-act="rp-fmt" data-v="pdf" aria-pressed="false">PDF</button></div></div>
-        <div class="fld"><span class="flabel">Columns</span><div class="tagchips" id="rp-cols"></div></div>
-        <label class="chk" id="rp-chwrap"><input type="checkbox" id="rp-charts"> Include charts</label>
-        <div class="fine" id="rp-chfine">Adds spending by category, income against spent, and spending by month. Not available for CSV.</div>
-        <div class="fine" id="rp-prev"></div>
-        <div class="fld" style="margin-top:14px"><label class="flabel" for="rp-pname">Save these choices as a preset</label><div class="fields"><input type="text" id="rp-pname" placeholder="Preset name" maxlength="24" autocomplete="off" aria-label="Preset name"><button type="button" class="btn ghost sm" data-act="rp-psave">Save preset</button></div><div class="fine">Remembers the period, filters, columns, file type and charts.</div></div>
-        <button type="button" class="btn" id="xlsx" style="width:100%">Download report</button><div class="fine" id="xlmsg"></div>
-      </section>
+      <div class="xstat" id="rp-sum"><div><div class="fine" id="rp-slab" style="color:var(--accent);font-size:12px"></div><div class="xnum" id="rp-cnt"></div></div><div class="xtiles"><div class="xmini"><small>Spent</small><b id="rp-sp"></b></div><div class="xmini"><small>Income</small><b id="rp-in"></b></div></div></div>
+      <div class="xlb" id="rp-plb" hidden>Presets</div><div class="tagchips" id="rp-presets" hidden></div>
+      <div class="xlb">Period</div><div class="tagchips" id="rp-period"></div>
+      <div class="fields" id="rp-custom" hidden><div class="fld"><label class="flabel" for="rpfrom">From</label><input type="date" id="rpfrom"></div><div class="fld"><label class="flabel" for="rpto">To</label><input type="date" id="rpto"></div></div>
+      <div class="xlb">Filters</div>
+      <div class="xcard"><div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></span><b class="xtx" style="font-size:15px">Type</b><div class="dd right" id="rp-type"></div></div><div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 20h18"/></svg></span><b class="xtx" style="font-size:15px">Account</b><div class="dd right" id="rp-acct"></div></div><div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><b class="xtx" style="font-size:15px">Category</b><div class="dd right" id="rp-cat"></div></div><div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 7.5h.01"/></svg></span><b class="xtx" style="font-size:15px">Tag</b><div class="dd right" id="rp-tag"></div></div></div>
+      <div class="xlb">File</div>
+      <div class="xcard xpad">
+        <div class="xtiles" id="rp-fmt"><button type="button" class="xtile" data-act="rp-fmt" data-v="xlsx" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M12.5 10v8"/></svg>Excel</button><button type="button" class="xtile" data-act="rp-fmt" data-v="csv" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 13h6M9 17h6"/></svg>CSV</button><button type="button" class="xtile" data-act="rp-fmt" data-v="pdf" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 18v-6h2a2 2 0 0 1 0 4H9"/></svg>PDF</button></div>
+        <div class="xsub">Columns</div><div class="tagchips" id="rp-cols"></div>
+        <label class="xrow" id="rp-chwrap"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9h9M21 12a9 9 0 1 1-9-9"/></svg></span><span class="xtx"><b>Include charts</b><small id="rp-chfine"></small></span><input type="checkbox" id="rp-charts" class="swt" role="switch" aria-label="Include charts"></label>
+      </div>
+      <button type="button" class="btn" id="xlsx" style="width:100%;margin-top:4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="rp-dlt">Download report</span></button><div class="fine" id="xlmsg"></div>
+      <button type="button" class="xlink" data-act="rp-pshow" id="rp-pshow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4zM12 7v6M9 10h6"/></svg>Save these choices as a preset</button>
+      <div class="xcard xpad" id="rp-pform" hidden><div class="fields"><input type="text" id="rp-pname" placeholder="Preset name" maxlength="24" autocomplete="off" aria-label="Preset name"><button type="button" class="btn ghost sm" data-act="rp-psave">Save preset</button></div><div class="fine">Remembers the period, filters, columns, file type and charts.</div></div>
     </div>
     <div class="mpp" id="mp-pro" hidden>
       <div class="prohero"><div class="prostar"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.4l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.9z"/></svg></div>
@@ -1218,39 +1311,31 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     </div>
     <div class="mpp" id="mp-trips" hidden><div id="tripbody"></div></div>
     <div class="mpp" id="mp-data" hidden>
-    <section class="panel">
-      <h2>Data</h2>
-      <div class="btns" id="datactl"></div>
-    </section>
+    <div id="datactl"></div>
     </div>
     <div class="mpp" id="mp-theme" hidden>
-    <section class="panel" id="appearance">
-      <div class="fld"><span class="flabel">Mode</span><div class="seg s3" role="group" aria-label="Mode" id="thmode"></div></div>
-      <div class="fld"><span class="flabel">Colour theme</span><div class="tagchips" id="thcolors"></div></div>
-      <div class="fld"><span class="flabel">Text size</span><div class="seg s3" role="group" aria-label="Text size" id="thsize"></div></div>
-      <div class="fld"><span class="flabel">Negative amounts</span><div class="seg s3" role="group" aria-label="Negative amounts" id="thneg"></div></div>
-      <div class="fld"><span class="flabel">Entry form</span><div class="seg" id="rpopup"><button type="button" data-act="form-mode" data-v="popup" aria-pressed="true">Popup</button><button type="button" data-act="form-mode" data-v="page" aria-pressed="false">On page</button></div><div class="fine">Popup opens the form from an Add entry button. On page keeps it above your entries.</div></div>
-      <div class="fld"><span class="flabel">Labels</span><label class="chk"><input type="checkbox" id="rlabels"> Show labels under entry action icons</label><label class="chk"><input type="checkbox" id="rlabelsa"> Show labels under account action icons</label><div class="fine">Turn off to show only the icons under an opened entry or account.</div></div>
-      <div class="fld"><span class="flabel">Privacy</span><label class="chk"><input type="checkbox" id="hideamt"> Hide balances and totals</label><div class="fine">Shows dots instead. Tap the eye to reveal. Entry amounts stay visible.</div></div>
-    </section>
+    <div class="xlb">Mode</div>
+    <div class="xcard xpad"><div class="apmodes" role="group" aria-label="Mode" id="thmode"></div></div>
+    <div class="xlb">Look</div>
+    <div class="xcard"><button type="button" class="xrow aprow" data-act="ap-open" data-v="color"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.9-.7-1.2-.7-2.1 0-.8.6-1.4 1.4-1.4H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/></svg></span><span class="xtx"><b>Colour</b></span><span class="apv" id="apv-color"></span><span class="apc" id="apc-color"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="apx" id="apx-color" hidden><div class="tagchips" id="thcolors"></div></div><button type="button" class="xrow aprow" data-act="ap-open" data-v="size"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-12 5 12M5.5 14h7M15 18l3-7 3 7M16 16h4"/></svg></span><span class="xtx"><b>Text size</b></span><span class="apv" id="apv-size"></span><span class="apc" id="apc-size"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="apx" id="apx-size" hidden><div class="seg s3" role="group" aria-label="Text size" id="thsize"></div></div><button type="button" class="xrow aprow" data-act="ap-open" data-v="neg"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span><span class="xtx"><b>Negative amounts</b></span><span class="apv" id="apv-neg"></span><span class="apc" id="apc-neg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="apx" id="apx-neg" hidden><div class="seg s3" role="group" aria-label="Negative amounts" id="thneg"></div></div></div>
+    <div class="xlb">Layout</div>
+    <div class="xcard"><button type="button" class="xrow aprow" data-act="ap-open" data-v="form"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16"/></svg></span><span class="xtx"><b>Entry form</b></span><span class="apv" id="apv-form"></span><span class="apc" id="apc-form"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="apx" id="apx-form" hidden><div class="seg" id="rpopup"><button type="button" data-act="form-mode" data-v="popup" aria-pressed="true">Popup</button><button type="button" data-act="form-mode" data-v="page" aria-pressed="false">On page</button></div><div class="fine" style="margin-top:8px">Popup opens the form from an Add entry button. On page keeps it above your entries.</div></div><label class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><span class="xtx"><b>Labels under entry icons</b><small>Off shows icons only</small></span><input type="checkbox" id="rlabels" class="swt" role="switch" aria-label="Labels under entry icons"></label><label class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 20h18"/></svg></span><span class="xtx"><b>Labels under account icons</b><small>Off shows icons only</small></span><input type="checkbox" id="rlabelsa" class="swt" role="switch" aria-label="Labels under account icons"></label></div>
+    <div class="xlb">Privacy</div>
+    <div class="xcard"><label class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7c2 0 3.8.6 5.3 1.5M22 12s-3.6 7-10 7c-2 0-3.8-.6-5.3-1.5M3 3l18 18"/></svg></span><span class="xtx"><b>Hide balances and totals</b><small>Shows dots instead. Tap the eye to reveal.</small></span><input type="checkbox" id="hideamt" class="swt" role="switch" aria-label="Hide balances and totals"></label></div>
     </div>
     <div class="mpp" id="mp-notif" hidden>
-      <section class="panel"><h2>Reminders</h2><div class="muted">Choose where each reminder shows.</div>
-        <div class="ntgrid ntgh"><span></span><span>In app</span><span>Phone</span></div>
-        <div class="ntgrid"><span>Credit card bills</span><input type="checkbox" id="nt-bills" aria-label="Credit card bills in app"><input type="checkbox" id="ph-bills" aria-label="Credit card bills on phone"></div>
-        <div class="ntgrid"><span>Backup reminder</span><input type="checkbox" id="nt-backup" aria-label="Backup reminder in app"><input type="checkbox" id="ph-backup" aria-label="Backup reminder on phone"></div>
-        <div class="ntgrid"><span>Autopay</span><input type="checkbox" id="nt-autopay" aria-label="Autopay in app"><input type="checkbox" id="ph-autopay" aria-label="Autopay on phone"></div>
-        <div class="fine">In app reminders show while you use the app. Phone reminders show even when the app is closed. Phone autopay reminders come at 11 AM on the day a rule is due.</div>
-      </section>
-      <section class="panel"><h2>Phone only</h2><div class="muted">These reminders show only as phone notifications.</div>
-        <label class="chk"><input type="checkbox" id="ph-daily"> Daily reminder to add entries</label>
-        <div class="fld" id="ph-timerow" hidden><label class="flabel" for="ph-time">Remind me at</label><input id="ph-time" type="time" value="20:00" aria-label="Reminder time"></div>
-        <label class="chk"><input type="checkbox" id="ph-budget"> Budget alerts at 80% and when over</label>
-        <div class="fine" id="ph-note"></div>
-        <div class="fine">Phone reminders are set up whenever you open Spendbook. Daily reminders are planned 30 days ahead, so open the app at least once a month to keep them coming. Autopay entries are added, and budget alerts are sent, when you open the app.</div>
-        <div class="fine" id="ph-status" hidden></div>
-        <button class="btn ghost" type="button" data-act="ph-test" id="ph-testbtn" hidden>Send a test notification</button>
-      </section>
+      <div class="xstat off" id="nt-stat"></div>
+      <div class="xlb">Reminders</div>
+      <div class="xcard"><div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h3"/></svg></span><span class="xtx"><b>Card bills</b><small>Before a bill is due</small></span><label class="nchip"><input type="checkbox" id="nt-bills" aria-label="Card bills in app">In app</label><label class="nchip"><input type="checkbox" id="ph-bills" aria-label="Card bills on phone">Phone</label></div><div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18M12 12v8M9 15l3-3 3 3"/></svg></span><span class="xtx"><b>Backup</b><small>When it's been a while</small></span><label class="nchip"><input type="checkbox" id="nt-backup" aria-label="Backup in app">In app</label><label class="nchip"><input type="checkbox" id="ph-backup" aria-label="Backup on phone">Phone</label></div><div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></span><span class="xtx"><b>Autopay</b><small>On the day a rule is due</small></span><label class="nchip"><input type="checkbox" id="nt-autopay" aria-label="Autopay in app">In app</label><label class="nchip"><input type="checkbox" id="ph-autopay" aria-label="Autopay on phone">Phone</label></div></div>
+      <div class="xlb">Phone only</div>
+      <div class="xcard">
+        <div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><span class="xtx"><b>Daily reminder</b><small>To add your entries</small></span><span id="ph-timerow" hidden><input id="ph-time" class="ntime" type="time" value="20:00" aria-label="Reminder time"></span><input type="checkbox" id="ph-daily" class="swt" role="switch" aria-label="Daily reminder"></div>
+        <div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a7 6 0 0 1 13-2h2v4h-2l-1 4h-3v-2h-4v2H7l-1-3a5 5 0 0 1-1-3zM9 9h4"/></svg></span><span class="xtx"><b>Budget alerts</b><small>At 80% and when over</small></span><input type="checkbox" id="ph-budget" class="swt" role="switch" aria-label="Budget alerts"></div>
+      </div>
+      <div class="fine" id="ph-note"></div>
+      <div class="fine">In app reminders show while you use the app. Phone reminders show even when it's closed. Open the app at least once a month to keep daily reminders coming.</div>
+      <div class="fine" id="ph-status" hidden></div>
+      <button class="btn ghost" type="button" data-act="ph-test" id="ph-testbtn" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send a test notification</button>
     </div>
     <div class="mpp" id="mp-help" hidden>
       <div class="sbar" style="margin-top:0"><input id="hsearch" type="text" maxlength="30" placeholder="Search help topics" aria-label="Search help topics" autocomplete="off"></div>
@@ -1321,16 +1406,20 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     </section>
     </div>
     <div class="mpp" id="mp-feedback" hidden>
-      <section class="panel"><h2>Send feedback</h2><div class="muted">Tell us what to fix or add.</div>
-        <div class="tagchips" id="fbtype" style="margin:8px 0"></div>
-        <input id="fbsub" type="text" readonly inputmode="none" autocomplete="off" maxlength="60" placeholder="Subject" aria-label="Subject" style="margin-bottom:8px">
-        <input id="fbtext" type="text" readonly inputmode="none" autocomplete="off" maxlength="300" placeholder="Your feedback" aria-label="Your feedback">
-        <div style="display:flex;align-items:center;gap:8px;margin:8px 0"><button type="button" class="btn ghost sm" data-act="fb-attach">Attach screenshot</button><span class="fine" id="fbfile" style="margin:0"></span></div>
-        <input type="file" id="fbpick" accept="image/*" hidden>
-        <button type="button" class="btn" data-act="fb-send">Send</button>
-        <div class="fine">The app version and your phone model are added automatically.</div>
-        <div class="fine" id="fbmsg"></div>
-      </section>
+      <div class="xstat"><div class="xhead"><span class="xbig"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM12 13.5l-2.6-2.5a1.6 1.6 0 0 1 2.6-2 1.6 1.6 0 0 1 2.6 2z"/></svg></span><span class="xtx"><b>We read every message</b><small>It opens in your email app, so we can reply</small></span></div></div>
+      <div class="xlb">What is it about</div>
+      <div class="xtiles" id="fbtype"></div>
+      <div class="xlb">Your message</div>
+      <label class="xfld"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><input id="fbsub" type="text" readonly inputmode="none" autocomplete="off" maxlength="60" placeholder="Subject" aria-label="Subject"><small>optional</small></label>
+      <label class="xfld fbmsgf"><input id="fbtext" type="text" readonly inputmode="none" autocomplete="off" maxlength="300" placeholder="Your feedback" aria-label="Your feedback"></label>
+      <div class="fine" id="fbcount" style="text-align:right;margin-top:-6px">0 / 300</div>
+      <div class="xlb">Screenshot</div>
+      <button type="button" class="fbatt" data-act="fb-attach" id="fbattb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11M4 5v14h16v-7M8 14l3-3 5 5M14 13l2-2 4 4M19 3v6M16 6h6"/></svg><span>Attach a screenshot</span><small>optional</small></button>
+      <div class="xcard" id="fbfilec" hidden><div class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM8 14l3-3 5 5M14 13l2-2 4 4M9 9h.01"/></svg></span><span class="xtx"><b id="fbfile" style="font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b><small>Attached</small></span><button type="button" class="fbx" data-act="fb-unattach" aria-label="Remove screenshot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+      <input type="file" id="fbpick" accept="image/*" hidden>
+      <button type="button" class="btn" data-act="fb-send" style="width:100%;margin-top:6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send by email</button>
+      <div class="fine" style="text-align:center">The app version and your phone model are added</div>
+      <div class="fine" id="fbmsg" style="text-align:center"></div>
     </div>
     <div class="mpp" id="mp-rate" hidden>
       <section class="panel"><h2>Rate Spendbook</h2><div class="muted">If Spendbook helps you, a rating on Google Play helps other people find it.</div>
@@ -1650,6 +1739,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   var ICO_CHK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var ICO_REC = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8a8 8 0 0 0-14.5-2.5L4 7"/><path d="M4 3v4h4"/><path d="M4 16a8 8 0 0 0 14.5 2.5L20 17"/><path d="M20 21v-4h-4"/></svg>';
   function rb(act, attrs, label, kind, sm, lab, grp) { if (lab && (grp === 'a' ? labAOn() : labOn())) return '<button type="button" class="rbl" data-act="' + act + '"' + (attrs || '') + ' aria-label="' + esc(label) + '"><span class="rb">' + rb('', '', '', kind).replace(/^<button[^>]*>|<\/button>$/g, '') + '</span><small>' + esc(lab) + '</small></button>'; return '<button type="button" class="rb' + (sm ? ' sm' : '') + '" data-act="' + act + '"' + (attrs || '') + ' aria-label="' + esc(label) + '">' + (kind === 'pen' ? ICO_PEN : kind === 'flag' ? ICO_FLAG : kind === 'ret' ? ICO_RET : kind === 'eye' ? ICO_EYE : kind === 'eyeoff' ? ICO_EYEOFF : kind === 'up' ? ICO_UP : kind === 'down' ? ICO_DOWN : kind === 'star' ? ICO_STAR : kind === 'starf' ? ICO_STARF : kind === 'ref' ? ICO_REF : kind === 'cb' ? ICO_CB : kind === 'arc' ? ICO_ARC : kind === 'unarc' ? ICO_UNARC : kind === 'chk' ? ICO_CHK : kind === 'rec' ? ICO_REC : '\u00D7') + '</button>'; }
+  var DT_CH = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>', DT_DB = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>', DT_FL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></svg>', DT_FX = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M10 13l4 4M14 13l-4 4"/></svg>', DT_TR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>', DT_RS = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.6 14a8 8 0 1 0 1.7-8.4L4 10"/></svg>';
   function cbar(text, yesAct, noAct, attrs) { return '<div class="cbar"><span class="ct">' + text + '</span><button type="button" class="pb yes" data-act="' + yesAct + '"' + (attrs || '') + '>Yes</button><button type="button" class="pb" data-act="' + noAct + '">No</button></div>'; }
   function rbar(label, input, saveAct, noAct, attrs, err) { return '<div class="cbar rn">' + (label ? '<span class="ct">' + label + '</span>' : '') + input + '<button type="button" class="pb yes" data-act="' + saveAct + '"' + (attrs || '') + '>Save</button><button type="button" class="pb" data-act="' + noAct + '">Cancel</button></div>' + (err ? '<div class="err">' + esc(err) + '</div>' : ''); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -2196,13 +2286,13 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var h = '', tf = ui.tf;
     if (ui.tv === 'form') {
       h += '<section class="panel"><h2>' + (tf.id ? 'Edit trip' : 'New trip') + '</h2>' +
-        '<div class="set"><label for="tr-name">Name</label><input id="tr-name" type="text" maxlength="24" placeholder="e.g. Goa trip" value="' + esc(tf.name) + '"></div>' +
-        '<div class="set"><div class="invhead"><span class="flabel">How does it start?</span><button type="button" class="infoic" data-act="tr-info" aria-label="About the start options">i</button></div><div class="tagchips"><button type="button" class="tagc" data-act="tr-man" data-v="0" aria-pressed="' + !tf.man + '">By dates</button><button type="button" class="tagc" data-act="tr-man" data-v="1" aria-pressed="' + !!tf.man + '">Manually</button></div>' +
+        '<div class="set"><label for="tr-name">Name</label><label class="xfld"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V4h8v3M5 7h14v13H5zM9 11v5M15 11v5"/></svg><input id="tr-name" type="text" maxlength="24" placeholder="e.g. Goa trip" value="' + esc(tf.name) + '"></label></div>' +
+        '<div class="set"><div class="invhead"><span class="flabel">How does it start?</span><button type="button" class="infoic" data-act="tr-info" aria-label="About the start options">i</button></div><div class="seg"><button type="button" data-act="tr-man" data-v="0" aria-pressed="' + !tf.man + '">By dates</button><button type="button" data-act="tr-man" data-v="1" aria-pressed="' + !!tf.man + '">Manually</button></div>' +
         (ui.tfInfo ? '<div class="fine tinfo"><b>By dates.</b> The trip starts and ends on its own on the dates you choose. Expenses dated in that window join it.<br><b>Manually.</b> You pick no dates. Swipe the trip right to start it and left to end it, or use the Start and End buttons. Expenses join it while it is running.</div>' : '') + '</div>' +
-        (tf.man ? '' : '<div class="fields"><div class="fld"><label class="flabel" for="tr-start">Starts</label><input id="tr-start" type="date" value="' + esc(tf.start) + '"></div>' +
-        '<div class="fld"><label class="flabel" for="tr-end">Ends</label><input id="tr-end" type="date" value="' + esc(tf.end) + '"></div></div>') +
-        '<div class="set"><label for="tr-bud">Trip budget (optional)</label><input id="tr-bud" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="12" placeholder="0" value="' + esc(tf.budget) + '"></div>' +
-        '<label class="chk" style="display:flex;gap:8px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="tr-nb"' + (tf.nb ? ' checked' : '') + '><span>Keep trip spending out of my monthly budget <span class="protag">Pro</span><br><span class="fine" style="font-size:10px;color:var(--muted)">Trip entries are still saved and shown in your history.</span></span></label>' +
+        (tf.man ? '' : '<div class="fields"><div class="fld"><label class="flabel" for="tr-start">Starts</label><label class="xfld nodi"><input id="tr-start" type="date" value="' + esc(tf.start) + '"></label></div>' +
+        '<div class="fld"><label class="flabel" for="tr-end">Ends</label><label class="xfld nodi"><input id="tr-end" type="date" value="' + esc(tf.end) + '"></label></div></div><div class="fine" id="tr-days" style="font-size:12px;margin-top:-4px">' + (function () { var n = Math.round((parseD(tf.end) - parseD(tf.start)) / 86400000) + 1; return n > 0 ? n + (n === 1 ? ' day' : ' days') : ''; })() + '</div>') +
+        '<div class="set"><div class="invhead"><label for="tr-bud" class="flabel">Trip budget</label><small class="fine">optional</small></div><label class="xfld"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a7 6 0 0 1 13-2h2v4h-2l-1 4h-3v-2h-4v2H7l-1-3a5 5 0 0 1-1-3zM9 9h4"/></svg><input id="tr-bud" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="12" placeholder="0" value="' + esc(tf.budget) + '"></label></div>' +
+        '<label class="xcard xpad" style="margin:12px 0"><span class="xrow"><span class="xib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h15v13H4zM4 7l11-3v3M15 13h4"/></svg></span><span class="xtx"><b>Keep out of monthly budget <span class="protag">Pro</span></b><small>Trip entries are still saved and shown in your history.</small></span><input type="checkbox" id="tr-nb" class="swt" role="switch" aria-label="Keep out of monthly budget"' + (tf.nb ? ' checked' : '') + '></span></label>' +
         '<div class="fine" id="tr-err" style="color:var(--bad,#c0392b)" hidden></div>' +
         '<div class="btns"><button type="button" class="btn" data-act="tr-save">Save trip</button><button type="button" class="btn ghost" data-act="tr-back">Cancel</button></div></section>';
     } else if (ui.tv === 'pick' && tripById(ui.tid)) {
@@ -2225,31 +2315,32 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       var sub = (over ? 'Ended' : started ? (t.man ? 'Day ' + elapsed : 'Day ' + elapsed + ' of ' + days) : (t.man ? 'Not started' : 'Starts ' + fmtDM(t.start)));
       var perDay = (!over && rem > 0 && remDays > 0 && t.budget > 0) ? mm(r2(rem / remDays)) : '';
       function stat(l, v) { return '<div class="tstat"><small>' + l + '</small><b>' + v + '</b></div>'; }
-      h += '<section class="panel"><div class="tdhead"><div><h2 style="margin:0">' + esc(t.name) + '</h2><small class="tdsub">' + esc(tSub(t)) + '</small></div><span class="tpill s' + st + '">' + ['Active', 'Upcoming', 'Ended'][st] + '</span></div>' +
+      h += '<section class="panel"><div class="tdhead"><div><b class="tdname">' + esc(t.name) + '</b><small class="tdsub">' + esc(tSub(t)) + '</small></div><span class="tpill s' + st + '">' + ['Active', 'Upcoming', 'Ended'][st] + '</span></div>' +
         '<div class="tdamt"><div><div class="tbig">' + mm(tot) + '</div><small class="tdsub">spent' + (t.budget > 0 ? ' of ' + mm(t.budget) : '') + '</small></div>' +
         (t.budget > 0 ? '<div class="tdr"><div class="tbig2' + (rem < 0 ? ' tover' : '') + '">' + (rem >= 0 ? mm(rem) : mm(-rem)) + '</div><small class="tdsub">' + (rem >= 0 ? 'left' : 'over budget') + '</small></div>' : '') + '</div>' +
         (t.budget > 0 ? '<div class="pbar" style="margin:12px 0"><i style="width:' + pct + '%;' + (rem < 0 ? 'background:var(--bad,#c0392b)' : '') + '"></i></div>' : '') +
-        '<div class="tgrid">' + stat('Daily average', elapsed ? mm(avg) : '-') + stat(perDay ? 'Left per day' : 'Progress', perDay || sub) + '</div>' +
+        '<div class="tgrid t3">' + stat('Daily avg', elapsed ? mm(avg) : '-') + stat('Left a day', perDay || '-') + stat('Days', t.man ? (st === 1 ? '-' : String(days)) : started && !over ? elapsed + ' of ' + days : String(days)) + '</div>' +
         (outT > 0 ? '<div class="fine" style="font-size:11px;color:var(--muted);margin-top:10px">Includes ' + mm(outT) + ' dated outside the trip. Not part of the daily average.</div>' : '') + '<div class="fine" style="font-size:10px;color:var(--muted);margin-top:10px">' + (t.nb ? 'Not counted in your monthly budget.' : 'Counted in your monthly budget.') + '</div></section>';
+      if (ui.trConf && ui.trConf.id === t.id) h += tConfHtml();
+      else h += '<div class="tacts"><button type="button" class="tact" data-act="tr-edit" data-id="' + esc(t.id) + '"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Edit</button><button type="button" class="tact" data-act="tr-pick"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7M18 14v6M15 17h6"/></svg>Add past</button>' +
+        (st === 1 ? '<button type="button" class="tact" data-act="tr-conf-start" data-id="' + esc(t.id) + '"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM10 8.5l5 3.5-5 3.5z"/></svg>' + (t.man ? 'Start' : 'Start early') + '</button>' :
+         st === 2 && tCanRe(t) ? '<button type="button" class="tact" data-act="tr-conf-restart" data-id="' + esc(t.id) + '"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.6 14a8 8 0 1 0 1.7-8.4L4 10"/></svg>Restart</button>' :
+         st === 0 ? '<button type="button" class="tact red" data-act="tr-conf-end" data-id="' + esc(t.id) + '"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9 9h6v6H9z"/></svg>' + (t.man ? 'End' : 'End early') + '</button>' : '') + '</div>';
       var cats = {}; ex.forEach(function (e) { cats[e.cat] = (cats[e.cat] || 0) + e.amt; });
       var ck = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; });
-      h += '<section class="panel"><h2>By category</h2>' + (ck.length ? ck.map(function (c) { var w = tot > 0 ? Math.max(3, Math.round(cats[c] / tot * 100)) : 0; return '<div style="margin:8px 0"><div style="display:flex;justify-content:space-between"><span>' + esc(c) + '</span><b>' + mm(r2(cats[c])) + '</b></div><div class="pbar"><i style="width:' + w + '%;background:' + catColor('expense', c) + '"></i></div></div>'; }).join('') : '<div class="fine" style="color:var(--muted)">No trip spending yet. ' + (t.man ? (st === 1 ? 'Expenses are added once you start the trip.' : 'New expenses are added to this trip automatically.') : 'New expenses dated ' + esc(fmtDM(t.start)) + ' to ' + esc(fmtDM(t.end)) + ' are added to this trip automatically.') + '</div>') + '</section>';
+      h += '<section class="panel"><h2>By category</h2>' + (ck.length ? ck.map(function (c) { var w = tot > 0 ? Math.max(3, Math.round(cats[c] / tot * 100)) : 0; return '<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><i style="width:8px;height:8px;border-radius:50%;flex:none;background:' + catColor('expense', c) + '"></i><span style="flex:1">' + esc(c) + '</span><b>' + mm(r2(cats[c])) + '</b></div><div class="pbar"><i style="width:' + w + '%;background:' + catColor('expense', c) + '"></i></div></div>'; }).join('') : '<div class="fine" style="color:var(--muted)">No trip spending yet. ' + (t.man ? (st === 1 ? 'Expenses are added once you start the trip.' : 'New expenses are added to this trip automatically.') : 'New expenses dated ' + esc(fmtDM(t.start)) + ' to ' + esc(fmtDM(t.end)) + ' are added to this trip automatically.') + '</div>') + '</section>';
       var tlg = tLog(t); if (t.man && tlg.length) h += '<section class="panel"><h2>Trip log</h2><table class="tltb"><thead><tr><th>#</th><th>Started</th><th>Ended</th><th>Days</th></tr></thead><tbody>' + tlg.map(function (x, i) { var n = Math.max(1, Math.round((parseD(x.e || today()) - parseD(x.s)) / 86400000) + 1); return { i: i, h: '<tr><td>' + (i + 1) + '</td><td><b>' + esc(fmtDM(x.s)) + '</b>' + (x.ts ? '<small>' + esc(tlTime(x.ts)) + '</small>' : '') + '</td><td>' + (x.e ? '<b>' + esc(fmtDM(x.e)) + '</b>' + (x.te ? '<small>' + esc(tlTime(x.te)) + '</small>' : '') : '<b class="tlnow">Running</b>') + '</td><td>' + n + '</td></tr>' }; }).reverse().map(function (o) { return o.h; }).join('') + '</tbody></table></section>';
-      if (ui.trConf && ui.trConf.id === t.id) h += tConfHtml();
-      else if (st === 1) h += '<button type="button" class="trb pri" style="display:block;width:100%;margin-bottom:12px" data-act="tr-conf-start" data-id="' + esc(t.id) + '">' + (t.man ? 'Start trip' : 'Start early') + '</button>';
-      else if (st === 2 && tCanRe(t)) h += '<button type="button" class="trb pri" style="display:block;width:100%;margin-bottom:12px" data-act="tr-conf-restart" data-id="' + esc(t.id) + '">Restart trip</button>';
-      else if (st === 0) h += '<button type="button" class="trb red" style="display:block;width:100%;margin-bottom:12px" data-act="tr-conf-end" data-id="' + esc(t.id) + '">End trip</button>';
       if (ui.trDel === t.id) {
         var nOut = S.tx.filter(function (e) { return e.trip === t.id && e.tnb; }).length;
         h += '<section class="panel tdel" id="tdelbox"><h2>Delete this trip?</h2><div style="font-size:14px;margin:6px 0">' + esc(t.name) + '</div><div class="fine" style="font-size:11px;color:var(--muted)">Your expenses stay in your history. They just stop being part of this trip.</div>' +
           (nOut > 0 ? '<label class="chk" style="margin:12px 0 4px"><input type="checkbox" id="tr-delbud" checked> <span>Count the ' + nOut + (nOut === 1 ? ' expense' : ' expenses') + ' that were left out of my monthly budget in it again</span></label>' : '') +
           '<div class="trbtns"><button type="button" class="trb" data-act="tr-del-no">Keep trip</button><button type="button" class="trb red" data-act="tr-del-yes" data-id="' + esc(t.id) + '">Yes, delete</button></div></section>';
       } else {
-        h += '<div class="trbtns"><button type="button" class="trb outl" data-act="tr-edit" data-id="' + esc(t.id) + '">Edit</button><button type="button" class="trb redo" data-act="tr-del" data-id="' + esc(t.id) + '">Delete</button></div><button type="button" class="trb back" data-act="tr-back">Back to trips</button>';
+        h += '<button type="button" class="tdelb" data-act="tr-del" data-id="' + esc(t.id) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Delete trip</button>';
       }
     } else {
-      h += '<section class="panel"><h2>Your trips</h2><div class="fine" style="font-size:11px;color:var(--muted);margin-bottom:8px">Track a trip or a few days of spending on its own. Expenses on those dates join it automatically.</div>';
-      if (!S.trips.length) h += '<div class="fine" style="color:var(--muted)">No trips yet.</div>';
+      h += '<button type="button" class="btn" data-act="tr-new" style="width:100%"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New trip</button><div class="fine" style="font-size:11px;color:var(--muted);margin:8px 2px 4px">Track a trip or a few days of spending on its own. Expenses on those dates join it automatically.</div>';
+      if (!S.trips.length) h += '<section class="panel" style="align-items:center;text-align:center;color:var(--muted)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V4h8v3M5 7h14v13H5zM9 11v5M15 11v5"/></svg><div class="fine" style="font-size:13px">No trips yet.</div></section>';
       var tstat = tState;
       h += tConfHtml();
       [['Active', 0], ['Upcoming', 1], ['Ended', 2]].forEach(function (g) {
@@ -2257,13 +2348,23 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         if (!L.length) return;
         h += '<div class="tsec">' + g[0] + '</div>';
         L.forEach(function (t) {
-          var tot = r2(tripEntries(t).reduce(function (a, e) { return a + e.amt; }, 0)), si = g[1], dn = tripDays(t), hint = t.man ? (si === 1 ? 'Swipe right to start' : si === 0 ? 'Swipe left to end' : 'Swipe right to restart') : (si === 1 ? 'Swipe right to start early' : si === 0 ? 'Swipe left to end early' : tCanRe(t) ? 'Swipe right to restart' : '');
+          var tot = r2(tripEntries(t).reduce(function (a, e) { return a + e.amt; }, 0)), si = g[1], inner;
           var sws = t.man || si !== 2 || tCanRe(t);
-          h += (sws ? '<div class="tsw" data-s="' + si + '"><div class="tbg"><span class="tbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg>' + (si === 2 ? 'Restart' : t.man ? 'Start' : 'Start early') + '</span><span class="tbr">' + (t.man ? 'End' : 'End early') + '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></span></div>' : '') + '<button type="button" class="tcard' + (si === 0 ? ' act' : si === 2 ? ' end' : '') + '"' + (t.man ? ' data-man="' + si + '"' : '') + ' data-act="tr-open" data-id="' + esc(t.id) + '">' +
-            '<span class="tcrow"><span class="tripic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4m0 1h12l-2 4 2 4H4"/></svg></span><span class="triptx"><b>' + esc(t.name) + '</b><small>' + esc(tSub(t)) + '</small>' + (hint ? '<small class="thint">' + hint + '</small>' : '') + '</span><b class="tamt">' + mm(tot) + '</b></span></button>' + (sws ? '</div>' : '');
+          if (si === 0) {
+            var days = tripDays(t), el = t.man ? days : Math.min(days, Math.round((parseD(today()) - parseD(t.start)) / 86400000) + 1), rd = t.man ? 0 : Math.max(1, days - el + 1), rem = r2(t.budget - tot);
+            var pd = (rem > 0 && rd > 0 && t.budget > 0) ? mm(r2(rem / rd)) : '';
+            inner = '<span class="tcrow"><span class="tripic big"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V4h8v3M5 7h14v13H5zM9 11v5M15 11v5"/></svg></span><span class="triptx"><b style="font-size:16px">' + esc(t.name) + '</b><small>' + esc(tSub(t)) + '</small></span><span class="tpill s0">' + (t.man ? 'Day ' + el : 'Day ' + el + ' of ' + days) + '</span></span>' +
+              '<span class="tcrow" style="align-items:baseline;gap:6px"><b style="font-size:24px">' + mm(tot) + '</b><small>spent' + (t.budget > 0 ? ' of ' + mm(t.budget) : '') + '</small></span>' +
+              (t.budget > 0 ? '<span class="pbar"><i style="width:' + Math.min(100, Math.round(tot / t.budget * 100)) + '%;' + (rem < 0 ? 'background:var(--bad,#c0392b)' : '') + '"></i></span><small' + (rem < 0 ? ' class="tover"' : '') + '>' + (rem < 0 ? mm(-rem) + ' over budget' : mm(rem) + ' left' + (pd ? ' · ' + pd + ' a day' : '')) + '</small>' : '');
+          } else {
+            var dto = Math.max(1, Math.round((parseD(t.start) - parseD(today())) / 86400000));
+            inner = '<span class="tcrow"><span class="xib">' + (si === 1 ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v4M10 15h4"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4m0 1h12l-2 4 2 4H4"/></svg>') + '</span><span class="triptx"><b>' + esc(t.name) + '</b><small>' + esc(tSub(t)) + '</small></span>' +
+              (si === 1 && !tot ? '<span class="tpill s1">' + (t.man ? 'Manual' : 'In ' + dto + ' d') + '</span>' : '<b class="tamt">' + mm(tot) + '</b>') + '</span>';
+          }
+          h += (sws ? '<div class="tsw" data-s="' + si + '"><div class="tbg"><span class="tbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg>' + (si === 2 ? 'Restart' : t.man ? 'Start' : 'Start early') + '</span><span class="tbr">' + (t.man ? 'End' : 'End early') + '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></span></div>' : '') +
+            '<button type="button" class="tcard' + (si === 0 ? ' act hero' : si === 2 ? ' end' : ' slim') + '"' + (t.man ? ' data-man="' + si + '"' : '') + ' data-act="tr-open" data-id="' + esc(t.id) + '">' + inner + '</button>' + (sws ? '</div>' : '');
         });
       });
-      h += '<div class="btns" style="margin-top:14px"><button type="button" class="btn" data-act="tr-new">Add a trip</button></div></section>';
     }
     $('tripbody').innerHTML = h;
   }
@@ -3424,7 +3525,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     { tab: 'entries', sel: '#list button.item', card: 1, demo: 'pfo', open: 1,  t: "Paid for others entries", x: "Entries you paid on someone else's behalf are saved under Paid for others. Open one and tap Repaid when the money comes back. You can also edit or delete it like any other entry. This one is only an example." },
     { tab: 'entries', sel: '#list button.item', card: 1, demo: 'pfo', open: 1, repay: 1, t: "Mark as repaid", x: "Tap Repaid when the person pays you back. Enter the amount, choose Paid for you or Directly to account, pick the category the money goes to, and tap Save. The amount moves out of this entry. This one is only an example." },
     { tab: 'entries', sel: '.mnitem[data-v=trips]', drawer: 1,  t: "Unlimited trips", x: "Create as many trips as you like. Pro also lets a trip keep its spending out of your monthly budget. The free plan has one trip, and its spending always counts toward your budget." },
-    { tab: 'entries', sel: '#tripbody .panel', mpage: 'trips',  t: "Run trips your way", x: "Set dates, or start and end a trip yourself by swiping. Swipe right to start or restart, left to end. Dated trips can start or end early too. Open a trip to see a log of every run." },
+    { tab: 'entries', sel: '#tripbody', mpage: 'trips',  t: "Run trips your way", x: "Set dates, or start and end a trip yourself by swiping. Swipe right to start or restart, left to end. Dated trips can start or end early too. Open a trip to see a log of every run." },
     { tab: 'settings', sel: '#cycdd', fld: 1,  t: "Salary day cycle", x: "Start your budget month on the day your salary arrives instead of the 1st. Choose Salary day under Budget cycle, then set the salary category." },
     { tab: 'accounts', sel: '#autopanel',  t: "Autopay rules", x: "Add as many autopay rules as you need. Each one adds an entry automatically every day, week, two weeks or month." },
     { tab: 'entries', sel: '.mnitem[data-v=reports]', drawer: 1,  t: "Export reports", x: "Open Export reports in the menu to download your entries as Excel, CSV or PDF. Backup and restore stay free for everyone." }
@@ -3441,6 +3542,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var TR = tourSteps(), st = TR[i], box = $('tour'); if (!st) { tourEnd(); return; }
     ui.tour = i; document.body.classList.add('touring');
     var tb = document.querySelector('[data-tab="' + st.tab + '"]'); if (tb && ui.tab !== st.tab) tb.click();
+    if (st.tab === 'settings' && $('sethub')) { ui.setView = /catcards/.test(st.sel) ? 'cats' : /budget|cyc/.test(st.sel) ? 'budget' : ''; applySetView(); }
 
     var fc = document.querySelector(st.sel), isF = /^#(form|qpop)/.test(st.sel) || !!(fc && $('form').contains(fc)), popF = isF && popOn();
     if (popF) { if (!$('form').classList.contains('pop')) formShow(); } else if ($('form').classList.contains('pop')) { vkClose(); formHide(); }
@@ -3484,9 +3586,16 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if ($('rlabelsa')) $('rlabelsa').checked = labAOn();
     if ($('rpopup')) { var pm = popOn(); $('rpopup').querySelectorAll('button').forEach(function (bt) { bt.setAttribute('aria-pressed', String((bt.dataset.v === 'popup') === pm)); }); }
     if ($('thsize')) $('thsize').innerHTML = [['small', 'Small'], ['normal', 'Normal'], ['large', 'Large']].map(function (m) { return '<button type="button" data-act="tsize" data-v="' + m[0] + '" aria-pressed="' + (tsGet() === m[0]) + '">' + m[1] + '</button>'; }).join('');
+    var ao = ui.apOpen || '';
+    ['color', 'size', 'neg', 'form'].forEach(function (k) { if ($('apx-' + k)) { $('apx-' + k).hidden = ao !== k; $('apc-' + k).classList.toggle('up', ao === k); } });
+    if ($('apv-size')) $('apv-size').textContent = ({ small: 'Small', normal: 'Normal', large: 'Large' })[tsGet()];
+    if ($('apv-neg')) $('apv-neg').innerHTML = '<span style="color:var(--warn);font-weight:700">' + ({ minus: '-500', brackets: '(500)', red: '500' })[NEG] + '</span>';
+    if ($('apv-form')) $('apv-form').textContent = popOn() ? 'Popup' : 'On page';
     if (!$('thmode') || !window.SBTheme) return;
-    var t = SBTheme.get();
-    $('thmode').innerHTML = [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']].map(function (m) { return '<button type="button" data-act="thmode" data-v="' + m[0] + '" aria-pressed="' + (t.mode === m[0]) + '">' + m[1] + '</button>'; }).join('');
+    var t = SBTheme.get(), sw0 = (SBTheme.PAL[t.color] || SBTheme.PAL.green).sw;
+    if ($('apv-color')) $('apv-color').innerHTML = '<i class="apdot" style="background:' + sw0 + '"></i>' + esc((SBTheme.PAL[t.color] || SBTheme.PAL.green).n);
+    function scr(bg, ln, ac) { return '<i style="background:' + ac + ';width:60%"></i><i style="background:' + ln + '"></i><i style="background:' + ln + ';width:70%"></i>'; }
+    $('thmode').innerHTML = [['system', 'System', 'linear-gradient(90deg,#f5f6f4 50%,#151a18 50%)', '#b9c2bd'], ['light', 'Light', '#f5f6f4', '#d6ddd9'], ['dark', 'Dark', '#151a18', '#3a4540']].map(function (m) { return '<button type="button" class="apm" data-act="thmode" data-v="' + m[0] + '" aria-pressed="' + (t.mode === m[0]) + '"><span class="apscr" style="background:' + m[2] + '">' + scr(m[2], m[3], sw0) + '</span>' + m[1] + '</button>'; }).join('');
     $('thcolors').innerHTML = Object.keys(SBTheme.PAL).map(function (k) { var p = SBTheme.PAL[k]; return '<button type="button" class="tagc" data-act="thcolor" data-v="' + k + '" aria-pressed="' + (t.color === k) + '"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + p.sw + ';margin-right:6px"></i>' + p.n + '</button>'; }).join('');
   }
   function salFix() { var d = ui.sd; if (!d) return; var need = d.sgap ? d.sgap + 5 : 10; if (d.wait < need) { d.wait = need; showToast('Maximum days raised to ' + d.wait); } }
@@ -3542,6 +3651,31 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var dirty = bdDirty(), mb = $('budmain'); mb.textContent = dirty ? 'Save' : 'Done'; mb.className = 'btn sm'; mb.setAttribute('data-act', dirty ? 'budsave' : 'budclose');
   }
   function setCycle(mode, day, ex) { var o = cycCfg(); S.cycle = { mode: mode, day: day, wait: o.wait, scat: o.scat, ssub: o.ssub, smin: o.smin, sgap: o.sgap, exp: o.exp }; if (ex) for (var k in ex) S.cycle[k] = ex[k]; cycCache = null; ui.month = cyc(today()); ui.open = null; ui.confirmDel = null; ui.yMon = null; save(); renderAll(); }
+  var SV_T = { budget: 'Budget and currency', cats: 'Categories', plat: 'Paid to', tags: 'Tags', nplat: 'Income sources', iplat: 'Platforms' };
+  var SV_I = { wal: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h15v13H4zM4 7l11-3v3M15 13h4"/></svg>', cat: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>', tag: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zM7.5 7.5h.01"/></svg>', store: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16l-1-5H5zM5 10v10h14V10M9 20v-5h6v5"/></svg>', brief: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg>', line: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9M4 4v15h16"/></svg>', chev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>', pen: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>' };
+  window.SBSetBack = function () { if (ui.setView) { ui.setView = ''; applySetView(); } };
+  function svSet(v) { var was = !!ui.setView; ui.setView = v || ''; applySetView(); if (window.SBSub && was !== !!ui.setView) window.SBSub(!!ui.setView); try { window.scrollTo(0, 0); } catch (er) {} }
+  function applySetView() {
+    var v = ui.setView || '', hub = $('sethub'); if (!hub) return;
+    hub.hidden = !!v; $('setback').hidden = !v; $('setbackt').textContent = SV_T[v] || '';
+    [].forEach.call(document.querySelectorAll('[data-tab-panel="settings"] > section[data-sv]'), function (el) { el.hidden = el.dataset.sv !== v; });
+    if (v) return;
+    var nc = 0; Object.keys(S.cats).forEach(function (k) { nc += (S.cats[k] || []).length; });
+    var cdots = clist('expense').slice(0, 3).map(function (c) { return '<i style="background:' + catColor('expense', c.n) + '"></i>'; }).join('');
+    function prev(L) { return L.length ? esc(L.slice(0, 3).join(', ')) + (L.length > 3 ? ' and ' + (L.length - 3) + ' more' : '') : 'None yet'; }
+    function row(k, ic, t, sub, val) { return '<button type="button" class="xrow aprow" data-act="sv-open" data-v="' + k + '"><span class="xib">' + ic + '</span><span class="xtx"><b>' + t + '</b><small>' + sub + '</small></span><span class="apv">' + val + '</span><span class="apc">' + SV_I.chev + '</span></button>'; }
+    var curT = ($('curdd') && $('curdd').querySelector('.dd-val')) ? $('curdd').querySelector('.dd-val').textContent : S.cur;
+    var cycT = ($('cycdd') && $('cycdd').querySelector('.dd-val')) ? $('cycdd').querySelector('.dd-val').textContent : '';
+    hub.innerHTML = '<div class="xstat"><div class="xhead"><span class="xbig">' + SV_I.wal + '</span><span class="xtx"><small style="color:var(--accent)">' + (S.cycle && S.cycle.mode === 'salary' ? 'Budget per cycle' : 'Monthly budget') + '</small><b style="font-size:22px">' + (S.budget > 0 ? money(S.budget) : 'No budget') + '</b></span><button type="button" class="btn ghost sm svedit" data-act="sv-open" data-v="budget">' + SV_I.pen + 'Edit</button></div>' +
+      '<div class="xtiles"><div class="xmini"><small>Currency</small><b>' + esc(curT) + '</b></div><div class="xmini"><small>Cycle</small><b>' + esc(cycT) + '</b></div></div></div>' +
+      '<div class="xlb">Your lists</div><div class="xcard">' +
+      row('cats', SV_I.cat, 'Categories', 'Expense, income and invest, with budgets', '<span class="svdots">' + cdots + '</span>' + nc) +
+      row('tags', SV_I.tag, 'Tags', 'Labels like trip or office', String((S.tags || []).length)) + '</div>' +
+      '<div class="xlb">Names you pick from</div><div class="xcard">' +
+      row('plat', SV_I.store, 'Paid to', prev(platList('')), String(platList('').length)) +
+      row('nplat', SV_I.brief, 'Income sources', prev(platList('n')), String(platList('n').length)) +
+      row('iplat', SV_I.line, 'Platforms', prev(platList('i')), String(platList('i').length)) + '</div>';
+  }
   function renderSettings() {
     renderTheme(); if ($('tagsform')) $('tagsform').checked = !!S.tagsInForm;
     var PP_UNUSED = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
@@ -3604,9 +3738,19 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var cnS = cn.filter(function (o, k) { if (cAll || k < CLIM || o.ed) return true; cHid++; return false; });
     $('catcards').innerHTML = cnS.map(function (o) { return o.h; }).join('') + (cn.length > CLIM ? '<button type="button" class="btn ghost" style="margin-top:10px" data-act="catmore" data-k="' + ui.ctype + '">' + (cAll ? 'Show less' : 'Show ' + cHid + ' more') + '</button>' : '') + (cp.length ? '<div class="plabel" style="margin:14px 0 6px">Permanent</div>' + cp.map(function (o) { return o.h; }).join('') : '');
     var cf = function (txt, y, n) { return '<div style="flex:1 1 100%">' + cbar(txt, y, n) + '</div>'; };
-    $('datactl').innerHTML = '<button class="btn ghost" data-act="sample">Load dummy data</button>' + '<div class="fine" style="flex:1 1 100%;margin:-4px 0 6px">Adds sample entries for this month and last month so you can see charts, stats, the recap and reports. Only for trying the app out.</div>' + (ui.confirmSample ? cf('Add dummy entries to your data?', 'sample-yes', 'sample-no') : '') +
-      '<button class="btn ghost" data-act="dummy-del">Delete dummy data</button>' + '<div class="fine" style="flex:1 1 100%;margin:-4px 0 6px">Removes only the sample entries. Your own entries, accounts and autopays stay.</div>' + (ui.confirmDummyDel ? cf('Delete the dummy entries? Your own entries stay.', 'dummy-del-yes', 'dummy-del-no') : '') +
-      '<button class="btn ghost" data-act="clear">Delete all data</button>' + '<div class="fine" style="flex:1 1 100%;margin:-4px 0 6px">Removes every entry, account, transfer and autopay on this device. This cannot be undone, so make a backup first.</div>' + (ui.confirmClear ? cf('Delete all entries, accounts and autopays on this device?', 'clear-yes', 'clear-no') : '') + '<button class="btn ghost" data-act="reset">Reset app to defaults</button><div class="fine" style="flex:1 1 100%;margin:-4px 0 6px">Deletes everything, including your categories, tags, Quick adds, budgets and settings, and restores the starting lists. Your Pro unlock is kept. This cannot be undone, so make a backup first.</div>' + (ui.confirmReset ? cf('Delete everything and restore the defaults?', 'reset-yes', 'reset-no') : '');
+    var nDum = S.tx.filter(isDummy).length, bd = bkDays();
+    function dr(act, ic, t, sub, red, off) { return '<button type="button" class="xrow dtr' + (red ? ' red' : '') + (off ? ' off' : '') + '" data-act="' + act + '"><span class="xib">' + ic + '</span><span class="xtx"><b>' + t + '</b><small>' + sub + '</small></span><span class="dtc">' + DT_CH + '</span></button>'; }
+    function dc(q, y, n2, bk) { return '<div class="dtcf">' + cbar(q, y, n2) + (bk ? '<button type="button" class="xlink" data-act="mn-item" data-v="backup">Back up first</button>' : '') + '</div>'; }
+    $('datactl').innerHTML = '<div class="xstat"><div class="xhead"><span class="xbig">' + DT_DB + '</span><span class="xtx"><b>Your data on this phone</b><small>' + (bd === null ? 'No backup yet' : 'Last backup ' + (bd === 0 ? 'today' : bd === 1 ? 'yesterday' : bd + ' days ago')) + '</small></span></div>' +
+      '<div class="xtiles"><div class="xmini"><small>Entries</small><b>' + S.tx.length.toLocaleString() + '</b></div><div class="xmini"><small>Accounts</small><b>' + S.accts.length + '</b></div><div class="xmini"><small>Dummy</small><b>' + nDum + '</b></div></div></div>' +
+      '<div class="xlb">Try the app</div><div class="xcard">' +
+      dr('sample', DT_FL, 'Load dummy data', 'Sample entries for this and last month', false, false) + (ui.confirmSample ? dc('Add dummy entries to your data?', 'sample-yes', 'sample-no') : '') +
+      dr('dummy-del', DT_FX, 'Delete dummy data', nDum ? 'Removes only the sample entries' : 'No dummy entries right now', false, !nDum) + (ui.confirmDummyDel ? dc('Delete the dummy entries? Your own entries stay.', 'dummy-del-yes', 'dummy-del-no') : '') + '</div>' +
+      '<div class="xlb dtl">Delete and reset</div><div class="xcard dtz">' +
+      dr('clear', DT_TR, 'Delete all data', 'Entries, accounts, transfers and autopays', true) + (ui.confirmClear ? dc('Delete all entries, accounts and autopays on this phone? This can\'t be undone.', 'clear-yes', 'clear-no', true) : '') +
+      dr('reset', DT_RS, 'Reset app to defaults', 'Everything, including categories, tags, Quick adds and settings. Pro stays unlocked.', true) + (ui.confirmReset ? dc('Delete everything and restore the defaults? This can\'t be undone.', 'reset-yes', 'reset-no', true) : '') + '</div>' +
+      '<div class="fine" style="margin:0 2px">Make a backup before deleting. Deleted data can\'t be brought back.</div>';
+    applySetView();
   }
   $('cycexp').addEventListener('change', function () { if (!ui.sd) return; var n = Math.round(parseFloat($('cycexp').value)); if (!(n >= 10 && n <= 60)) { showToast('Enter 10 to 60 days'); $('cycexp').value = ui.sd.exp; return; } ui.sd.exp = n; salFix(); renderCycleSet(); });
   $('cycmin').addEventListener('change', function () { if (!ui.sd) return; ui.sd.smin = Math.max(0, parseFloat($('cycmin').value) || 0); renderCycleSet(); });
@@ -3819,7 +3963,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       renderChips(); renderAcctSelect(); formShow();
     } else if (a === 'cancel-edit') { resetForm(); restorePre(); formHide(); }
     else if (a === 'form-show') { formShow(); }
-    else if (a === 'form-mode') { try { if (t.dataset.v === 'popup') localStorage.removeItem('spendbook.formpop'); else localStorage.setItem('spendbook.formpop', '0'); } catch (er) {} applyFormMode(); ui.sumOpen = defSum(); applySum(); t.parentNode.querySelectorAll('button').forEach(function (bt) { bt.setAttribute('aria-pressed', String(bt === t)); }); }
+    else if (a === 'form-mode') { try { if (t.dataset.v === 'popup') localStorage.removeItem('spendbook.formpop'); else localStorage.setItem('spendbook.formpop', '0'); } catch (er) {} applyFormMode(); ui.sumOpen = defSum(); applySum(); t.parentNode.querySelectorAll('button').forEach(function (bt) { bt.setAttribute('aria-pressed', String(bt === t)); }); renderTheme(); }
     else if (a === 'lastamt') { $('amt').value = String(+t.getAttribute('data-a')); $('amt').dispatchEvent(new Event('input', { bubbles: true })); }
     else if (a === 'red-pct') { var rav2 = redAvail() || 0, rp = +t.getAttribute('data-p'); $('amt').value = String(rp === 100 ? rav2 : r2(rav2 * rp / 100)); $('amt').dispatchEvent(new Event('input', { bubbles: true })); }
     else if (a === 'form-hide') { if (ui.editing || ui.foundFor || ui.qEditing) { ui.qEditing = null; resetForm(); restorePre(); renderQuick(); renderList(); } vkClose(); formHide(); }
@@ -3877,9 +4021,15 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'mn-close' || a === 'mp-back') { mnClose(); }
     else if (a === 'mn-item') { mnPage(t.dataset.v); }
     else if (a === 'thneg') { try { localStorage.setItem('spendbook.neg', t.dataset.v); } catch (er) {} NEG = negGet(); renderTheme(); renderAll(); }
+    else if (a === 'sv-open') { svSet(t.dataset.v); }
+    else if (a === 'sv-back') { svSet(''); }
+    else if (a === 'ap-open') { ui.apOpen = ui.apOpen === t.dataset.v ? '' : t.dataset.v; renderTheme(); }
     else if (a === 'tsize') { try { localStorage.setItem('spendbook.tsize', t.dataset.v); } catch (er) {} tsApply(); renderTheme(); }
     else if (a === 'recap-toggle') { ui.recapOpen = !ui.recapOpen; var rb2 = t.nextElementSibling; if (rb2) rb2.hidden = !ui.recapOpen; t.setAttribute('aria-expanded', String(!!ui.recapOpen)); }
     else if (a === 'rp-fmt') { ui.rpt.fmt = t.dataset.v; renderReports(); }
+    else if (a === 'bkfreq') { try { localStorage.setItem('spendbook.bkfreq', t.dataset.v); } catch (er) {} renderBk(); schedSoon(); }
+    else if (a === 'rp-period') { ui.rpt.period = t.dataset.v; renderReports(); }
+    else if (a === 'rp-pshow') { ui.rpPs = true; renderReports(); setTimeout(function () { $('rp-pname').focus(); }, 30); }
     else if (a === 'rp-col') {
       var cur = rpCols().map(function (x) { return x.k; }), kk = t.dataset.v, ix = cur.indexOf(kk);
       if (ix >= 0) { if (cur.length > 1) cur.splice(ix, 1); } else cur.push(kk);
@@ -3892,7 +4042,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         S.rpresets = S.rpresets || []; var rr = ui.rpt, sv = { n: nm, r: { period: rr.period, from: rr.from, to: rr.to, type: rr.type, acct: rr.acct, cat: rr.cat, tag: rr.tag, fmt: rr.fmt, cols: rr.cols ? rr.cols.slice() : null, charts: !!rr.charts } }, at2 = -1;
         S.rpresets.forEach(function (x, k) { if (x.n.toLowerCase() === nm.toLowerCase()) at2 = k; });
         if (at2 >= 0) S.rpresets[at2] = sv; else if (S.rpresets.length >= 12) msg = 'You can keep up to 12 presets. Delete one first.'; else S.rpresets.push(sv);
-        if (msg) showToast(msg); else { save(); $('rp-pname').value = ''; renderReports(); showToast('Preset saved.'); }
+        if (msg) showToast(msg); else { save(); $('rp-pname').value = ''; ui.rpPs = false; renderReports(); showToast('Preset saved.'); }
       }
     }
     else if (a === 'rp-pload') { var pz = (S.rpresets || [])[+t.dataset.v]; if (pz) { ui.rpt = { period: pz.r.period, from: pz.r.from || '', to: pz.r.to || '', type: pz.r.type || '', acct: pz.r.acct || '', cat: pz.r.cat || '', tag: pz.r.tag || '', fmt: pz.r.fmt || 'xlsx', cols: pz.r.cols || null, charts: !!pz.r.charts }; renderReports(); showToast('Loaded ' + pz.n + '.'); } }
@@ -3900,6 +4050,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'fb-send') { sendFeedback(); }
     else if (a === 'fb-type') { ui.fbType = t.dataset.v; renderFb(); }
     else if (a === 'fb-attach') { $('fbpick').click(); }
+    else if (a === 'fb-unattach') { fbFile = null; $('fbpick').value = ''; renderFb(); }
     else if (a === 'pv-clear') { ui.pvConf = true; renderPriv(); }
     else if (a === 'pv-clear-no') { ui.pvConf = false; renderPriv(); }
     else if (a === 'pv-clear-yes') { S.invAdjC = {}; S.invAdjPC = {}; S.invAdjPS = {}; S.tx = []; S.accts = []; S.xf = []; S.auto = []; S.trips = []; ui.pvConf = false; save(); resetForm(); renderAll(); renderPriv(); showToast('All data deleted.'); }
@@ -4067,7 +4218,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       $('an').value = ''; $('ab').value = ''; $('alim').value = ''; $('agr').value = ''; ui.aBD = ''; $('accterr').textContent = ''; ui.aKind = 'bank'; save(); renderAll();
     } else if (a === 'xfclear') { ui.xq = ''; ui.xAcct = ''; ui.xDF = ''; ui.xDT = ''; ui.xShow = 5; $('xq').value = ''; $('xfdf').value = ''; $('xfdt').value = ''; renderXfer();
     } else if (a === 'xmore') { ui.xShow = (ui.xShow || 5) + 10; renderXfer();
-    } else if (a === 'gobudget') { var stb = document.querySelector('[data-tab="settings"]'); if (stb) stb.click(); setTimeout(function () { var bp = $('budgetpanel'); if (bp) { try { bp.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (er) { bp.scrollIntoView(); } bp.classList.add('flash'); setTimeout(function () { bp.classList.remove('flash'); }, 1600); } }, 60);
+    } else if (a === 'gobudget') { var stb = document.querySelector('[data-tab="settings"]'); if (stb) stb.click(); svSet('budget'); setTimeout(function () { var bp = $('budgetpanel'); if (bp) { try { bp.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (er) { bp.scrollIntoView(); } bp.classList.add('flash'); setTimeout(function () { bp.classList.remove('flash'); }, 1600); } }, 60);
     } else if (a === 'goadd') { var ap = $('addacct'); if (ap) { try { ap.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) { ap.scrollIntoView(); } }
     } else if (a === 'acct-toggle') { ui.acctOpen[id] = !ui.acctOpen[id]; renderAccounts();
     } else if (a === 'pb-open') { var pc = acctById(id); ui.pb = { id: id, from: '', amt: pc ? String(pbMode(pc).amt) : '' }; ui.renameAcct = null; ui.acctDel = null; renderAccounts();
@@ -4355,11 +4506,13 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     out += 'trailer\n<< /Size ' + objs.length + ' /Root 1 0 R >>\nstartxref\n' + xr + '\n%%EOF';
     return new Blob([out], { type: 'application/pdf' });
   }
+  var RP_CAL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>', RP_BMK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
   function renderReports() {
     var r = ui.rpt, cats = {}, accts = [{ v: '', t: 'All accounts' }];
     Object.keys(S.cats).forEach(function (k) { (S.cats[k] || []).forEach(function (c) { cats[c.n] = 1; }); });
     S.accts.forEach(function (a) { accts.push({ v: String(a.id), t: a.name }); }); accts.push({ v: 'none', t: 'No account' });
-    ddRender('rp-period', [{ v: 'month', t: 'This ' + cw() }, { v: 'last', t: 'Last ' + cw() }, { v: 'year', t: 'This year' }, { v: 'lastyear', t: 'Last year' }, { v: 'all', t: 'All time' }, { v: 'custom', t: 'Custom range' }], r.period, function (v) { ui.rpt.period = v; renderReports(); }, 'Period');
+    var pers = [{ v: 'month', t: 'This ' + cw() }, { v: 'last', t: 'Last ' + cw() }, { v: 'year', t: 'This year' }, { v: 'lastyear', t: 'Last year' }, { v: 'all', t: 'All time' }, { v: 'custom', t: 'Custom' }];
+    $('rp-period').innerHTML = pers.map(function (x) { return '<button type="button" class="chip" data-act="rp-period" data-v="' + x.v + '" aria-pressed="' + (r.period === x.v) + '">' + (x.v === 'custom' ? RP_CAL : '') + esc(x.t) + '</button>'; }).join('');
     ddRender('rp-type', [{ v: '', t: 'All types' }, { v: 'expense', t: 'Expenses' }, { v: 'income', t: 'Income' }, { v: 'investment', t: 'Investments' }], r.type, function (v) { ui.rpt.type = v; renderReports(); }, 'Type');
     ddRender('rp-acct', accts, r.acct, function (v) { ui.rpt.acct = v; renderReports(); }, 'Account');
     ddRender('rp-cat', [{ v: '', t: 'All categories' }].concat(Object.keys(cats).map(function (n) { return { v: n, t: n }; })), r.cat, function (v) { ui.rpt.cat = v; renderReports(); }, 'Category');
@@ -4370,10 +4523,16 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     $('rp-cols').innerHTML = RCOLS.map(function (x) { return '<button type="button" class="chip" data-act="rp-col" data-v="' + x.k + '" aria-pressed="' + (cc.indexOf(x.k) >= 0) + '">' + esc(x.k === 'plat' ? 'Paid to' : x.h) + '</button>'; }).join('');
     $('rp-charts').checked = !!r.charts && r.fmt !== 'csv'; $('rp-charts').disabled = r.fmt === 'csv';
     $('rp-chfine').textContent = r.fmt === 'csv' ? 'Charts are not available in CSV files.' : 'Adds spending by category, income against spent, and spending by month.';
-    var ps = S.rpresets || []; $('rp-pwrap').hidden = !ps.length;
-    $('rp-presets').innerHTML = ps.map(function (x, k) { return '<span class="chip"><button type="button" data-act="rp-pload" data-v="' + k + '" style="background:none;border:0;padding:0;color:inherit;font:inherit">' + esc(x.n) + '</button><button type="button" data-act="rp-pdel" data-v="' + k + '" aria-label="Delete preset ' + esc(x.n) + '" style="background:none;border:0;padding:0 0 0 2px;color:var(--muted);font:inherit">\u00d7</button></span>'; }).join('');
+    var ps = S.rpresets || []; $('rp-plb').hidden = $('rp-presets').hidden = !ps.length;
+    $('rp-pform').hidden = !ui.rpPs; $('rp-pshow').hidden = !!ui.rpPs;
+    $('rp-dlt').textContent = 'Download ' + ({ xlsx: 'Excel', csv: 'CSV', pdf: 'PDF' })[r.fmt] + ' report';
+    $('rp-presets').innerHTML = ps.map(function (x, k) { return '<span class="chip">' + RP_BMK + '<button type="button" data-act="rp-pload" data-v="' + k + '" style="background:none;border:0;padding:0;color:inherit;font:inherit">' + esc(x.n) + '</button><button type="button" data-act="rp-pdel" data-v="' + k + '" aria-label="Delete preset ' + esc(x.n) + '" style="background:none;border:0;padding:0 0 0 2px;color:var(--muted);font:inherit">\u00d7</button></span>'; }).join('');
     var it = reportItems();
-    $('rp-prev').textContent = it.length + (it.length === 1 ? ' entry' : ' entries') + ' · spent ' + money(r2(sum(it, 'expense'))) + ' · income ' + money(r2(sum(it, 'income')));
+    $('rp-cnt').textContent = it.length + (it.length === 1 ? ' entry' : ' entries');
+    $('rp-sp').textContent = money(r2(sum(it, 'expense'))); $('rp-in').textContent = money(r2(sum(it, 'income')));
+    var tl = ({ '': 'all types', expense: 'expenses', income: 'income', investment: 'investments' })[r.type];
+    var al = r.acct === '' ? 'all accounts' : r.acct === 'none' ? 'no account' : ((S.accts.filter(function (a) { return String(a.id) === r.acct; })[0] || {}).name || 'all accounts');
+    $('rp-slab').textContent = rpLabel() + ' · ' + tl + ' · ' + al;
   }
   function exportReport() {
     if (!isPro()) { limShow('export'); return; }
@@ -4426,13 +4585,21 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       window.sbNotifyNow(lvl === 3 ? 'Over budget' : lvl === 2 ? 'Budget reached' : 'Budget at 80%', lvl === 3 ? 'You have spent ' + money(used) + ' of ' + money(bud) + ' this ' + cw() + '.' : lvl === 2 ? 'You have used all of your ' + money(bud) + ' budget this ' + cw() + '.' : 'You have used ' + money(used) + ' of your ' + money(bud) + ' budget this ' + cw() + '.');
     } else if (lvl < lastLvl) { try { localStorage.setItem(key, c + '|' + lvl); } catch (er) {} }
   }
+  var NT_ON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0M3 8a9 9 0 0 1 3-4M21 8a9 9 0 0 0-3-4"/></svg>', NT_OFF = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 9-5.2M18 11v5l2 2H8M10 20a2 2 0 0 0 4 0M3 3l18 18"/></svg>';
   function renderNotif() {
     ['bills', 'backup', 'autopay'].forEach(function (k) { $('nt-' + k).checked = ntOn(k); });
     var o = phGet(); ['daily', 'bills', 'autopay', 'backup', 'budget'].forEach(function (k) { $('ph-' + k).checked = o[k] === true; });
     $('ph-time').value = o.time || '20:00'; $('ph-timerow').hidden = o.daily !== true;
     var pst = $('ph-status'), pb = $('ph-testbtn'); if (pb) pb.hidden = !window.sbSchedule;
     if (pst) { var x = ui.phst; pst.hidden = !(window.sbSchedule && x); if (x) pst.textContent = x.err ? 'Could not set reminders: ' + x.err : x.off ? 'Notifications are off for Spendbook, so the phone reminders were switched off. Turn notifications on in your phone Settings, Apps, Spendbook, Notifications, then tick them again.' : x.perm === 'denied' ? 'Notifications are blocked for Spendbook. Turn them on in your phone Settings, Apps, Spendbook, Notifications.' : x.perm === 'granted' ? 'Notifications allowed. ' + x.count + (x.count === 1 ? ' reminder is' : ' reminders are') + ' scheduled' + (x.pending !== undefined ? ' (' + x.pending + ' waiting on the phone)' : '') + '.' : 'Turn on a phone reminder to set it up.'; }
-    $('ph-note').textContent = window.sbSchedule ? 'Your phone will ask for permission the first time you turn one on.' : 'These work in the Android app. Your choices are saved here and used once you install it.';
+    var ns = $('nt-stat'), px = ui.phst || {}, on = ['daily', 'bills', 'autopay', 'backup', 'budget'].filter(function (k) { return o[k] === true; }).length;
+    var nk = !window.sbSchedule ? 'off' : (px.perm === 'denied' || px.off) ? 'warn' : px.perm === 'granted' ? '' : 'off';
+    ns.className = 'xstat' + (nk ? ' ' + nk : '');
+    ns.innerHTML = '<div class="xhead"><span class="xbig">' + (nk === 'warn' ? NT_OFF : nk === '' ? NT_ON : NT_ON) + '</span><span class="xtx"><b>' +
+      (!window.sbSchedule ? 'Phone reminders work in the Android app' : nk === 'warn' ? 'Notifications are blocked' : nk === '' ? 'Phone notifications allowed' : 'Phone reminders are off') + '</b><small>' +
+      (!window.sbSchedule ? 'Your choices are saved here and used once you install it.' : nk === 'warn' ? 'Turn them on in your phone Settings, Apps, Spendbook, Notifications.' : nk === '' ? (on ? on + ' phone ' + (on === 1 ? 'reminder' : 'reminders') + ' on' : 'No phone reminders on yet') : 'Turn one on below. Your phone will ask to allow them.') + '</small></span></div>';
+    if (pst && px.perm === 'granted' && !px.err) pst.hidden = true;
+    $('ph-note').textContent = ''; $('ph-note').hidden = true;
   }
   document.addEventListener('change', function (ev) {
     var id = ev.target.id || '';
@@ -4457,11 +4624,14 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     [].forEach.call(pg.querySelectorAll('.hlist'), function (l) { var vis = l.querySelector('details.hcard:not([hidden])'); l.hidden = !vis; if (l.previousElementSibling && l.previousElementSibling.classList.contains('hgrp')) l.previousElementSibling.hidden = !vis; });
     $('hnote').textContent = q.length ? (any ? any + (any === 1 ? ' topic found.' : ' topics found.') : 'No topic found. Try another word.') : 'Tap a topic to see how it works.';
   }
-  document.addEventListener('input', function (ev) { if (ev.target.id === 'hsearch') helpFilter(); });
-  var FBT = [['bug', 'Bug'], ['idea', 'Idea'], ['praise', 'Praise']], fbFile = null;
+  document.addEventListener('input', function (ev) { if (ev.target.id === 'hsearch') helpFilter(); if (ev.target.id === 'fbtext' && $('fbcount')) $('fbcount').textContent = ev.target.value.length + ' / 300'; });
+  var FBT = [['bug', 'Bug'], ['idea', 'Idea'], ['praise', 'Praise']], fbFile = null, FB_BUG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7a3 3 0 0 1 6 0M7 10h10v5a5 5 0 0 1-10 0zM12 10v10M4 9l3 2M20 9l-3 2M4 15h3M17 15h3M5 20l2.5-2M19 20l-2.5-2"/></svg>', FB_IDEA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>', FB_HEART = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
   function renderFb() {
-    $('fbtype').innerHTML = FBT.map(function (x) { return '<button type="button" class="chip" data-act="fb-type" data-v="' + x[0] + '" aria-pressed="' + ((ui.fbType || 'idea') === x[0]) + '">' + x[1] + '</button>'; }).join('');
-    $('fbfile').textContent = fbFile ? fbFile.name : '';
+    var ft = ui.fbType || 'idea', FBI = { bug: [FB_BUG, "Something's wrong", 'What went wrong, and what did you expect?'], idea: [FB_IDEA, 'Add or change', 'What would you like added or changed?'], praise: [FB_HEART, 'What you like', 'What do you like about Spendbook?'] };
+    $('fbtype').innerHTML = FBT.map(function (x) { return '<button type="button" class="xtile" data-act="fb-type" data-v="' + x[0] + '" aria-pressed="' + (ft === x[0]) + '">' + FBI[x[0]][0] + x[1] + '<small>' + FBI[x[0]][1] + '</small></button>'; }).join('');
+    $('fbtext').placeholder = FBI[ft][2];
+    $('fbcount').textContent = $('fbtext').value.length + ' / 300';
+    $('fbfile').textContent = fbFile ? fbFile.name : ''; $('fbfilec').hidden = !fbFile; $('fbattb').hidden = !!fbFile;
   }
   function devInfo() {
     var u = navigator.userAgent || '', m = /Android[^;)]*;\s*([^;)]+)/.exec(u), os = /Android\s*([\d.]+)/.exec(u);
@@ -4498,11 +4668,15 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   function bkStamp() { try { localStorage.setItem('spendbook.lastbk', String(Date.now())); localStorage.removeItem('spendbook.bklater'); } catch (er) {} renderBk(); schedSoon(); }
   function bkFreq() { try { var v = localStorage.getItem('spendbook.bkfreq'); return v === null ? 14 : +v; } catch (er) { return 14; } }
   function bkDays() { var t = 0; try { t = +localStorage.getItem('spendbook.lastbk') || 0; } catch (er) {} return t ? Math.floor((Date.now() - t) / 86400000) : null; }
+  var BK_OK = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-4.5"/></svg>', BK_W = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></svg>', BK_Q = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v5M12 16h.01"/></svg>';
   function renderBk() {
     var d = bkDays(), lb = $('lastbk'), bn = $('bkbanner'); if (!lb || !bn) return;
     var lt = 0; try { lt = +localStorage.getItem('spendbook.lastbk') || 0; } catch (er) {}
-    lb.textContent = d === null ? 'No backup made on this device yet.' : 'Last backup: ' + new Date(lt).toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' (' + (d === 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago') + ').';
-    if ($('bkfreq')) ddRender('bkfreq', [{ v: '7', t: 'Every week' }, { v: '14', t: 'Every 2 weeks' }, { v: '30', t: 'Every month' }, { v: '0', t: 'Never' }], String(bkFreq()), function (v) { try { localStorage.setItem('spendbook.bkfreq', v); } catch (er) {} renderBk(); schedSoon(); }, 'Reminder');
+    var fq = bkFreq(), late = d !== null && fq > 0 && d >= fq, ago = d === 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago';
+    lb.className = 'xstat' + (d === null ? ' off' : late ? ' warn' : '');
+    lb.innerHTML = '<div class="xhead"><span class="xbig">' + (d === null ? BK_Q : late ? BK_W : BK_OK) + '</span><span class="xtx"><b>' + (d === null ? 'No backup yet' : (late ? 'Last backup ' : 'Backed up ') + ago) + '</b><small>' +
+      esc(d === null ? 'Your data lives only on this phone. Make your first backup.' : late ? 'Back up now to keep your data safe.' : new Date(lt).toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</small></span></div>';
+    if ($('bkfreq')) $('bkfreq').innerHTML = [['7', 'Week'], ['14', '2 weeks'], ['30', 'Month'], ['0', 'Never']].map(function (x) { return '<button type="button" data-act="bkfreq" data-v="' + x[0] + '" aria-pressed="' + (String(fq) === x[0]) + '">' + x[1] + '</button>'; }).join('');
     var later = 0; try { later = +localStorage.getItem('spendbook.bklater') || 0; } catch (er) {}
     var first = 0; try { first = +localStorage.getItem('spendbook.bkstart') || 0; if (!first && S.tx.length > 0) { first = Date.now(); localStorage.setItem('spendbook.bkstart', String(first)); } } catch (er) {}
     var age = first ? Math.floor((Date.now() - first) / 86400000) : 0;
@@ -4679,6 +4853,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   $('pfoamt').addEventListener('input', function () { ui.pfoManual = true; });
   $('date').addEventListener('change', renderTripSel);
   $('tripchk').addEventListener('change', function () { ui.tripOff = !$('tripchk').checked; renderTripSel(); });
+  document.addEventListener('input', function (ev) { var x = ev.target; if (x && (x.id === 'tr-start' || x.id === 'tr-end') && $('tr-days') && $('tr-end')) { var n = Math.round((parseD($('tr-end').value) - parseD($('tr-start').value)) / 86400000) + 1; $('tr-days').textContent = n > 0 ? n + (n === 1 ? ' day' : ' days') : ''; } });
   document.addEventListener('change', function (ev) { var x = ev.target; if (x && x.id === 'tr-nb' && x.checked && !isPro()) { x.checked = false; limShow('tnb'); } });
   $('nb').addEventListener('change', function () { if ($('nb').checked && !isPro()) { $('nb').checked = false; limShow('nb'); } renderLeft(); });
   $('date').addEventListener('change', renderLeft);
@@ -5348,7 +5523,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   /* ---------- Back button: other tabs go back to Entries; Entries asks before leaving ---------- */
   // Chrome ignores history entries added without a tap, so every entry is added from a tap/key press (on touch screens a tap only counts when the finger lifts).
   (function () {
-    var TABS = ['entries', 'stats', 'accounts', 'settings'], leaving = false, quiet = false, armed = false, padEntry = false, menuEntry = false, popping = false;
+    var TABS = ['entries', 'stats', 'accounts', 'settings'], leaving = false, quiet = false, armed = false, padEntry = false, menuEntry = false, subEntry = false, popping = false;
     function cur() { return location.hash.slice(1); }
     function go(name, replace) {
       try { if (replace) location.replace('#' + name); else location.hash = name; } catch (er) { try { location.hash = name; } catch (e2) {} }
@@ -5379,9 +5554,16 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       if (open) { if (!menuEntry) { menuEntry = true; quietly(function () { go('menu'); }); } }
       else if (menuEntry) { menuEntry = false; popping = true; quietly(function () { history.back(); }); }
     };
+    // a Settings sub page gets its own history entry, so Back returns to the Settings list
+    window.SBSub = function (open) {
+      if (!armed) return;
+      if (open) { if (!subEntry) { subEntry = true; quietly(function () { go('settings-list'); }); } }
+      else if (subEntry) { subEntry = false; popping = true; quietly(function () { history.back(); }); }
+    };
     // called after the user taps a tab
     window.SBNav = function (tab) {
       if (popping) { setTimeout(function () { window.SBNav(tab); }, 320); return; }
+      if (subEntry && tab !== 'settings') { subEntry = false; if (window.SBSetBack) window.SBSetBack(); popping = true; quietly(function () { history.back(); }); setTimeout(function () { window.SBNav(tab); }, 320); return; }
       if (!armed || cur() === tab) return;
       if (tab === 'entries') { try { history.back(); } catch (er) { go('entries', true); } return; }
       go(tab, cur() !== 'entries');
@@ -5391,6 +5573,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       var n = cur();
       if (padEntry) { padEntry = false; if (window.SBClosePad) window.SBClosePad(); return; }
       if (menuEntry) { menuEntry = false; if (window.SBCloseMenu) window.SBCloseMenu(); return; }
+      if (subEntry) { subEntry = false; if (window.SBSetBack) window.SBSetBack(); return; }
       if (TABS.indexOf(n) >= 0) {
         document.getElementById('exitbox').hidden = true;
         if (window.SB && window.SB.getTab() !== n) window.SB.setTab(n);
