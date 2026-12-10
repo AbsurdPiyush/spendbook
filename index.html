@@ -91,6 +91,7 @@ body.touring .form.pop .tour-hl { outline: 3px solid var(--accent); outline-offs
 @keyframes tourpulse { 0%, 100% { outline-color: var(--accent); } 50% { outline-color: rgba(15,107,92,.35); } }
 @media (prefers-reduced-motion: reduce) { body.touring .form.pop .tour-hl { animation: none; } }
 body.touring .form.pop .tour-hl { scroll-margin-top: 70px; }
+#xferpanel, #autopanel { scroll-margin-top: calc(12px + env(safe-area-inset-top, 0px)); }
 html { background: var(--bg); }
 .sum, .form, .panel, .card, .fpanel { box-shadow: var(--shadow); }
 body {
@@ -992,7 +993,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     <section class="panel" id="xferpanel">
       <h2>Transfer between accounts</h2>
       <div class="muted" id="xfhint" hidden>Add at least two accounts below to move money between them.</div>
-      <div id="xfform" class="xform">
+      <button class="btn ghost" type="button" data-act="xf-new" id="xf-newbtn">+ Transfer</button>
+      <div id="xfform" class="xform" hidden>
         <div class="xrow2">
           <div class="set"><label>From</label><div class="dd" id="xf-fromdd"></div></div>
           <div class="set"><label>To</label><div class="dd right" id="xf-todd"></div></div>
@@ -1003,7 +1005,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         </div>
         <input id="xf-note" type="text" maxlength="60" placeholder="Note (optional)" aria-label="Transfer note">
         <div class="err" id="xf-err" role="alert"></div>
-        <button class="btn" type="button" data-act="xfer">Transfer</button>
+        <div style="display:flex;gap:8px"><button class="btn" type="button" data-act="xfer">Transfer</button><button class="btn ghost" type="button" data-act="xf-cancel">Cancel</button></div>
       </div>
       <div id="xfbar" hidden>
         <div class="sbar"><input id="xq" type="text" placeholder="Search transfers" aria-label="Search transfers" maxlength="40"><button type="button" class="btn ghost sm" id="xfbtn" aria-expanded="false">Filters</button></div>
@@ -1021,7 +1023,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     <section class="panel" id="autopanel">
       <h2>Autopay</h2>
       <div class="muted" id="autohint">Entries that are added automatically on a set day every month, from an account you choose.</div>
-      <div id="autolist" style="display:flex;flex-direction:column;gap:8px"></div>
+      <button class="btn ghost" type="button" data-act="au-new" id="au-newbtn">+ Add autopay</button>
       <div id="autoform" class="xform" hidden>
         <div class="seg s3"><button type="button" data-act="au-type" data-v="expense" id="au-t-expense" aria-pressed="true">Expense</button><button type="button" data-act="au-type" data-v="income" id="au-t-income" aria-pressed="false">Income</button><button type="button" data-act="au-type" data-v="investment" id="au-t-investment" aria-pressed="false">Invest</button></div>
         <div class="set"><label>Frequency</label><div class="dd" id="au-freq"></div></div>
@@ -1043,7 +1045,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         <div class="err" id="au-err" role="alert"></div>
         <div style="display:flex;gap:8px"><button class="btn" type="button" data-act="au-save" id="au-savebtn">Save autopay</button><button class="btn ghost" type="button" data-act="au-cancel">Cancel</button></div>
       </div>
-      <button class="btn ghost" type="button" data-act="au-new" id="au-newbtn">+ Add autopay</button>
+      <div id="autolist" style="display:flex;flex-direction:column;gap:8px"></div>
     </section>
     <section class="panel" id="addacct">
       <h2>Add an account</h2>
@@ -3686,14 +3688,14 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'pro-restore') { billCheck(true); }
     else if (a === 'pro-codeopen') { ui.codeOpen = true; renderPro(); var ce = $('pro-code'); if (ce) setTimeout(function () { ce.focus(); }, 50); }
     else if (a === 'pro-codego') { applyCode(); }
-    else if (a === 'au-new') { if (limHit('auto')) return; auReset(); ui.auOpen = true; renderAuto(); }
+    else if (a === 'au-new') { if (limHit('auto')) return; auReset(); ui.auOpen = true; renderAuto(); secTop('autopanel'); }
     else if (a === 'au-cancel') { ui.auOpen = false; auReset(); renderAuto(); }
     else if (a === 'au-day') { ui.auDay = Number(t.dataset.v); renderAuto(); }
     else if (a === 'au-freq') { ui.au.freq = t.dataset.v; renderAuto(); }
     else if (a === 'au-wd') { ui.au.wd = Number(t.dataset.v); renderAuto(); }
     else if (a === 'au-type') { var nt = t.dataset.v; if (ui.au.type !== nt) { ui.au.type = nt; ui.au.cat = ''; ui.au.sub = ''; ui.au.plat = ''; } renderAuto(); }
     else if (a === 'au-save') { saveAuto(); }
-    else if (a === 'au-edit') { var ar = S.auto.filter(function (r) { return r.id === id; })[0]; if (ar) { auReset(); ui.au = { id: ar.id, type: ar.type, acct: String(ar.acct), cat: ar.cat, sub: ar.sub || '', plat: ar.plat || '', freq: ar.freq || 'monthly', wd: ar.wd !== undefined ? ar.wd : new Date().getDay() }; ui.auDay = ar.day; $('au-amt').value = ar.amt; $('au-note').value = ar.note || ''; ui.auOpen = true; ui.auDel = null; renderAuto(); } }
+    else if (a === 'au-edit') { var ar = S.auto.filter(function (r) { return r.id === id; })[0]; if (ar) { auReset(); ui.au = { id: ar.id, type: ar.type, acct: String(ar.acct), cat: ar.cat, sub: ar.sub || '', plat: ar.plat || '', freq: ar.freq || 'monthly', wd: ar.wd !== undefined ? ar.wd : new Date().getDay() }; ui.auDay = ar.day; $('au-amt').value = ar.amt; $('au-note').value = ar.note || ''; ui.auOpen = true; ui.auDel = null; secTop('autopanel'); renderAuto(); } }
     else if (a === 'au-del') { ui.auDel = id; renderAuto(); }
     else if (a === 'au-del-no') { ui.auDel = null; renderAuto(); }
     else if (a === 'au-del-yes') { S.auto = S.auto.filter(function (r) { return r.id !== id; }); ui.auDel = null; save(); renderAuto(); }
@@ -4016,8 +4018,10 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       if (kindOf(fa) === 'bank' && r2(fa.bal - xa) < 0) { er.textContent = fa.name + ' has only ' + money(Math.max(0, fa.bal)) + '. A bank account cannot go below zero.'; return; }
       S.xf.push({ id: Date.now() * 1000 + Math.floor(Math.random() * 1000), from: fa.id, to: ta.id, fromName: fa.name, toName: ta.name, amt: xa, date: $('xf-date').value || today(), note: $('xf-note').value.trim() });
       fa.bal = r2(fa.bal - xa); ta.bal = r2(ta.bal + xa);
-      er.textContent = ''; $('xf-amt').value = ''; $('xf-note').value = ''; $('xf-date').value = today();
+      er.textContent = ''; $('xf-amt').value = ''; $('xf-note').value = ''; $('xf-date').value = today(); ui.xfNew = false;
       save(); renderAll();
+    } else if (a === 'xf-new') { ui.xfNew = true; $('xf-err').textContent = ''; renderXfer(); secTop('xferpanel');
+    } else if (a === 'xf-cancel') { ui.xfNew = false; $('xf-err').textContent = ''; $('xf-amt').value = ''; $('xf-note').value = ''; $('xf-date').value = today(); renderXfer();
     } else if (a === 'xdel') { ui.delX = id; renderXfer();
     } else if (a === 'xdel-no') { ui.delX = null; renderXfer();
     } else if (a === 'xdel-yes') {
@@ -4736,6 +4740,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   function auSuffix(d) { return d + (d % 10 === 1 && d !== 11 ? 'st' : d % 10 === 2 && d !== 12 ? 'nd' : d % 10 === 3 && d !== 13 ? 'rd' : 'th'); }
   function daysRender() { var o = []; for (var i = 1; i <= 31; i++) o.push({ v: String(i), t: i === 31 ? 'Last day' : auSuffix(i) }); ddRender('au-days', o, String(ui.auDay), function (v) { ui.auDay = Number(v); renderAuto(); }, 'Day of month'); }
   function auReset() { ui.au = { id: null, type: 'expense', acct: '', cat: '', sub: '', plat: '', freq: 'monthly', wd: new Date().getDay() }; ui.auDay = new Date().getDate(); $('au-amt').value = ''; $('au-note').value = ''; $('au-err').textContent = ''; }
+  // bring a section's heading to the top of the screen once its form has opened
+  function secTop(id) { setTimeout(function () { var el = $(id); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 40); }
   function renderAuto() {
     if (!$('autolist')) return;
     var has = S.accts.length > 0;
@@ -4793,7 +4799,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   }
   function renderXfer() {
     var enough = S.accts.length >= 2;
-    $('xfhint').hidden = enough; $('xfform').hidden = !enough;
+    $('xfhint').hidden = enough; $('xfform').hidden = !enough || !ui.xfNew; $('xf-newbtn').hidden = !enough || !!ui.xfNew;
     if (enough) {
       var pf = ui.xfFrom || '', pt = ui.xfTo || '';
       if (!acctById(Number(pf))) pf = String(S.accts[0].id);
