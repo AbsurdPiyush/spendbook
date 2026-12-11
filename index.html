@@ -949,7 +949,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       <div class="vtx" id="vtx"></div>
       <div class="vchips" id="vchips"></div>
       <div class="vbtns" id="vbtns" hidden><button type="button" class="btn ghost" data-act="voice-close">Cancel</button><button type="button" class="btn" data-act="voice-use">Use this</button></div>
-      <div class="vhint" id="vhint">Try: "450 dinner at Zomato on ICICI card" · "spent 200 on metro yesterday" · "salary 85000"</div>
+      <div class="vhint" id="vhint">Try: "450 dinner at Zomato on ICICI card" · "metro 80" · "quick add coffee"</div>
     </div>
     <button type="button" class="fab bolt" id="qfab" data-act="qsheet-open" aria-label="Quick add" title="Quick add"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-5.8z"/></svg></button>
     <div class="fscrim" id="qscrim" data-act="qsheet-close" style="z-index:6" hidden></div>
@@ -5347,11 +5347,14 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var am = vAmount(w); if (am) { out.amt = am.amt; for (var k = am.from; k < am.to; k++) used[k] = 1; }
     var rest = w.filter(function (x, i) { return !used[i]; }), text = rest.join(' ');
     var mark = function (name) { var n = vTok(name).join(' '), alts = [n, n + 's', /s$/.test(n) ? n.slice(0, -1) : n]; for (var a = 0; a < alts.length; a++) { var m = alts[a].split(' '); for (var i = 0; i + m.length <= rest.length; i++) { if (rest.slice(i, i + m.length).join(' ') === alts[a]) { for (var q = 0; q < m.length; q++) rest[i + q] = ''; return; } } } };
-    if (/\b(salary|income|received|receive|got|credited|earned)\b/.test(text)) out.type = 'income';
-    else if (/\b(invest|invested|investment|sip|mutual fund|stocks?)\b/.test(text)) out.type = 'investment';
-    var best = null;
+    out.direct = /\bquick ?(add|ad|at|and)\b/.test(text); if (out.direct) { text = text.replace(/\bquick ?(add|ad|at|and)\b/, ' ').replace(/\s+/g, ' ').trim(); rest = rest.map(function (x, i) { return (x === 'quick' && /^(add|ad|at|and)$/.test(rest[i + 1] || '')) || (/^(add|ad|at|and)$/.test(x) && rest[i - 1] === 'quick') || x === 'quickadd' ? '' : x; }); }
+    var qb = null; S.quick.forEach(function (q) { var nm = q.name || q.note || ''; if (nm && vHas(text, nm) >= 0 && (!qb || nm.length > (qb.name || qb.note).length)) qb = q; });
+    if (qb) { out.quick = qb.id; mark(qb.name || qb.note); out.type = qb.type; }
+    if (/\b(salary|income|received|receive|got|credited|earned)\b/.test(text) && !qb) out.type = 'income';
+    else if (!qb && /\b(invest|invested|investment|sip|mutual fund|stocks?)\b/.test(text)) out.type = 'investment';
+    var best = null; if (qb) { out.cat = qb.cat; out.sub = qb.sub || ''; }
     ['expense', 'income', 'investment'].forEach(function (ty) {
-      if (out.type && ty !== out.type) return;
+      if (qb || (out.type && ty !== out.type)) return;
       clist(ty).forEach(function (c) {
         var p = vHas(text, c.n); if (p >= 0 && (!best || c.n.length > best.len)) best = { ty: ty, cat: c.n, sub: '', len: c.n.length, name: c.n };
         (c.subs || []).forEach(function (sb) { var q = vHas(text, sb); if (q >= 0 && (!best || sb.length > best.len)) best = { ty: ty, cat: c.n, sub: sb, len: sb.length, name: sb }; });
@@ -5362,13 +5365,15 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var pl = platList(out.type === 'investment' ? 'i' : out.type === 'income' ? 'n' : ''), pb = '';
     pl.forEach(function (n) { if (vHas(text, n) >= 0 && n.length > pb.length) pb = n; });
     if (pb) { out.plat = pb; mark(pb); }
+    if (qb && !pb) out.plat = qb.plat || '';
     var ab = null;
     S.accts.forEach(function (a) {
       var full = vHas(text, a.name) >= 0, first = vTok(a.name)[0], fw = first && first.length > 2 && vHas(text, first) >= 0;
       if ((full || fw) && (!ab || full)) ab = { a: a, name: full ? a.name : first };
     });
     if (!ab) { var kw = /\bcash\b/.test(text) ? 'cash' : /\b(credit )?card\b/.test(text) ? 'card' : /\bwallet\b/.test(text) ? 'wallet' : ''; if (kw) { var ks = S.accts.filter(function (a) { return kindOf(a) === kw; }); if (ks.length === 1) ab = { a: ks[0], name: '' }; } }
-    if (ab) { out.acct = ab.a.id; if (ab.name) mark(ab.name); }
+    if (ab) { out.acct = ab.a.id; out.acctSaid = true; if (ab.name) mark(ab.name); }
+    if (qb && !ab) out.acct = qb.acct && acctById(qb.acct) ? qb.acct : '';
     if (out.plat && !out.cat) {
       var cnt = {}; S.tx.forEach(function (e) { if (e.type === out.type && e.plat === out.plat && !e.tourdemo) { var key = e.cat + '|' + (e.sub || ''); cnt[key] = (cnt[key] || 0) + 1; } });
       var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; })[0]; if (top) { out.cat = top.split('|')[0]; out.sub = top.split('|')[1]; }
@@ -5384,17 +5389,21 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else { var DN = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']; DN.forEach(function (n, i) { if (!out.date && new RegExp('\\b' + n + '\\b').test(text)) { var back = (d.getDay() - i + 7) % 7 || 7; d.setDate(d.getDate() - back); out.date = dstr(d); mark(n); } }); }
     var STOP = /^(i|spent|spend|paid|pay|paying|on|at|for|to|from|via|using|with|by|in|rupees?|rs|inr|my|the|a|an|of|today|last|and|account|card|bank|cash|wallet|credit|debit|upi|got|received|receive|credited|salary|income|invest|invested|investment|sip|bought|buy|added|add|entry|expense|amount)$/;
     out.note = rest.filter(function (x) { return x && !STOP.test(x); }).join(' ').slice(0, 80);
+    if (qb) { if (!out.note) out.note = qb.note || ''; if (!out.amt) out.amt = qb.amt; }
     if (out.note === (out.plat || '').toLowerCase()) out.note = '';
     return out;
   }
   function voiceChips(o) {
-    var a = []; if (o.amt) a.push(money(o.amt)); if (o.type !== 'expense') a.push(o.type === 'income' ? 'Income' : 'Invest');
+    var a = []; if (o.quick) { var qq = S.quick.filter(function (x) { return x.id === o.quick; })[0]; if (qq) a.push((o.direct ? 'Add now \u00b7 ' : 'Quick add \u00b7 ') + qLabel(qq)); } if (o.amt) a.push(money(o.amt)); if (o.type !== 'expense') a.push(o.type === 'income' ? 'Income' : 'Invest');
     if (o.cat) a.push(o.cat + (o.sub ? ' › ' + o.sub : '')); if (o.plat) a.push(o.plat);
     if (o.acct && acctById(o.acct)) a.push(acctById(o.acct).name); if (o.date && o.date !== today()) a.push(o.date === dstr(new Date(Date.now() - 864e5)) ? 'Yesterday' : fmtD(o.date));
     return a.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
   }
   function voiceApply(o) {
-    resetForm(); ui.qEditing = null; ui.type = o.type; ui.sel = o.cat || ''; ui.sub = o.sub || ''; ui.acct = o.acct || ''; ui.plat = o.plat || '';
+    var vq = o.quick ? S.quick.filter(function (x) { return x.id === o.quick; })[0] : null;
+    if (vq && o.direct) { quickAdd(vq.id, { amt: o.amt, date: o.date, acct: o.acct }); try { navigator.vibrate && navigator.vibrate(20); } catch (er) {} return; }
+    resetForm(); ui.qEditing = null;
+    if (vq) { ui.tags = (vq.tags || []).slice(); $('nb').checked = !!vq.nb; $('red').checked = !!vq.red; $('pay').checked = !!vq.pay; $('chg').checked = !!vq.chg; $('rv').value = vq.red ? (vq.rv !== undefined && vq.rv !== null ? vq.rv : o.amt) : ''; } ui.type = o.type; ui.sel = o.cat || ''; ui.sub = o.sub || ''; ui.acct = o.acct || ''; ui.plat = o.plat || '';
     $('amt').value = o.amt ? String(o.amt) : ''; $('note').value = o.note || ''; if (o.date) $('date').value = o.date;
     renderChips(); renderAcctSelect(); renderQuick(); renderLeft(); renderLast(); formShow();
     var gl = [o.amt && $('amt'), o.note && $('note'), o.date && $('date')].filter(Boolean);
@@ -5422,8 +5431,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       if (!o) { if ($('vst').textContent === 'Listening…') $('vst').textContent = 'Didn’t catch that. Tap the mic to try again.'; return; }
       vLast = o;
       if (!o.amt) { $('vst').textContent = 'No amount heard. Use it anyway, or tap the mic to try again.'; $('vbtns').hidden = false; return; }
-      $('vst').textContent = 'Got it'; try { navigator.vibrate && navigator.vibrate(15); } catch (er) {}
-      vTimer = setTimeout(function () { vTimer = null; if ($('vsheet').hidden) return; voiceClose(); voiceApply(o); }, 900);
+      $('vst').textContent = o.quick && o.direct ? 'Adding\u2026' : o.direct ? 'No Quick add with that name. Check the form.' : 'Got it'; try { navigator.vibrate && navigator.vibrate(15); } catch (er) {}
+      vTimer = setTimeout(function () { vTimer = null; if ($('vsheet').hidden) return; voiceClose(); voiceApply(o); }, o.direct && !o.quick ? 1800 : 900);
     };
     try { r.start(); } catch (er) { $('vst').textContent = 'Couldn’t start the microphone. Tap to try again.'; $('vsheet').classList.remove('on'); VREC = null; }
   }
@@ -5461,14 +5470,15 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var nq = quickFromForm(q.id, $('qname') ? $('qname').value.trim() : q.name), ix = S.quick.indexOf(q); if (q.uses) nq.uses = q.uses;
     S.quick[ix] = nq; ui.qEditing = null; ui.qErr = ''; save(); resetForm(); renderQuick(); showToast('Quick add updated');
   }
-  function quickAdd(id) {
-    var q = S.quick.filter(function (x) { return x.id === id; })[0]; if (!q) return;
-    var rec = { id: Date.now() * 1000 + Math.floor(Math.random() * 1000), type: q.type, amt: q.amt, cat: q.cat, sub: q.sub || '', acct: q.acct && acctById(q.acct) ? q.acct : null, plat: q.plat || '', note: q.note || '', date: today(), nb: !!q.nb, trip: tripFor(today()) || undefined, red: !!q.red, pay: !!q.pay, chg: !!q.chg, rv: q.rv };
+  function quickAdd(id, ov) {
+    var q = S.quick.filter(function (x) { return x.id === id; })[0]; if (!q) return; ov = ov || {};
+    var qd = ov.date || today(), qa = ov.amt > 0 ? ov.amt : q.amt, qac = ov.acct && acctById(ov.acct) ? ov.acct : q.acct && acctById(q.acct) ? q.acct : null;
+    var rec = { id: Date.now() * 1000 + Math.floor(Math.random() * 1000), type: q.type, amt: qa, cat: q.cat, sub: q.sub || '', acct: qac, plat: q.plat || '', note: q.note || '', date: qd, nb: !!q.nb, trip: tripFor(qd) || undefined, red: !!q.red, pay: !!q.pay, chg: !!q.chg, rv: q.red && qa !== q.amt ? qa : q.rv };
     if (q.tags && q.tags.length) rec.tags = q.tags.slice();
     if (rec.trip) { var qt = tripById(rec.trip); if (qt && qt.nb && !rec.nb) { rec.nb = true; rec.tnb = true; } } else delete rec.trip;
     q.uses = (q.uses || 0) + 1;
     S.tx.push(rec); adjust(rec, 1); cycCache = null; save(); renderAll();
-    showToast('Added ' + (isIn(q) ? '+' : '') + money(inAmt(q)) + ' \u00B7 ' + qLabel(q), function () {
+    showToast('Added ' + (isIn(rec) ? '+' : '') + money(inAmt(rec)) + ' \u00B7 ' + qLabel(q) + (qd !== today() ? ' \u00B7 ' + fmtD(qd) : ''), function () {
       S.tx = S.tx.filter(function (x) { return x.id !== rec.id; }); adjust(rec, -1); if (q.uses > 0) q.uses--; save(); renderAll();
     });
   }
