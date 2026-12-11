@@ -1090,7 +1090,24 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       <div class="big num tnum" id="totbal">0</div>
       <div class="muted" id="totnote"></div>
     </section>
-    <button type="button" class="btn ghost" data-act="goadd">+ Add account</button>
+    <button type="button" class="btn ghost" data-act="goadd" id="goaddbtn">+ Add account</button>
+    <section class="panel" id="addacct">
+      <h2>Add an account</h2>
+      <div class="set"><label>Account type</label><div class="atypes" id="atypes"></div></div>
+      <div class="set"><label for="an">Account name</label><input id="an" type="text" maxlength="30" placeholder="e.g. Salary account"></div>
+      <div class="set"><label for="ab">Present balance</label><input id="ab" type="number" inputmode="decimal" step="0.01" placeholder="0"><div class="fine" id="abnote" hidden>For a credit card, enter what you owe as a minus number, like -12000.</div></div>
+      <div id="acardfld" hidden style="display:flex;flex-direction:column;gap:12px">
+        <div class="set"><label for="alim">Credit limit (optional)</label><input id="alim" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="12" placeholder="e.g. 100000"></div>
+        <div class="fields">
+          <div class="fld"><span class="flabel">Billing date (optional)</span><div class="dd" id="abd"></div></div>
+          <div class="fld"><label class="flabel" for="agr">Grace days (optional)</label><input id="agr" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="3" placeholder="e.g. 20"></div>
+        </div>
+        <div class="fine">Billing date is the day your bill is generated. The due date is that day plus the grace period.</div>
+      </div>
+      <div class="err" id="accterr" role="alert"></div>
+      <div class="btns"><button class="btn" type="button" data-act="addacct">Add account</button><button class="btn ghost" type="button" data-act="addacct-cancel" id="addcancel">Cancel</button></div>
+      <div class="muted">New income and expenses linked to an account change its balance automatically.</div>
+    </section>
     <div class="fine" id="swhint" style="margin-top:-4px">Swipe an account to the right to delete it.</div>
     <div id="acctlist" style="display:flex;flex-direction:column;gap:12px"></div>
     <section class="panel" id="invpanel">
@@ -1161,23 +1178,6 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         <div style="display:flex;gap:8px"><button class="btn" type="button" data-act="au-save" id="au-savebtn" style="flex:1">Save autopay</button><button class="btn ghost" type="button" data-act="au-cancel" style="flex:1">Cancel</button></div>
       </div>
       <div id="autolist" style="display:flex;flex-direction:column;gap:8px"></div>
-    </section>
-    <section class="panel" id="addacct">
-      <h2>Add an account</h2>
-      <div class="set"><label>Account type</label><div class="atypes" id="atypes"></div></div>
-      <div class="set"><label for="an">Account name</label><input id="an" type="text" maxlength="30" placeholder="e.g. Salary account"></div>
-      <div class="set"><label for="ab">Present balance</label><input id="ab" type="number" inputmode="decimal" step="0.01" placeholder="0"><div class="fine" id="abnote" hidden>For a credit card, enter what you owe as a minus number, like -12000.</div></div>
-      <div id="acardfld" hidden style="display:flex;flex-direction:column;gap:12px">
-        <div class="set"><label for="alim">Credit limit (optional)</label><input id="alim" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="12" placeholder="e.g. 100000"></div>
-        <div class="fields">
-          <div class="fld"><span class="flabel">Billing date (optional)</span><div class="dd" id="abd"></div></div>
-          <div class="fld"><label class="flabel" for="agr">Grace days (optional)</label><input id="agr" type="text" readonly inputmode="none" autocomplete="off" data-vk="num" maxlength="3" placeholder="e.g. 20"></div>
-        </div>
-        <div class="fine">Billing date is the day your bill is generated. The due date is that day plus the grace period.</div>
-      </div>
-      <div class="err" id="accterr" role="alert"></div>
-      <button class="btn" type="button" data-act="addacct">Add account</button>
-      <div class="muted">New income and expenses linked to an account change its balance automatically.</div>
     </section>
   </div>
 
@@ -3441,7 +3441,11 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   }
   /* ---------- accounts ---------- */
   function renderAccounts() {
-    renderAddAcct(); $('swhint').hidden = !S.accts.length;
+    renderAddAcct();
+    // + Add account opens the form in place, like + Transfer and + Add autopay; with no accounts it is open from the start
+    var aOpen = !!ui.addOpen || !S.accts.length;
+    $('addacct').hidden = !aOpen; $('goaddbtn').hidden = aOpen; $('addcancel').hidden = !S.accts.length;
+    $('swhint').hidden = !S.accts.length || aOpen;
     var tot = S.accts.reduce(function (a, x) { return a + x.bal; }, 0);
     var invTot = renderInv(); renderInvPlats();
     var withInv = !!$('totinv').checked;
@@ -4335,12 +4339,13 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
         if (lv !== '') na.limit = r2(parseFloat(lv)); if (pdv) { na.billDay = pdv; na.billFrom = today(); if (Number(grv) > 0) na.grace = Number(grv); }
       }
       S.accts.push(na);
-      $('an').value = ''; $('ab').value = ''; $('alim').value = ''; $('agr').value = ''; ui.aBD = ''; $('accterr').textContent = ''; ui.aKind = 'bank'; save(); renderAll();
+      $('an').value = ''; $('ab').value = ''; $('alim').value = ''; $('agr').value = ''; ui.aBD = ''; $('accterr').textContent = ''; ui.aKind = 'bank'; ui.addOpen = false; save(); renderAll();
       scrollConf('[data-act="acct-toggle"][data-id="' + na.id + '"]');
     } else if (a === 'xfclear') { ui.xq = ''; ui.xAcct = ''; ui.xDF = ''; ui.xDT = ''; ui.xShow = 5; $('xq').value = ''; $('xfdf').value = ''; $('xfdt').value = ''; renderXfer();
     } else if (a === 'xmore') { ui.xShow = (ui.xShow || 5) + 10; renderXfer();
     } else if (a === 'gobudget') { var stb = document.querySelector('[data-tab="settings"]'); if (stb) stb.click(); svSet('budget'); setTimeout(function () { var bp = $('budgetpanel'); if (bp) { try { bp.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (er) { bp.scrollIntoView(); } bp.classList.add('flash'); setTimeout(function () { bp.classList.remove('flash'); }, 1600); } }, 60);
-    } else if (a === 'goadd') { var ap = $('addacct'); if (ap) { try { ap.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) { ap.scrollIntoView(); } }
+    } else if (a === 'goadd') { if (limHit('acct')) return; ui.addOpen = true; renderAll(); var ap = $('addacct'); if (ap) { try { ap.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) { ap.scrollIntoView(); } }
+    } else if (a === 'addacct-cancel') { ui.addOpen = false; $('an').value = ''; $('ab').value = ''; $('alim').value = ''; $('agr').value = ''; ui.aBD = ''; $('accterr').textContent = ''; ui.aKind = 'bank'; renderAll();
     } else if (a === 'acct-toggle') { ui.acctOpen[id] = !ui.acctOpen[id]; renderAccounts();
     } else if (a === 'pb-open') { var pc = acctById(id); ui.pb = { id: id, from: '', amt: pc ? String(pbMode(pc).amt) : '' }; ui.renameAcct = null; ui.acctDel = null; renderAccounts();
     } else if (a === 'pb-cancel') { ui.pb = null; renderAccounts();
