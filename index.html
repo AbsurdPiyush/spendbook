@@ -453,6 +453,22 @@ body:has(#pad:not([hidden])) .form.pop::after, body:has(#kb:not([hidden])) .form
 .fab[hidden] { display: none; }
 body:has(#menu:not([hidden])) .fab, body:has(#mpage:not([hidden])) .fab { display: none; }
 .fab.bolt { z-index: 8; left: auto; right: 16px; transform: none; min-height: 48px; width: 48px; padding: 0; display: grid; place-items: center; font-size: 20px; }
+.fab.mic { bottom: calc(130px + env(safe-area-inset-bottom, 0px)); background: var(--surface); color: var(--accent); border: 1px solid var(--line); }
+body:has(#qsheet:not([hidden])) .fab.mic { display: none; }
+.vsheet { position: fixed; z-index: 9; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(72px + env(safe-area-inset-bottom, 0px)); margin: 0 auto; max-width: 520px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px 14px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.vsheet[hidden], .vscrim[hidden] { display: none; }
+.vscrim { position: fixed; inset: 0; z-index: 8; background: rgba(0,0,0,.35); }
+.vmic { width: 64px; height: 64px; border-radius: 50%; border: 0; margin: 2px auto 10px; display: grid; place-items: center; background: var(--accent); color: var(--accent-fg); cursor: pointer; }
+.vsheet.on .vmic { animation: vpulse 1.2s ease-in-out infinite; }
+@keyframes vpulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 35%, transparent); } 50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 12%, transparent); } }
+.vst { font-size: 13px; color: var(--muted); }
+.vtx { font-size: 17px; margin: 10px 0 12px; min-height: 24px; overflow-wrap: anywhere; }
+.vchips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 4px; }
+.vchips span { font-size: 12px; padding: 3px 10px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.vhint { font-size: 11px; color: var(--muted); margin-top: 12px; }
+.vbtns { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+.vbtns[hidden] { display: none; }
+.vglow { box-shadow: 0 0 0 2px var(--accent) !important; transition: box-shadow .4s; }
 .qsheet { position: fixed; z-index: 7; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(130px + env(safe-area-inset-bottom, 0px)); margin: 0 auto; max-width: 520px; max-height: calc(100dvh - 230px); overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
 .qsheet[hidden] { display: none; }
 #qsheet .cbar { padding: 8px 12px; gap: 8px; }
@@ -925,6 +941,16 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     </section>
     <div class="fscrim" id="fscrim" data-act="form-hide" hidden></div>
     <button type="button" class="fab" id="addfab" data-act="form-show">+ Add entry</button>
+    <button type="button" class="fab bolt mic" id="vfab" data-act="voice-open" aria-label="Voice entry" title="Voice entry" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg></button>
+    <div class="vscrim" id="vscrim" hidden data-act="voice-close"></div>
+    <div class="vsheet" id="vsheet" hidden role="dialog" aria-label="Voice entry">
+      <button type="button" class="vmic" id="vmicbtn" data-act="voice-again" aria-label="Speak again"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg></button>
+      <div class="vst" id="vst">Listening…</div>
+      <div class="vtx" id="vtx"></div>
+      <div class="vchips" id="vchips"></div>
+      <div class="vbtns" id="vbtns" hidden><button type="button" class="btn ghost" data-act="voice-close">Cancel</button><button type="button" class="btn" data-act="voice-use">Use this</button></div>
+      <div class="vhint" id="vhint">Try: "450 dinner at Zomato on ICICI card" · "spent 200 on metro yesterday" · "salary 85000"</div>
+    </div>
     <button type="button" class="fab bolt" id="qfab" data-act="qsheet-open" aria-label="Quick add" title="Quick add"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-5.8z"/></svg></button>
     <div class="fscrim" id="qscrim" data-act="qsheet-close" style="z-index:6" hidden></div>
     <div class="qsheet" id="qsheet" hidden></div>
@@ -1614,7 +1640,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     }).catch(function () { billBusy = false; renderPro(); });
   }
   /* Reviewer code: lets Google Play reviewers open Pro without paying. Only a hash of the code is kept in the app. */
-  var REV_HASH = '8dcdfe106b7b527f1763a4f6dc25d12d699f6612608d7fb9fa01a46305d0e3cf';
+  // reviewer codes: only fingerprints are kept (the 2 Dec code and SB-xxxx code of 11 Dec)
+  var REV_HASHES = ['8dcdfe106b7b527f1763a4f6dc25d12d699f6612608d7fb9fa01a46305d0e3cf', 'b8e200abf39bfbffe2e8ac79b8b089aefbe900db719502e42168fa9a988a7dea'];
   function sha256hex(t) {
     if (!(window.crypto && window.crypto.subtle && window.TextEncoder)) return Promise.resolve('');
     return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }).catch(function () { return ''; });
@@ -1623,7 +1650,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var el = $('pro-code'), v = (el.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (!v) { $('pro-codeerr').textContent = 'Enter your code.'; return; }
     sha256hex(v).then(function (h) {
-      if (h && h === REV_HASH) { try { localStorage.setItem('spendbook.rev', '1'); } catch (e) {} el.value = ''; $('pro-codeerr').textContent = ''; ui.codeOpen = false; renderAll(); renderPro(); showToast('Pro unlocked with your code.'); }
+      if (h && REV_HASHES.indexOf(h) >= 0) { try { localStorage.setItem('spendbook.rev', '1'); } catch (e) {} el.value = ''; $('pro-codeerr').textContent = ''; ui.codeOpen = false; renderAll(); renderPro(); showToast('Pro unlocked with your code.'); }
       else $('pro-codeerr').textContent = 'That code did not work.';
     });
   }
@@ -4097,6 +4124,9 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       renderChips(); renderAcctSelect(); formShow();
     } else if (a === 'cancel-edit') { resetForm(); restorePre(); formHide(); }
     else if (a === 'form-show') { formShow(); }
+    else if (a === 'voice-open' || a === 'voice-again') { voiceStart(); }
+    else if (a === 'voice-close') { voiceClose(); }
+    else if (a === 'voice-use') { var vo = vLast; voiceClose(); if (vo) voiceApply(vo); }
     else if (a === 'form-mode') { try { if (t.dataset.v === 'popup') localStorage.removeItem('spendbook.formpop'); else localStorage.setItem('spendbook.formpop', '0'); } catch (er) {} applyFormMode(); ui.sumOpen = defSum(); applySum(); t.parentNode.querySelectorAll('button').forEach(function (bt) { bt.setAttribute('aria-pressed', String(bt === t)); }); renderTheme(); }
     else if (a === 'lastamt') { $('amt').value = String(+t.getAttribute('data-a')); $('amt').dispatchEvent(new Event('input', { bubbles: true })); }
     else if (a === 'red-pct') { var rav2 = redAvail() || 0, rp = +t.getAttribute('data-p'); $('amt').value = String(rp === 100 ? rav2 : r2(rav2 * rp / 100)); $('amt').dispatchEvent(new Event('input', { bubbles: true })); }
@@ -5035,6 +5065,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (v === 'about') { $('appver').textContent = APP_VERSION; if (PRIVACY_URL) { $('privlink').href = PRIVACY_URL; $('privlink').hidden = false; } }
   }
   window.SBCloseMenu = mnHide;
+  window.SBCloseVoice = function () { voiceClose(true); };
   function runAutopay() {
     var made = 0, td = today();
     S.auto.forEach(function (r) {
@@ -5221,7 +5252,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     document.addEventListener('pointerup', end); document.addEventListener('pointercancel', function () { if (el) { el.style.transition = ''; el.style.transform = ''; el.style.background = ''; el.style.borderColor = ''; el = null; } });
     window.addEventListener('click', function (ev) { if (swiped) { ev.preventDefault(); ev.stopPropagation(); swiped = false; } }, true);
   })();
-  (function () { var f = document.getElementById('form'), q = document.getElementById('qfab'), u = function () { q.hidden = f.classList.contains('pop'); }; new MutationObserver(u).observe(f, { attributes: true, attributeFilter: ['class'] }); u(); })();
+  (function () { var f = document.getElementById('form'), q = document.getElementById('qfab'), v = document.getElementById('vfab'), u = function () { var hq = f.classList.contains('pop'); if (q.hidden !== hq) q.hidden = hq; var hv = q.hidden || !voiceOK(); if (v.hidden !== hv) v.hidden = hv; }; new MutationObserver(u).observe(f, { attributes: true, attributeFilter: ['class'] }); new MutationObserver(u).observe(q, { attributes: true, attributeFilter: ['hidden'] }); u(); })();
   function renderQuick() {
     var QMAX = 5, ordered = S.quick.map(function (q, i) { return { q: q, i: i }; }).sort(function (a, b) { return (b.q.uses || 0) - (a.q.uses || 0) || a.i - b.i; }).map(function (o) { return o.q; });
     var pages = Math.max(1, Math.ceil(ordered.length / QMAX)); if ((ui.quickPage || 0) >= pages) ui.quickPage = 0;
@@ -5283,6 +5314,118 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     ui.type = q.type; ui.sel = q.cat; ui.sub = q.sub || ''; ui.acct = q.acct && acctById(q.acct) ? q.acct : ''; ui.plat = q.plat || '';
     $('nb').checked = !!q.nb; $('red').checked = !!q.red; $('pay').checked = !!q.pay; $('chg').checked = !!q.chg; $('rv').value = q.red ? (q.rv !== undefined && q.rv !== null ? q.rv : q.amt) : ''; $('amt').value = q.amt; $('note').value = q.note || '';
     $('formtitle').textContent = 'Update Quick add'; renderChips(); renderAcctSelect(); renderQuick(); formShow();
+  }
+  /* ---- Voice entry ---- */
+  var VNUM = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+  var VMUL = { hundred: 100, thousand: 1000, k: 1000, lakh: 100000, lakhs: 100000, lac: 100000, lacs: 100000, crore: 10000000, crores: 10000000 };
+  function vTok(t) { return t.toLowerCase().replace(/₹/g, ' ').replace(/(\d),(?=\d)/g, '$1').replace(/(\d)\s*k\b/g, '$1 k').replace(/[^a-z0-9.\s'&-]/g, ' ').replace(/-/g, ' ').split(/\s+/).filter(Boolean); }
+  function vAmount(w) {
+    var isD = function (x) { return /^\d+(\.\d+)?$/.test(x); }, isW = function (x) { return VNUM.hasOwnProperty(x); };
+    for (var i = 0; i < w.length; i++) {
+      if (!isD(w[i]) && !isW(w[i])) continue;
+      var total = 0, cur = 0, j = i, prev = '';
+      for (; j < w.length; j++) {
+        var x = w[j];
+        if (VMUL[x] && prev) { var m = VMUL[x]; if (m === 100) cur = (cur || 1) * 100; else { total += (cur || 1) * m; cur = 0; } prev = 'm'; continue; }
+        if (x === 'and' && prev === 'm' && j + 1 < w.length && (isW(w[j + 1]) || isD(w[j + 1]))) continue;
+        var v = isD(x) ? parseFloat(x) : isW(x) ? VNUM[x] : null;
+        if (v === null) break;
+        if (!prev || prev === 'm') cur += v;
+        else if (prev === 'w' && isW(x) && v < 10 && cur % 100 >= 20 && cur % 10 === 0) cur += v;
+        else if (prev === 'w' && isW(x) && v >= 10 && cur > 0 && cur < 100) cur = cur * 100 + v;
+        else break;
+        prev = isD(x) ? 'd' : 'w';
+      }
+      var amt = Math.round((total + cur) * 100) / 100;
+      if (amt > 0) return { amt: amt, from: i, to: j };
+    }
+    return null;
+  }
+  function vHas(text, name) { if (!name) return -1; var t = ' ' + text + ' ', n = vTok(name).join(' '); if (n.length < 2) return -1; var p = t.indexOf(' ' + n + ' '); if (p < 0 && /s$/.test(n) && n.length > 3) p = t.indexOf(' ' + n.slice(0, -1) + ' '); if (p < 0) p = t.indexOf(' ' + n + 's '); return p; }
+  function parseVoice(raw) {
+    var w = vTok(raw), out = { type: '', amt: 0, cat: '', sub: '', acct: '', plat: '', date: '', note: '' }, used = {};
+    var am = vAmount(w); if (am) { out.amt = am.amt; for (var k = am.from; k < am.to; k++) used[k] = 1; }
+    var rest = w.filter(function (x, i) { return !used[i]; }), text = rest.join(' ');
+    var mark = function (name) { var n = vTok(name).join(' '), alts = [n, n + 's', /s$/.test(n) ? n.slice(0, -1) : n]; for (var a = 0; a < alts.length; a++) { var m = alts[a].split(' '); for (var i = 0; i + m.length <= rest.length; i++) { if (rest.slice(i, i + m.length).join(' ') === alts[a]) { for (var q = 0; q < m.length; q++) rest[i + q] = ''; return; } } } };
+    if (/\b(salary|income|received|receive|got|credited|earned)\b/.test(text)) out.type = 'income';
+    else if (/\b(invest|invested|investment|sip|mutual fund|stocks?)\b/.test(text)) out.type = 'investment';
+    var best = null;
+    ['expense', 'income', 'investment'].forEach(function (ty) {
+      if (out.type && ty !== out.type) return;
+      clist(ty).forEach(function (c) {
+        var p = vHas(text, c.n); if (p >= 0 && (!best || c.n.length > best.len)) best = { ty: ty, cat: c.n, sub: '', len: c.n.length, name: c.n };
+        (c.subs || []).forEach(function (sb) { var q = vHas(text, sb); if (q >= 0 && (!best || sb.length > best.len)) best = { ty: ty, cat: c.n, sub: sb, len: sb.length, name: sb }; });
+      });
+    });
+    if (best) { out.type = out.type || best.ty; out.cat = best.cat; out.sub = best.sub; mark(best.name); }
+    out.type = out.type || 'expense';
+    var pl = platList(out.type === 'investment' ? 'i' : out.type === 'income' ? 'n' : ''), pb = '';
+    pl.forEach(function (n) { if (vHas(text, n) >= 0 && n.length > pb.length) pb = n; });
+    if (pb) { out.plat = pb; mark(pb); }
+    var ab = null;
+    S.accts.forEach(function (a) {
+      var full = vHas(text, a.name) >= 0, first = vTok(a.name)[0], fw = first && first.length > 2 && vHas(text, first) >= 0;
+      if ((full || fw) && (!ab || full)) ab = { a: a, name: full ? a.name : first };
+    });
+    if (!ab) { var kw = /\bcash\b/.test(text) ? 'cash' : /\b(credit )?card\b/.test(text) ? 'card' : /\bwallet\b/.test(text) ? 'wallet' : ''; if (kw) { var ks = S.accts.filter(function (a) { return kindOf(a) === kw; }); if (ks.length === 1) ab = { a: ks[0], name: '' }; } }
+    if (ab) { out.acct = ab.a.id; if (ab.name) mark(ab.name); }
+    if (out.plat && !out.cat) {
+      var cnt = {}; S.tx.forEach(function (e) { if (e.type === out.type && e.plat === out.plat && !e.tourdemo) { var key = e.cat + '|' + (e.sub || ''); cnt[key] = (cnt[key] || 0) + 1; } });
+      var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; })[0]; if (top) { out.cat = top.split('|')[0]; out.sub = top.split('|')[1]; }
+    }
+    if (!out.cat) {
+      var words = rest.filter(function (x) { return x && x.length > 2; }), hc = {};
+      S.tx.forEach(function (e) { if (e.type !== out.type || e.tourdemo || !e.note) return; var nt = ' ' + vTok(e.note).join(' ') + ' '; words.forEach(function (x) { if (nt.indexOf(' ' + x + ' ') >= 0) { var key = e.cat + '|' + (e.sub || ''); hc[key] = (hc[key] || 0) + 1; } }); });
+      var ht = Object.keys(hc).sort(function (a, b) { return hc[b] - hc[a]; })[0]; if (ht) { out.cat = ht.split('|')[0]; out.sub = ht.split('|')[1]; }
+    }
+    var d = new Date(); d.setHours(12, 0, 0, 0);
+    if (/\bday before yesterday\b/.test(text)) { d.setDate(d.getDate() - 2); out.date = dstr(d); mark('day before yesterday'); }
+    else if (/\byesterday\b/.test(text)) { d.setDate(d.getDate() - 1); out.date = dstr(d); mark('yesterday'); }
+    else { var DN = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']; DN.forEach(function (n, i) { if (!out.date && new RegExp('\\b' + n + '\\b').test(text)) { var back = (d.getDay() - i + 7) % 7 || 7; d.setDate(d.getDate() - back); out.date = dstr(d); mark(n); } }); }
+    var STOP = /^(i|spent|spend|paid|pay|paying|on|at|for|to|from|via|using|with|by|in|rupees?|rs|inr|my|the|a|an|of|today|last|and|account|card|bank|cash|wallet|credit|debit|upi|got|received|receive|credited|salary|income|invest|invested|investment|sip|bought|buy|added|add|entry|expense|amount)$/;
+    out.note = rest.filter(function (x) { return x && !STOP.test(x); }).join(' ').slice(0, 80);
+    if (out.note === (out.plat || '').toLowerCase()) out.note = '';
+    return out;
+  }
+  function voiceChips(o) {
+    var a = []; if (o.amt) a.push(money(o.amt)); if (o.type !== 'expense') a.push(o.type === 'income' ? 'Income' : 'Invest');
+    if (o.cat) a.push(o.cat + (o.sub ? ' › ' + o.sub : '')); if (o.plat) a.push(o.plat);
+    if (o.acct && acctById(o.acct)) a.push(acctById(o.acct).name); if (o.date && o.date !== today()) a.push(o.date === dstr(new Date(Date.now() - 864e5)) ? 'Yesterday' : fmtD(o.date));
+    return a.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
+  }
+  function voiceApply(o) {
+    resetForm(); ui.qEditing = null; ui.type = o.type; ui.sel = o.cat || ''; ui.sub = o.sub || ''; ui.acct = o.acct || ''; ui.plat = o.plat || '';
+    $('amt').value = o.amt ? String(o.amt) : ''; $('note').value = o.note || ''; if (o.date) $('date').value = o.date;
+    renderChips(); renderAcctSelect(); renderQuick(); renderLeft(); renderLast(); formShow();
+    var gl = [o.amt && $('amt'), o.note && $('note'), o.date && $('date')].filter(Boolean);
+    ['catdd', o.sub && 'subdd', o.acct && 'acctdd', o.plat && 'platdd'].forEach(function (id) { var el = id && document.getElementById(id); if (el) gl.push(el.querySelector('button') || el); });
+    gl.forEach(function (el) { el.classList.add('vglow'); }); setTimeout(function () { gl.forEach(function (el) { el.classList.remove('vglow'); }); }, 1400);
+  }
+  var VREC = null, vLast = null, vTimer = null;
+  function voiceOK() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+  function voiceClose(fromBack) { if (!fromBack && !$('vsheet').hidden && window.SBVoice) window.SBVoice(false); if (vTimer) { clearTimeout(vTimer); vTimer = null; } if (VREC) { try { VREC.abort(); } catch (er) {} VREC = null; } $('vsheet').hidden = true; $('vscrim').hidden = true; $('vsheet').classList.remove('on'); }
+  function voiceStart() {
+    if (vTimer) { clearTimeout(vTimer); vTimer = null; }
+    var R = window.SpeechRecognition || window.webkitSpeechRecognition; vLast = null;
+    if ($('vsheet').hidden && window.SBVoice) window.SBVoice(true); $('vsheet').hidden = false; $('vscrim').hidden = false; if (!$('qsheet').hidden) qsheetHide();
+    $('vtx').textContent = ''; $('vchips').innerHTML = ''; $('vbtns').hidden = true; $('vhint').hidden = false;
+    if (!R) { $('vst').textContent = 'Voice entry isn’t available here. Use Chrome on your phone.'; return; }
+    if (VREC) { try { VREC.abort(); } catch (er) {} }
+    var r = new R(); VREC = r; r.lang = 'en-IN'; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
+    $('vst').textContent = 'Listening…'; $('vsheet').classList.add('on');
+    var heard = '';
+    r.onresult = function (ev) { var t = ''; for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript; heard = t; $('vtx').textContent = '“' + t.trim() + '”'; var o = parseVoice(t); $('vchips').innerHTML = voiceChips(o); $('vhint').hidden = true; };
+    r.onerror = function (ev) { if (VREC !== r) return; $('vsheet').classList.remove('on'); $('vst').textContent = ev.error === 'not-allowed' || ev.error === 'service-not-allowed' ? 'Allow microphone access to use voice entry.' : ev.error === 'no-speech' ? 'Didn’t catch that. Tap the mic to try again.' : ev.error === 'network' ? 'Voice entry needs internet here. Try again when online.' : 'Couldn’t hear that. Tap the mic to try again.'; VREC = null; };
+    r.onend = function () {
+      if (VREC !== r) return; VREC = null; $('vsheet').classList.remove('on');
+      var o = heard.trim() ? parseVoice(heard) : null;
+      if (!o) { if ($('vst').textContent === 'Listening…') $('vst').textContent = 'Didn’t catch that. Tap the mic to try again.'; return; }
+      vLast = o;
+      if (!o.amt) { $('vst').textContent = 'No amount heard. Use it anyway, or tap the mic to try again.'; $('vbtns').hidden = false; return; }
+      $('vst').textContent = 'Got it'; try { navigator.vibrate && navigator.vibrate(15); } catch (er) {}
+      vTimer = setTimeout(function () { vTimer = null; if ($('vsheet').hidden) return; voiceClose(); voiceApply(o); }, 900);
+    };
+    try { r.start(); } catch (er) { $('vst').textContent = 'Couldn’t start the microphone. Tap to try again.'; $('vsheet').classList.remove('on'); VREC = null; }
   }
   function quickToForm(id) {
     var q = S.quick.filter(function (x) { return x.id === id; })[0]; if (!q) return;
@@ -5660,7 +5803,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   /* ---------- Back button: other tabs go back to Entries; Entries asks before leaving ---------- */
   // Chrome ignores history entries added without a tap, so every entry is added from a tap/key press (on touch screens a tap only counts when the finger lifts).
   (function () {
-    var TABS = ['entries', 'stats', 'accounts', 'settings'], leaving = false, quiet = false, armed = false, padEntry = false, menuEntry = false, subEntry = false, popping = false;
+    var TABS = ['entries', 'stats', 'accounts', 'settings'], leaving = false, quiet = false, armed = false, padEntry = false, menuEntry = false, subEntry = false, popping = false; var voiceEntry = false;
     function cur() { return location.hash.slice(1); }
     function go(name, replace) {
       try { if (replace) location.replace('#' + name); else location.hash = name; } catch (er) { try { location.hash = name; } catch (e2) {} }
@@ -5686,6 +5829,11 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       if (open) { if (!padEntry) { padEntry = true; quietly(function () { go('keypad'); }); } }
       else if (padEntry) { padEntry = false; popping = true; quietly(function () { history.back(); }); }
     };
+    window.SBVoice = function (open) {
+      if (!armed) return;
+      if (open) { if (!voiceEntry) { voiceEntry = true; quietly(function () { go('voice'); }); } }
+      else if (voiceEntry) { voiceEntry = false; popping = true; quietly(function () { history.back(); }); }
+    };
     window.SBMenu = function (open) {
       if (!armed) return;
       if (open) { if (!menuEntry) { menuEntry = true; quietly(function () { go('menu'); }); } }
@@ -5708,6 +5856,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     window.addEventListener('hashchange', function () {
       if (leaving || quiet) return;
       var n = cur();
+      if (voiceEntry) { voiceEntry = false; if (window.SBCloseVoice) window.SBCloseVoice(); return; }
       if (padEntry) { padEntry = false; if (window.SBClosePad) window.SBClosePad(); return; }
       if (menuEntry) { menuEntry = false; if (window.SBCloseMenu) window.SBCloseMenu(); return; }
       if (subEntry) { subEntry = false; if (window.SBSetBack) window.SBSetBack(); return; }
