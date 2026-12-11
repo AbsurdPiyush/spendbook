@@ -672,6 +672,27 @@ input.dup { border-color: var(--warn) !important; box-shadow: 0 0 0 2px color-mi
 #bkbanner[hidden] { display: none !important; }
 #duebanners:empty { display: none !important; }
 #bkbanner .btn, #duebanners .btn {  flex: none; min-height: 32px; padding: 0 12px; font-size: 13px; border-radius: 99px; }
+.nb { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; color: var(--fg); }
+.nb .nh { display: flex; gap: 12px; align-items: center; }
+.nb .ni { width: 38px; height: 38px; border-radius: 10px; flex: none; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--warn) 15%, transparent); color: var(--warn); }
+.nb .ni.q { background: var(--accent-soft); color: var(--accent); }
+.nb .nt { flex: 1; min-width: 0; }
+.nb .nt b { display: block; font-size: 15px; }
+.nb .nt small { display: block; font-size: 13px; color: var(--muted); line-height: 1.35; }
+.nb .nt small.u { color: var(--warn); }
+.nb .nbtns { display: flex; gap: 8px; margin-top: 10px; }
+#duebanners .nb .nbtns .btn, #bkbanner .nb .nbtns .btn { flex: 1; min-height: 36px; font-size: 14px; }
+.nb .nmore { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; padding: 9px 0 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: 13px; text-align: left; }
+.nb .nmore span { color: var(--accent); font-weight: 600; flex: none; }
+.nb .nhd { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.nb .nhd b { font-size: 15px; }
+.nb .nhd button { border: 0; background: none; color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; padding: 4px 0; }
+.nb .nrow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+.nb .nrow:last-child { padding-bottom: 0; }
+.nb .nrow .ni { width: 32px; height: 32px; border-radius: 9px; }
+.nb .nrow .nt b { font-size: 14px; }
+.nb .nrow .nt small { font-size: 12px; }
+#duebanners .nb .nrow .btn { min-height: 30px; padding: 0 11px; }
 #copymsg:empty, #restoremsg:empty, #lastbk:empty { display: none; }
 
 .day { display: flex; flex-direction: column; gap: 4px; }
@@ -878,7 +899,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   <!-- ENTRIES -->
   <div data-tab-panel="entries">
     <div id="duebanners" style="display:flex;flex-direction:column;gap:8px"></div>
-    <div id="bkbanner" class="notice warn" hidden style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap"><span id="bkbt" style="flex:1 1 0;min-width:0;font-size:13px"></span><button type="button" class="btn" data-act="bk-go">Back up now</button><button type="button" class="btn ghost" data-act="bk-later">Later</button></div>
+    <div id="bkbanner" hidden><div class="nb"><div class="nh"><span class="ni q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5zM12 11v5M9.5 13.5L12 11l2.5 2.5"/></svg></span><span class="nt"><b>Time to back up</b><small id="bkbt"></small></span></div><div class="nbtns"><button type="button" class="btn" data-act="bk-go">Back up now</button><button type="button" class="btn ghost" data-act="bk-later">Later</button></div></div></div>
     <div class="monthnote" id="monthnote" hidden><span id="monthnotetxt"></span><button type="button" class="pill2" data-act="thismonth">This month</button></div>
     <section class="sum fold" aria-live="polite">
       <div class="sumline">
@@ -3056,7 +3077,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       var pc = total ? by[k] / total * 100 : 0, bused = cnt[k] || 0, bpc = bud ? Math.min(100, bused / bud * 100) : 0;
       var key = (pre || '') + type + '|' + k, open = !!ui.openCat[key], cc = catColor(type, k);
       var right = '<b>' + money(by[k]) + '</b> <span class="muted">' + (total ? (by[k] / total * 100).toFixed(0) + '%' : '') + '</span>';
-      var head = '<button type="button" class="cat" data-act="togglecat" data-key="' + esc(key) + '" aria-expanded="' + open + '" style="--cc:' + cc + '"><span class="n"><span class="chev" aria-hidden="true">' + (open ? '▾' : '▸') + '</span><span class="dot" style="background:' + cc + '"></span>' + esc(k) + (bud ? (function () { var st = budState(bused, bud), h = ''; for (var q = 1; q <= 4; q++) h += '<i' + (q <= st.n ? ' style="background:' + st.c + '"' : '') + '></i>'; return '<span class="bsig" role="img" aria-label="' + st.t + '" title="' + st.t + '">' + h + '</span>'; })() : '') + '</span><span class="tnum">' + right + '</span><span class="bar"><i style="width:' + pc.toFixed(1) + '%"></i></span></button>';
+      var head = '<button type="button" class="cat" data-act="togglecat" data-key="' + esc(key) + '" aria-expanded="' + open + '" style="--cc:' + cc + '"><span class="n"><span class="chev" aria-hidden="true">' + (open ? '▾' : '▸') + '</span><span class="dot" style="background:' + cc + '"></span>' + esc(k) + '</span><span class="tnum">' + right + '</span><span class="bar"><i style="width:' + pc.toFixed(1) + '%"></i></span></button>';
       var body = '';
       if (open) {
         var sm = subs[k] || {}, sk = Object.keys(sm).sort(function (a, b) { return sm[b] - sm[a]; });
@@ -3457,22 +3478,39 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     if (since === half && half > 1) return 'half';
     return '';
   }
-  var dueRows = [], TB = [['Test card A', 'is due today', '\u20b92,500'], ['Test card B', 'is due tomorrow', '\u20b91,000'], ['Test card C', 'is due in 3 days', '\u20b9760']];
-  function tbills() { var n = ui.tn && ui.tn.bill ? ui.tn.bill : 0, out = []; for (var k = TB.length - n; k < TB.length; k++) out.push('<div class="notice warn duerow"><span class="dt"><b>' + TB[k][0] + '</b> bill ' + TB[k][1] + ' \u00b7 ' + TB[k][2] + ' to pay</span><button type="button" class="btn" data-act="tn-bill">Paid</button><button type="button" class="btn ghost" data-act="tn-bill">Later</button></div>'); return out; }
-  function renderDueAll() { var b = $('duebox'); if (!dueRows.length) { b.hidden = true; return; } $('dueall').innerHTML = dueRows.join(''); }
+  var dueRows = [], DCARD = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg>', TB = [['Test card A', 0, 2500], ['Test card B', 1, 1000], ['Test card C', 3, 760]];
+  function dueLine(why, n, due, last) {
+    if (why === 'gen') return 'Bill out ' + (daysTo(last) === 0 ? 'today' : 'yesterday') + ' \u00b7 pay by ' + fmtDM(due);
+    if (why === 'half') return 'Pay by ' + fmtDM(due) + ' \u00b7 half the grace period is over';
+    return n < 0 ? 'Was due on ' + fmtDM(due) : n === 0 ? 'Due today' : n === 1 ? 'Due tomorrow' : 'Pay by ' + fmtDM(due) + ' \u00b7 ' + n + ' days left';
+  }
+  function dueItems() {
+    var out = [], snz = {}; try { snz = JSON.parse(localStorage.getItem('spendbook.dueLater') || '{}'); } catch (er) {}
+    if (ui.tn && ui.tn.bill) for (var k = TB.length - ui.tn.bill; k < TB.length; k++) out.push({ test: 1, name: TB[k][0], amt: TB[k][2], n: TB[k][1], line: dueLine('due', TB[k][1], addDays(today(), TB[k][1]), today()), u: true });
+    if (ntOn('bills')) S.accts.forEach(function (a) {
+      if (kindOf(a) !== 'card' || !a.billDay || snz[a.id] === today()) return;
+      var cb = cardBill(a); if (!cb || !cb.unpaid) return; var why = dueWhy(a, cb); if (!why) return;
+      var n = daysTo(cb.due); out.push({ id: a.id, name: a.name, amt: cb.left, n: n, line: dueLine(why, n, cb.due, cb.last), u: why === 'due' });
+    });
+    return out.sort(function (x, y) { return x.n - y.n; });
+  }
+  function dueBtns(d) { return d.test ? '<button type="button" class="btn" data-act="tn-bill">Paid</button><button type="button" class="btn ghost" data-act="tn-bill">Later</button>'
+    : '<button type="button" class="btn" data-act="due-go" data-id="' + d.id + '">Paid</button><button type="button" class="btn ghost" data-act="due-later" data-id="' + d.id + '">Later</button>'; }
+  function renderDueAll() { $('duebox').hidden = true; ui.dueOpen = true; renderDue(); }
   function renderDue() {
     var el = $('duebanners'); if (!el) return;
-    if (!ntOn('bills') && !(ui.tn && ui.tn.bill)) { el.innerHTML = ''; dueRows = []; try { renderBk(); } catch (er) {} return; }
-    var snz = {}; try { snz = JSON.parse(localStorage.getItem('spendbook.dueLater') || '{}'); } catch (er) {}
-    var rows = S.accts.filter(function (a) { return kindOf(a) === 'card' && a.billDay && snz[a.id] !== today() && (function () { var c = cardBill(a); return c && c.unpaid && dueWhy(a, c); })(); }).map(function (a) {
-      var cb = cardBill(a), n = daysTo(cb.due), why = dueWhy(a, cb);
-      if (why === 'gen' || why === 'half') return '<div class="notice warn duerow"><span class="dt"><b>' + esc(a.name) + '</b> ' + (why === 'gen' ? (daysTo(cb.last) === 0 ? 'bill generated today' : 'bill generated yesterday') : 'half of the grace period is over') + ' \u00b7 ' + money(cb.left) + ' to pay by ' + fmtDM(cb.due) + '</span><button type="button" class="btn" data-act="due-go" data-id="' + a.id + '">Paid</button><button type="button" class="btn ghost" data-act="due-later" data-id="' + a.id + '">Later</button></div>';
-      return '<div class="notice warn duerow"><span class="dt"><b>' + esc(a.name) + '</b> bill ' + (n < 0 ? 'was due on ' + fmtDM(cb.due) : n === 0 ? 'is due today' : n === 1 ? 'is due tomorrow' : 'is due in ' + n + ' days') + ' \u00b7 ' + money(cb.left) + ' to pay</span><button type="button" class="btn" data-act="due-go" data-id="' + a.id + '">Paid</button><button type="button" class="btn ghost" data-act="due-later" data-id="' + a.id + '">Later</button></div>';
-    });
-    if (ui.tn && ui.tn.bill) rows = tbills().concat(rows);
-    dueRows = rows.slice();
-    var more = rows.length - 1;
-    el.innerHTML = rows.length ? (more > 0 ? rows[0].replace('duerow"', 'duerow" style="flex-wrap:wrap"') : rows[0]).replace(/<\/div>$/, (more > 0 ? '<button type="button" class="morebtn" data-act="due-all"><b>+' + more + (more === 1 ? ' more bill' : ' more bills') + ' due</b><span>View all \u203A</span></button>' : '') + '</div>') : '';
+    var L = dueItems(); dueRows = L;
+    if (!L.length) { el.innerHTML = ''; ui.dueOpen = false; try { renderBk(); } catch (er) {} return; }
+    var tot = L.reduce(function (t, d) { return t + d.amt; }, 0);
+    if (L.length > 1 && ui.dueOpen) {
+      el.innerHTML = '<div class="nb"><div class="nhd"><b>' + L.length + ' bills due \u00b7 ' + money(r2(tot)) + '</b><button type="button" data-act="due-less">Show less \u02c4</button></div>' +
+        L.map(function (d, i) { return '<div class="nrow"><span class="ni' + (i === 0 && d.u ? '' : ' q') + '">' + DCARD + '</span><span class="nt"><b>' + esc(d.name) + ' \u00b7 ' + money(d.amt) + '</b><small' + (d.u ? ' class="u"' : '') + '>' + esc(d.line) + '</small></span>' + dueBtns(d) + '</div>'; }).join('') + '</div>';
+    } else {
+      var d = L[0], rest = L.slice(1), rt = rest.reduce(function (t, x) { return t + x.amt; }, 0);
+      el.innerHTML = '<div class="nb"><div class="nh"><span class="ni">' + DCARD + '</span><span class="nt"><b>' + esc(d.name) + ' bill \u00b7 ' + money(d.amt) + '</b><small' + (d.u ? ' class="u"' : '') + '>' + esc(d.line) + '</small></span></div>' +
+        '<div class="nbtns">' + dueBtns(d) + '</div>' +
+        (rest.length ? '<button type="button" class="nmore" data-act="due-all">' + rest.length + (rest.length === 1 ? ' more bill due' : ' more bills due') + ' \u00b7 ' + money(r2(rt)) + '<span>View all \u02c5</span></button>' : '') + '</div>';
+    }
     try { renderBk(); } catch (er) {}
   }
 
@@ -4265,6 +4303,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       }
       S.accts.push(na);
       $('an').value = ''; $('ab').value = ''; $('alim').value = ''; $('agr').value = ''; ui.aBD = ''; $('accterr').textContent = ''; ui.aKind = 'bank'; save(); renderAll();
+      scrollConf('[data-act="acct-toggle"][data-id="' + na.id + '"]');
     } else if (a === 'xfclear') { ui.xq = ''; ui.xAcct = ''; ui.xDF = ''; ui.xDT = ''; ui.xShow = 5; $('xq').value = ''; $('xfdf').value = ''; $('xfdt').value = ''; renderXfer();
     } else if (a === 'xmore') { ui.xShow = (ui.xShow || 5) + 10; renderXfer();
     } else if (a === 'gobudget') { var stb = document.querySelector('[data-tab="settings"]'); if (stb) stb.click(); svSet('budget'); setTimeout(function () { var bp = $('budgetpanel'); if (bp) { try { bp.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (er) { bp.scrollIntoView(); } bp.classList.add('flash'); setTimeout(function () { bp.classList.remove('flash'); }, 1600); } }, 60);
@@ -4281,7 +4320,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       var wasAdv = cc.billDay && pbMode(cc).adv;
       S.xf.push({ id: Date.now() * 1000 + Math.floor(Math.random() * 1000), from: pf.id, to: cc.id, fromName: pf.name, toName: cc.name, amt: pamt, date: today(), note: 'Credit card bill' });
       pf.bal = r2(pf.bal - pamt); cc.bal = r2(cc.bal + pamt); ui.pb = null; save(); renderAll(); showToast(wasAdv ? 'Advance payment logged.' : 'Payment logged.');
-    } else if (a === 'due-all') { renderDueAll(); $('duebox').hidden = false;
+    } else if (a === 'due-all') { ui.dueOpen = true; renderDue();
+    } else if (a === 'due-less') { ui.dueOpen = false; renderDue();
     } else if (a === 'duebox-close' || (a === 'duebox-bd' && ev.target === t)) { $('duebox').hidden = true;
     } else if (a === 'tn-bill') { if (ui.tn) ui.tn.bill = Math.max(0, (ui.tn.bill || 0) - 1); renderDue(); if (!$('duebox').hidden) renderDueAll();
     } else if (a === 'tn-all') { ui.tn = { bill: TB.length, bk: true }; renderDue(); renderBk(); showToast('Autopay added 2 entries'); var tsm = $('tn-msg'); if (tsm) tsm.textContent = 'Test notices added. Go back to Entries to see them.';
@@ -4732,7 +4772,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var due = ntOn('backup') && S.tx.length > 0 && bkFreq() > 0 && (d === null ? age >= 7 : d >= bkFreq()) && Date.now() - later > 3 * 86400000;
     if (ui.tn && ui.tn.bk) { due = true; d = d === null ? 20 : d; }
     var dbs = $('duebanners'); if (dbs && dbs.children.length) due = false;
-    bn.hidden = !due; if (due) $('bkbt').textContent = d === null ? 'You have not backed up yet. Your data lives only on this device.' : 'Last backup was ' + d + ' days ago.';
+    bn.hidden = !due; if (due) $('bkbt').textContent = d === null ? 'No backup yet. Your data lives only on this phone.' : 'Last backup was ' + d + ' days ago.';
   }
   function bkDownload(txt, msgEl) {
     var fname = 'Spendbook-backup-' + new Date().toISOString().slice(0, 10) + '.txt', blob = new Blob([txt], { type: 'text/plain' });
@@ -4921,7 +4961,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var f = r.freq || 'monthly';
     return f === 'daily' ? 'Every day' : f === 'weekly' ? 'Every ' + WDN[r.wd] : f === 'biweekly' ? 'Every other ' + WDN[r.wd] : auSuffix(r.day) + ' of every month';
   }
-  var APP_VERSION = '1.0', PLAY_ID = '', FEEDBACK_EMAIL = 'goeasydigi@gmail.com', PRIVACY_URL = '';
+  var APP_VERSION = '1.0', PLAY_ID = 'com.goeasydigi.spendbook', FEEDBACK_EMAIL = 'goeasydigi@gmail.com', PRIVACY_URL = 'https://goeasydigi-apps.github.io/spendbook-privacy/privacy.html';
   $('mnver').textContent = 'v' + APP_VERSION;
   var MNT = { trips: 'Trips', backup: 'Backup and restore', reports: 'Export reports', data: 'Data tools', pro: 'Spendbook Pro', theme: 'Appearance', notif: 'Notifications', help: 'Help and tips', tour: 'Guided tour', feedback: 'Send feedback', rate: 'Rate the app', about: 'Privacy policy' };
   function mnHide() { $('menu').hidden = true; $('mpage').hidden = true; $('burger').setAttribute('aria-expanded', 'false'); }
