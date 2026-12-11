@@ -135,7 +135,12 @@ button { cursor: pointer; }
 #mp-help { gap: 12px; }
 .hhero h2 { margin-bottom: 4px; }
 .linkbtn { background: none; border: 0; padding: 6px 0; color: var(--warn); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
-.pvlist { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+.pvlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; font-size: 14px; }
+.pvlist div { display: flex; justify-content: space-between; gap: 8px; }
+.pvlist b { font-weight: 600; }
+.pvpts { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.pvpts div { display: flex; gap: 10px; align-items: flex-start; }
+.pvpts span { color: var(--accent); flex: none; margin-top: 1px; }
 .hgrp { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 6px 4px -4px; }
 .hlist { padding: 4px 14px; }
 .hcard { border-top: 1px solid var(--line); }
@@ -1454,12 +1459,17 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       </section>
     </div>
     <div class="mpp" id="mp-about" hidden>
-      <section class="panel"><h2>Privacy policy</h2><div class="muted">Spendbook version <span id="appver"></span></div>
-        <div class="muted">Everything you enter stays on this device. Spendbook has no account, collects no personal data and sends nothing to a server.</div>
-        <div class="muted">Backup files are made by you and kept where you save them.</div>
+      <section class="panel"><div class="fine" style="font-size:12px">Spendbook version <span id="appver"></span></div>
+        <div style="font-size:14px;line-height:1.45">Everything you enter stays on this phone. No account, no ads, no tracking.</div>
+        <div class="pvpts">
+          <div><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>Backups and exports go only where you save them.</div>
+          <div><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg></span>Reminders are made and shown on this phone.</div>
+          <div><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></svg></span>Pro is paid through Google Play. We never see card details.</div>
+          <div><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span>Feedback is sent only by you, from your email app.</div>
+        </div>
         <div class="hgrp" style="margin:14px 0 6px">What is stored on this phone</div>
-        <ul class="pvlist" id="pvlist"></ul>
-        <div class="fine">Also kept: your budget and currency, categories, appearance and notification choices, and the date of your last backup. Nothing is sent anywhere.</div>
+        <div class="pvlist" id="pvlist"></div>
+        <div class="fine">Also kept: budget and currency, categories, appearance and notification choices, Pro status and the date of your last backup. Android's own phone backup may copy this to your Google account if you turn it on.</div>
         <div id="pvclear" style="margin-top:10px"></div>
         <a class="btn ghost" id="privlink" href="#" target="_blank" rel="noopener" hidden>Read the full privacy policy</a>
       </section>
@@ -2252,9 +2262,9 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   (function () {
     var sw = null;
     function paint(dx) {
-      var ad = Math.abs(dx), tx = Math.sign(dx) * Math.min(150, ad * 0.85), ready = ad > 80;
+      var ad = Math.abs(dx), tx = Math.sign(dx) * Math.min(150, ad * 0.85), ready = ad > 100;
       sw.card.style.transition = 'none'; sw.card.style.transform = 'translateX(' + tx + 'px)';
-      sw.wrap.setAttribute('data-dir', dx > 0 ? 'r' : 'l'); sw.wrap.style.setProperty('--sp', Math.min(1, ad / 80).toFixed(2)); sw.wrap.classList.toggle('ready', ready);
+      sw.wrap.setAttribute('data-dir', dx > 0 ? 'r' : 'l'); sw.wrap.style.setProperty('--sp', Math.min(1, ad / 100).toFixed(2)); sw.wrap.classList.toggle('ready', ready);
     }
     function reset(anim) {
       if (!sw) return;
@@ -2279,8 +2289,8 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       var dx = ev.clientX - sw.x, dy = ev.clientY - sw.y, id = sw.id, go = sw.go, s0 = sw.s;
       reset(true);
       if (go && Math.abs(dy) < 40) {
-        if ((s0 === 1 || s0 === 2) && dx > 80) { trSwFired = true; setTimeout(function () { trSwFired = false; }, 400); tripConfirm(id, s0 === 2 ? 'restart' : 'start'); }
-        else if (s0 === 0 && dx < -80) { trSwFired = true; setTimeout(function () { trSwFired = false; }, 400); tripConfirm(id, 'end'); }
+        if ((s0 === 1 || s0 === 2) && dx > 100) { trSwFired = true; setTimeout(function () { trSwFired = false; }, 400); tripConfirm(id, s0 === 2 ? 'restart' : 'start'); }
+        else if (s0 === 0 && dx < -100) { trSwFired = true; setTimeout(function () { trSwFired = false; }, 400); tripConfirm(id, 'end'); }
         else if (Math.abs(dx) > 12) { trSwFired = true; setTimeout(function () { trSwFired = false; }, 400); }
       }
     });
@@ -2544,9 +2554,9 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       card.appendChild(ov); sw.ov = ov; sw.bg = it.style.background; it.style.position = 'relative'; it.style.zIndex = '1'; it.style.background = 'var(--surface)'; it.style.willChange = 'transform';
     }
     function swPaint(dx) {
-      var ad = Math.abs(dx), tx = Math.sign(dx) * Math.min(150, ad * 0.85), ready = ad > 80;
+      var ad = Math.abs(dx), tx = Math.sign(dx) * Math.min(150, ad * 0.85), ready = ad > 100;
       swEls().forEach(function (e) { e.style.transition = 'none'; e.style.transform = 'translateX(' + tx + 'px)'; });
-      if (sw.ov) { sw.ov.setAttribute('data-dir', dx > 0 ? 'r' : 'l'); sw.ov.style.setProperty('--sp', Math.min(1, ad / 80).toFixed(2)); sw.ov.classList.toggle('ready', ready); }
+      if (sw.ov) { sw.ov.setAttribute('data-dir', dx > 0 ? 'r' : 'l'); sw.ov.style.setProperty('--sp', Math.min(1, ad / 100).toFixed(2)); sw.ov.classList.toggle('ready', ready); }
     }
     function swReset(anim) {
       if (!sw) return;
@@ -2572,9 +2582,9 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       if (!sw) return;
       var dx = ev.clientX - sw.x, dy = ev.clientY - sw.y, id = sw.id, go = sw.go, ak = sw.ak;
       swReset(true);
-      if (ak) { if (go && dx > 80 && Math.abs(dy) < 40) { swFired = true; ui.acctDel = id; ui.renameAcct = null; ui.pb = null; renderAccounts(); } return; }
-      if (go && dx > 80 && Math.abs(dy) < 40) { swFired = true; ui.swo = id; ui.open = id; ui.confirmDel = id; ui.dupFor = null; ui.tagFor = null; renderList(); }
-      else if (go && dx < -80 && Math.abs(dy) < 40) { swFired = true; ui.swo = id; ui.open = id; ui.dupFor = id; ui.confirmDel = null; ui.repayFor = null; ui.tagFor = null; renderList(); }
+      if (ak) { if (go && dx > 100 && Math.abs(dy) < 40) { swFired = true; ui.acctDel = id; ui.renameAcct = null; ui.pb = null; renderAccounts(); } return; }
+      if (go && dx > 100 && Math.abs(dy) < 40) { swFired = true; ui.swo = id; ui.open = id; ui.confirmDel = id; ui.dupFor = null; ui.tagFor = null; renderList(); }
+      else if (go && dx < -100 && Math.abs(dy) < 40) { swFired = true; ui.swo = id; ui.open = id; ui.dupFor = id; ui.confirmDel = null; ui.repayFor = null; ui.tagFor = null; renderList(); }
     });
     document.addEventListener('pointercancel', function () { swReset(true); });
     window.addEventListener('click', function (ev) { if (swFired) { swFired = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
@@ -4765,12 +4775,12 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     return (m ? m[1].replace(/\s*Build.*/, '').trim() : /iPhone|iPad/.test(u) ? 'iOS device' : 'Web') + (os ? ', Android ' + os[1] : '') + ', screen ' + screen.width + 'x' + screen.height;
   }
   function priv() {
-    var n = function (a) { return (a || []).length; }, L = [['Entries', n(S.tx)], ['Accounts', n(S.accts)], ['Transfers', n(S.xf)], ['Autopay rules', n(S.auto)], ['Quick add', n(S.quick)], ['Tags', n(S.tags)], ['Saved report presets', n(S.rpresets)]];
-    return L.map(function (x) { return '<li>' + x[0] + ': ' + x[1] + '</li>'; }).join('');
+    var n = function (a) { return (a || []).length; }, L = [['Entries', n(S.tx)], ['Accounts', n(S.accts)], ['Transfers', n(S.xf)], ['Autopay rules', n(S.auto)], ['Quick adds', n(S.quick)], ['Tags', n(S.tags)], ['Trips', n(S.trips)], ['Report presets', n(S.rpresets)]];
+    return L.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('');
   }
   function renderPriv() {
     $('pvlist').innerHTML = priv();
-    $('pvclear').innerHTML = ui.pvConf ? cbar('Delete all entries, accounts, transfers and autopay? Settings stay. This cannot be undone, so make a backup first.', 'pv-clear-yes', 'pv-clear-no') : '<button type="button" class="btn danger" data-act="pv-clear" style="width:100%">Clear app data</button>';
+    $('pvclear').innerHTML = ui.pvConf ? cbar('Delete all entries, accounts, transfers and autopay? Settings stay. This cannot be undone, so make a backup first.', 'pv-clear-yes', 'pv-clear-no') : '<button type="button" class="btn danger" data-act="pv-clear" style="width:100%">Delete all data</button>';
   }
   function sendFeedback() {
     var t = $('fbtext').value.trim(), m = $('fbmsg'); if (!t) { m.textContent = 'Write your feedback first.'; return; }
@@ -5198,14 +5208,14 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   (function () {
     var sx = 0, sy = 0, el = null, dx = 0, swiped = false;
     document.addEventListener('pointerdown', function (ev) { var b = ev.target.closest ? ev.target.closest('#qsheet .qchip[data-act="qadd"]') : null; if (!b) { el = null; return; } el = b; sx = ev.clientX; sy = ev.clientY; dx = 0; swiped = false; b.style.transition = 'none'; });
-    document.addEventListener('pointermove', function (ev) { if (!el) return; dx = ev.clientX - sx; if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(ev.clientY - sy)) { var c = Math.min(1, Math.abs(dx) / 70); el.style.transform = 'translateX(' + Math.max(-90, Math.min(90, dx)) + 'px)'; el.style.background = (dx > 0 ? 'rgba(46,160,90,' : 'rgba(210,70,60,') + (0.15 + 0.3 * c) + ')'; el.style.borderColor = dx > 0 ? '#2ea05a' : '#d2463c'; } });
+    document.addEventListener('pointermove', function (ev) { if (!el) return; dx = ev.clientX - sx; if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(ev.clientY - sy)) { var c = Math.min(1, Math.abs(dx) / 100); el.style.transform = 'translateX(' + Math.max(-120, Math.min(120, dx)) + 'px)'; el.style.background = (dx > 0 ? 'rgba(46,160,90,' : 'rgba(210,70,60,') + (0.15 + 0.3 * c) + ')'; el.style.borderColor = dx > 0 ? '#2ea05a' : '#d2463c'; } });
     function end(ev) {
       if (!el) return; var b = el; el = null; b.style.transition = ''; b.style.transform = ''; b.style.background = ''; b.style.borderColor = '';
       var dy = ev.clientY - sy;
-      if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) {
+      if (Math.abs(dx) > 100 && Math.abs(dx) > 2 * Math.abs(dy)) {
         swiped = true; setTimeout(function () { swiped = false; }, 400);
         var id = +b.getAttribute('data-id');
-        if (dx > 0) { quickAdd(id); } else { ui.delQ = id; renderQuick(); }
+        if (dx > 0) { quickAdd(id); try { if (navigator.vibrate) navigator.vibrate(20); } catch (er) {} } else { ui.delQ = id; renderQuick(); }
       }
     }
     document.addEventListener('pointerup', end); document.addEventListener('pointercancel', function () { if (el) { el.style.transition = ''; el.style.transform = ''; el.style.background = ''; el.style.borderColor = ''; el = null; } });
