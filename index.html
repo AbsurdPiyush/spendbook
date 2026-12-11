@@ -518,6 +518,9 @@ body:has(#menu:not([hidden])) .fab, body:has(#mpage:not([hidden])) .fab { displa
 .dd-opt[aria-selected="true"] { background: var(--accent-soft); font-weight: 600; }
 .dd-opt.sp { color: var(--accent); font-weight: 600; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; margin-top: 4px; }
 .dd-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.dd-hd { font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); padding: 8px 12px 2px; }
+.dd-hd ~ .dd-hd { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 10px; }
+.dd-opt .dx { font-size: 12px; color: var(--muted); font-weight: 400; flex: none; }
 .catrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .catrow select { min-width: 0; }
 .form .dd-btn, .form input[type=text], .form input[type=date] { min-height: 44px; }
@@ -1985,11 +1988,38 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   var DD = {};
   function ddRender(id, options, value, onPick, label) {
     DD[id] = { onPick: onPick };
-    var cur = options.filter(function (o) { return o.v === value; })[0] || options[0];
+    var cur = options.filter(function (o) { return !o.hd && o.v === value; })[0] || options.filter(function (o) { return !o.hd; })[0];
     $(id).innerHTML = '<button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="' + esc(label) + ': ' + esc(cur.t) + '"><span class="dd-val">' + (cur.c ? '<i style="background:' + cur.c + '"></i>' : '') + esc(cur.s || cur.t) + '</span><span class="dd-chev" aria-hidden="true">\u25BE</span></button>' +
       '<div class="dd-menu" role="listbox" aria-label="' + esc(label) + '" hidden>' + options.map(function (o) {
-        return '<button type="button" role="option" class="dd-opt' + (o.sp ? ' sp' : '') + '" data-v="' + esc(o.v) + '" aria-selected="' + (o === cur) + '">' + (o.c ? '<i style="background:' + o.c + '"></i>' : '') + '<span class="t">' + esc(o.t) + '</span>' + (o.pro && !isPro() ? '<span class="protag">Pro</span>' : '') + (o === cur ? '<span class="ck" aria-hidden="true">\u2713</span>' : '') + '</button>';
+        if (o.hd) return '<div class="dd-hd" role="presentation">' + esc(o.hd) + '</div>';
+        return '<button type="button" role="option" class="dd-opt' + (o.sp ? ' sp' : '') + '" data-v="' + esc(o.v) + '" aria-selected="' + (o === cur) + '">' + (o.c ? '<i style="background:' + o.c + '"></i>' : '') + '<span class="t">' + esc(o.t) + '</span>' + (o.pro && !isPro() ? '<span class="protag">Pro</span>' : '') + (o.x ? '<span class="dx">' + esc(o.x) + '</span>' : '') + (o === cur ? '<span class="ck" aria-hidden="true">\u2713</span>' : '') + '</button>';
       }).join('') + '</div>';
+  }
+  /* Smart order for the entry form's dropdowns, from the last 90 days of entries.
+     A (category, account): up to 3 most used under Frequent, then all A to Z with Other last.
+     B (subcategory, Paid to): those used with the chosen category first, most used first, then the others A to Z. */
+  function useStats() {
+    var from = addDays(today(), -90), to = today(), d = { cat: {}, acct: {}, sub: {}, plat: {} };
+    function inc(m, k) { m[k] = (m[k] || 0) + 1; }
+    S.tx.forEach(function (e) {
+      if (e.tourdemo || !e.date || e.date < from || e.date > to) return;
+      var c = e.type + '|' + (e.cat || '');
+      inc(d.cat, c); if (e.acct !== '' && e.acct != null) inc(d.acct, String(e.acct));
+      if (e.sub) inc(d.sub, c + '|' + e.sub);
+      if (e.plat) inc(d.plat, c + '|' + e.plat);
+    });
+    return d;
+  }
+  function azOther(a, b) { var oa = a === 'Other', ob = b === 'Other'; if (oa !== ob) return oa ? 1 : -1; return String(a).localeCompare(String(b), undefined, { sensitivity: 'base' }); }
+  function smartOpts(names, cnt, mk, kind, catName) {
+    var az = names.slice().sort(azOther);
+    var used = names.filter(function (n) { return (cnt(n) || 0) > 0; }).sort(function (a, b) { return cnt(b) - cnt(a) || azOther(a, b); });
+    if (kind === 'A') { if (names.length <= 4) used = []; used = used.slice(0, 3); }
+    if (!used.length) return az.map(function (n) { return mk(n); });
+    var rest = az.filter(function (n) { return used.indexOf(n) < 0; });
+    var out = [{ hd: kind === 'A' ? 'Frequent' : 'Used with ' + catName }].concat(used.map(function (n) { var o = mk(n); if (kind === 'B') o.x = cnt(n) + (cnt(n) === 1 ? ' time' : ' times'); return o; }));
+    if (rest.length) out = out.concat([{ hd: kind === 'A' ? 'All' : 'Others' }], rest.map(function (n) { return mk(n); }));
+    return out;
   }
   function ddClose() {
     document.querySelectorAll('.dd-menu:not([hidden])').forEach(function (m) { m.hidden = true; m.parentNode.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); });
@@ -2038,14 +2068,15 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var names = list.map(function (c) { return c.n; });
     if (names.indexOf(ui.sel) < 0) names.push(ui.sel);
     if (RL) names = RL.cats.slice();
-    ddRender('catdd', names.map(function (c) { return { v: c, t: c, c: catColor(ui.type, c), pro: ui.type === 'expense' && c === pfoN() }; }).concat(RL ? [] : [{ v: '__new', t: '+ New category\u2026', sp: true }]), ui.sel, function (v) {
+    var US = useStats(), mkCat = function (c) { return { v: c, t: c, c: catColor(ui.type, c), pro: ui.type === 'expense' && c === pfoN() }; };
+    ddRender('catdd', (RL ? names.map(mkCat) : smartOpts(names, function (c) { return US.cat[ui.type + '|' + c] || 0; }, mkCat, 'A')).concat(RL ? [] : [{ v: '__new', t: '+ New category\u2026', sp: true }]), ui.sel, function (v) {
       if (v !== '__new' && v !== ui.sel && ui.type === 'expense' && v === pfoN() && !isPro()) { limShow('pfo'); return; }
       if (v === '__new') { ui.adding = 'cat'; } else { ui.sel = v; ui.sub = ''; ui.adding = null; }
-      renderChips(); if (redOn()) renderAcctSelect();
+      renderChips(); renderAcctSelect();
     }, 'Category');
     var ci = cidx(ui.type, ui.sel), subs = ci >= 0 ? list[ci].subs.slice() : [];
     if (ui.sub && subs.indexOf(ui.sub) < 0) subs.push(ui.sub);
-    ddRender('subdd', RL ? RL.subs.map(function (x) { return { v: x, t: x || 'None' }; }) : [{ v: '', t: 'None' }].concat(subs.map(function (x) { return { v: x, t: x }; })).concat([{ v: '__new', t: '+ New subcategory\u2026', sp: true }]), ui.sub, function (v) {
+    ddRender('subdd', RL ? RL.subs.map(function (x) { return { v: x, t: x || 'None' }; }) : [{ v: '', t: 'None' }].concat(smartOpts(subs, function (x) { return US.sub[ui.type + '|' + ui.sel + '|' + x] || 0; }, function (x) { return { v: x, t: x }; }, 'B', ui.sel)).concat([{ v: '__new', t: '+ New subcategory\u2026', sp: true }]), ui.sub, function (v) {
       if (v === '__new') { ui.adding = 'sub'; } else { ui.sub = v; ui.adding = null; }
       renderChips(); if (redOn()) renderAcctSelect();
     }, 'Subcategory');
@@ -2459,14 +2490,16 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     $('acctdd').parentNode.hidden = false; $('platdd').parentNode.classList.toggle('full', false);
     if (!has) ui.acct = '';
     else if (ui.acct !== '' && !acctById(ui.acct)) ui.acct = '';
-    ddRender('acctdd', [{ v: '', t: 'No account' }].concat(S.accts.map(function (a) { return { v: String(a.id), t: a.name + ' (' + mmt(a.bal) + ')' }; }), has ? [] : [{ v: '__add', t: '+ Add an account' }]), ui.acct === '' ? '' : String(ui.acct), function (v) {
+    var US2 = useStats(), anm = {}; S.accts.forEach(function (a) { anm[a.name + '\u0001' + a.id] = a; });
+    var aopts = smartOpts(Object.keys(anm), function (k) { return US2.acct[String(anm[k].id)] || 0; }, function (k) { var a = anm[k]; return { v: String(a.id), t: a.name + ' (' + mmt(a.bal) + ')' }; }, 'A');
+    ddRender('acctdd', [{ v: '', t: 'No account' }].concat(aopts, has ? [] : [{ v: '__add', t: '+ Add an account' }]), ui.acct === '' ? '' : String(ui.acct), function (v) {
       if (v === '__add') { ui.acct = ''; vkClose(); formHide(); var tb = document.querySelector('[data-tab="accounts"]'); if (tb) tb.click(); setTimeout(function () { var el = $('an'); if (el) { try { el.scrollIntoView({ block: 'center' }); } catch (er) {} } }, 60); return; }
       ui.acct = v === '' ? '' : Number(v); renderAcctSelect();
     }, 'Account');
     $('platlbl').textContent = platWord();
     var pl = platList(platKind()).slice(); if (ui.plat && pl.indexOf(ui.plat) < 0) pl.push(ui.plat);
     var RL2 = redLists();
-    ddRender('platdd', RL2 ? RL2.plats.map(function (x) { return { v: x, t: x || 'None' }; }) : [{ v: '', t: 'None' }].concat(pl.map(function (x) { return { v: x, t: x }; })).concat([{ v: '__new', t: '+ New name\u2026', sp: true }]), ui.plat, function (v) {
+    ddRender('platdd', RL2 ? RL2.plats.map(function (x) { return { v: x, t: x || 'None' }; }) : [{ v: '', t: 'None' }].concat(smartOpts(pl, function (x) { return US2.plat[ui.type + '|' + ui.sel + '|' + x] || 0; }, function (x) { return { v: x, t: x }; }, 'B', ui.sel)).concat([{ v: '__new', t: '+ New name\u2026', sp: true }]), ui.plat, function (v) {
       if (v === '__new') { ui.adding = 'plat'; renderChips(); } else { ui.plat = v; ui.adding = null; renderChips(); }
       renderAcctSelect();
     }, platWord());
