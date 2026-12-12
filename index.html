@@ -1905,9 +1905,22 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     S.quick.forEach(function (q) { if (q.type === 'investment' && q.chg) { chgify(q); ch = true; if (q.sub && c.subs.indexOf(q.sub) < 0) c.subs.push(q.sub); } });
     if (ch) { try { save(); } catch (er) {} }
   }
+  /* First open: start in the currency of the user's country. The time zone decides first, because many phones in India are set to English (United States); the language's region is the fallback, then INR. */
+  function regionCur() {
+    try {
+      var CC = { IN: 'INR', US: 'USD', GB: 'GBP', CA: 'CAD', AU: 'AUD', NZ: 'NZD', SG: 'SGD', AE: 'AED', SA: 'SAR', JP: 'JPY', CN: 'CNY', HK: 'HKD', TW: 'TWD', KR: 'KRW', TH: 'THB', MY: 'MYR', ID: 'IDR', PH: 'PHP', LK: 'LKR', NP: 'NPR', BD: 'BDT', PK: 'PKR', ZA: 'ZAR', BR: 'BRL', MX: 'MXN', RU: 'RUB', QA: 'QAR', KW: 'KWD', OM: 'OMR', BH: 'BHD', CH: 'CHF', SE: 'SEK', NO: 'NOK', DK: 'DKK', PL: 'PLN', CZ: 'CZK', HU: 'HUF', TR: 'TRY', IL: 'ILS', EG: 'EGP', NG: 'NGN', KE: 'KES', VN: 'VND', UA: 'UAH', AR: 'ARS', CL: 'CLP', CO: 'COP', EU: 'EUR' };
+      'DE FR IT ES NL BE AT IE PT FI GR LU SK SI EE LV LT MT CY HR'.split(' ').forEach(function (c) { CC[c] = 'EUR'; });
+      var TZ = [[/^Asia\/(Kolkata|Calcutta)$/, 'IN'], [/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana\/.*|Kentucky\/.*)$|^Pacific\/Honolulu$/, 'US'], [/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Montreal)$/, 'CA'], [/^Europe\/London$/, 'GB'], [/^Europe\/(Dublin|Berlin|Paris|Rome|Madrid|Amsterdam|Brussels|Vienna|Lisbon|Helsinki|Athens|Luxembourg|Bratislava|Ljubljana|Tallinn|Riga|Vilnius|Malta|Nicosia|Zagreb)$/, 'EU'], [/^Australia\//, 'AU'], [/^Pacific\/Auckland$/, 'NZ'], [/^Asia\/Singapore$/, 'SG'], [/^Asia\/Dubai$/, 'AE'], [/^Asia\/Riyadh$/, 'SA'], [/^Asia\/Tokyo$/, 'JP'], [/^Asia\/(Shanghai|Chongqing|Urumqi)$/, 'CN'], [/^Asia\/Hong_Kong$/, 'HK'], [/^Asia\/Taipei$/, 'TW'], [/^Asia\/Seoul$/, 'KR'], [/^Asia\/Bangkok$/, 'TH'], [/^Asia\/Kuala_Lumpur$/, 'MY'], [/^Asia\/(Jakarta|Makassar|Jayapura)$/, 'ID'], [/^Asia\/Manila$/, 'PH'], [/^Asia\/Colombo$/, 'LK'], [/^Asia\/(Kathmandu|Katmandu)$/, 'NP'], [/^Asia\/(Dhaka|Dacca)$/, 'BD'], [/^Asia\/Karachi$/, 'PK'], [/^Africa\/Johannesburg$/, 'ZA'], [/^America\/Sao_Paulo$/, 'BR'], [/^America\/Mexico_City$/, 'MX'], [/^Europe\/Moscow$/, 'RU'], [/^Asia\/Qatar$/, 'QA'], [/^Asia\/Kuwait$/, 'KW'], [/^Asia\/Muscat$/, 'OM'], [/^Asia\/Bahrain$/, 'BH'], [/^Europe\/Zurich$/, 'CH'], [/^Europe\/Stockholm$/, 'SE'], [/^Europe\/Oslo$/, 'NO'], [/^Europe\/Copenhagen$/, 'DK'], [/^Europe\/Warsaw$/, 'PL'], [/^Europe\/Prague$/, 'CZ'], [/^Europe\/Budapest$/, 'HU'], [/^Europe\/Istanbul$/, 'TR'], [/^Asia\/(Jerusalem|Tel_Aviv)$/, 'IL'], [/^Africa\/Cairo$/, 'EG'], [/^Africa\/Lagos$/, 'NG'], [/^Africa\/Nairobi$/, 'KE'], [/^Asia\/(Ho_Chi_Minh|Saigon)$/, 'VN'], [/^Europe\/Kiev|Europe\/Kyiv$/, 'UA'], [/^America\/(Argentina\/.*|Buenos_Aires)$/, 'AR'], [/^America\/Santiago$/, 'CL'], [/^America\/Bogota$/, 'CO']];
+      var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      var c = ''; TZ.forEach(function (p) { if (!c && p[0].test(tz)) c = p[1]; });
+      if (!c) { var m = /[-_]([A-Za-z]{2})\b/.exec(navigator.language || ''); if (m) c = m[1].toUpperCase(); }
+      var code = CC[c]; if (!code || code === 'INR') return;
+      var x = curList().filter(function (y) { return y.c === code; })[0]; if (x && x.sym.length <= 4) { S.cur = x.sym; S.curCode = x.c; }
+    } catch (e) {}
+  }
   function load() {
     try {
-      var r = localStorage.getItem(KEY); if (!r) return;
+      var r = localStorage.getItem(KEY); if (!r) { regionCur(); return; }
       var o = JSON.parse(r); if (!o || typeof o !== 'object') return;
       if (Array.isArray(o.exp)) S.tx = o.exp.map(function (e) { e.type = 'expense'; e.sub = ''; e.acct = null; return e; });
       if (Array.isArray(o.tx)) S.tx = o.tx.filter(function (x) { return !x.tourdemo; });
@@ -2803,7 +2816,10 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     for (var li = 0; li < (ui.loadN || 0); li++) { var pk0 = cycPrev(kk); if (pk0 === kk) break; kk = pk0; keys.push(kk); }
     if (!hasF && ui.loadAll) { while (olderThan(kk).length) { var pk2 = cycPrev(kk); if (pk2 === kk) break; kk = pk2; keys.push(kk); } }
     base = kk;
-    var showAll = hasF && (ui.fAll || ui.loadAll);
+    // Search all months ticks itself when a search, filter or account is first chosen (you can untick it), and resets when all are cleared.
+    var anyF = hasF || !!filt;
+    if (anyF && !ui.hadF) ui.fAll = true; if (!anyF) ui.fAll = false; ui.hadF = anyF; $('fall').checked = !!ui.fAll;
+    var showAll = anyF && (ui.fAll || ui.loadAll);
     var items = showAll ? S.tx.filter(function (e) { return !e.hid || e.type === 'investment'; }) : S.tx.filter(function (e) { return (!e.hid || e.type === 'investment') && keys.indexOf(cyc(listD(e))) >= 0; });
     var loadBtn = '';
     if (!showAll) {
@@ -2827,7 +2843,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     } else if (filt) {
       var acn = filt === 'none' ? 'No account' : acctById(Number(filt)).name;
       sm.hidden = false;
-      sm.innerHTML = esc(acn) + ' · Spent <b class="tnum">' + mm(sum(items, 'expense')) + '</b> · Income <b class="tnum inc">' + mm(sum(items, 'income')) + '</b>';
+      sm.innerHTML = esc(acn) + (showAll ? ' · All months' : '') + ' · Spent <b class="tnum">' + mm(sum(items, 'expense')) + '</b> · Income <b class="tnum inc">' + mm(sum(items, 'income')) + '</b>';
     } else { sm.hidden = true; }
     var el = $('list');
     if (!all.length) {
@@ -4051,7 +4067,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     else if (a === 'qdel-yes') { S.quick = S.quick.filter(function (q) { return q.id !== id; }); ui.delQ = null; if (ui.qEditing === id) { ui.qEditing = null; resetForm(); } if (!S.quick.length) ui.quickEdit = false; save(); renderQuick(); }
     else if (a === 'toast-undo') { var u = toastUndo; hideToast(); if (u) u(); }
     else if (a === 'clearfacct') { ui.fAcct = ''; renderList(); }
-    else if (a === 'fclear') { ui.q = ''; ui.fType = ''; ui.fCat = ''; ui.fTag = ''; ui.fTrip = ''; ui.fMin = ''; ui.fMax = ''; ui.fAll = false; $('q').value = ''; $('fmin').value = ''; $('fmax').value = ''; $('fall').checked = true; renderList(); }
+    else if (a === 'fclear') { ui.q = ''; ui.fType = ''; ui.fCat = ''; ui.fTag = ''; ui.fTrip = ''; ui.fMin = ''; ui.fMax = ''; ui.fAll = false; ui.hadF = false; $('q').value = ''; $('fmin').value = ''; $('fmax').value = ''; $('fall').checked = true; renderList(); }
     else if (a === 'togglecat') { var ck = t.dataset.key; ui.openCat[ck] = !ui.openCat[ck]; renderStats(); renderAccounts(); }
     else if (a === 'inl-new') { ui.adding = t.dataset.k; renderChips(); }
     else if (a === 'inl-cancel') { ui.adding = null; renderChips(); }
