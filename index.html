@@ -1820,8 +1820,10 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
   var NEGS = { minus: 1, brackets: 1, red: 1 };
   function negGet() { try { var v = localStorage.getItem('spendbook.neg'); return NEGS[v] ? v : 'minus'; } catch (er) { return 'minus'; } }
   var NEG = negGet();
+  /* Digit grouping follows the currency: lakh and crore for South Asian currencies (12,34,567), thousands for the rest (1,234,567). */
+  function grpLoc() { return /^(INR|NPR|PKR|BDT|LKR)$/.test(S.curCode || 'INR') ? 'en-IN' : 'en-US'; }
   function money(n) {
-    var b = S.cur + (/[A-Za-z]$/.test(S.cur) ? '\u00A0' : '') + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: Number.isInteger(Math.abs(n)) ? 0 : 2, maximumFractionDigits: 2 });
+    var b = S.cur + (/[A-Za-z]$/.test(S.cur) ? '\u00A0' : '') + Math.abs(n).toLocaleString(grpLoc(), { minimumFractionDigits: Number.isInteger(Math.abs(n)) ? 0 : 2, maximumFractionDigits: 2 });
     return n < 0 ? (NEG === 'brackets' ? '(' + b + ')' : NEG === 'red' ? b : '-' + b) : b;
   }
   function moneyS(n) { return n < 0 && NEG === 'red' ? '-' + money(-n) : money(n); }
@@ -3244,7 +3246,7 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
       if (hsv > 0.5) a += '<rect class="bi" x="' + x0 + '" y="' + (base - hsp - hsv - (hsp > 0 ? 2 : 0)) + '" width="' + sw + '" height="' + hsv + '" rx="2"/>';
       if (hov > 0.5) a += '<rect class="bo" x="' + x0 + '" y="' + (base - hsp - hov - 2) + '" width="' + sw + '" height="' + hov + '" rx="2"/>';
       a += xl(i);
-      if (m > 0 && m === mxA) a += '<text class="vl" x="' + Math.min(Math.max(cx, L + 14), W - R - 14) + '" y="' + (base - ph * m / topA - 4) + '" text-anchor="middle">' + Math.round(m).toLocaleString() + '</text>';
+      if (m > 0 && m === mxA) a += '<text class="vl" x="' + Math.min(Math.max(cx, L + 14), W - R - 14) + '" y="' + (base - ph * m / topA - 4) + '" text-anchor="middle">' + Math.round(m).toLocaleString(grpLoc()) + '</text>';
       a += hit(i, ycl(i));
     }
     a += '</svg>';
@@ -3313,12 +3315,12 @@ button.cat { width: 100%; text-align: left; background: transparent; border: 0; 
     var step = N <= 16 ? 1 : N <= 31 ? 5 : 7;
     days.forEach(function (x, i) {
       var cx = L + i * bw + bw / 2, he = ph * x.e / top, dn = x.d.getDate();
-      svg += '<rect class="be" x="' + (cx - sw / 2).toFixed(2) + '" y="' + (T + ph - he).toFixed(2) + '" width="' + sw.toFixed(2) + '" height="' + Math.max(he, x.e > 0 ? 1 : 0).toFixed(2) + '" rx="1.5"><title>' + esc(fmtD(x.k)) + ': ' + Math.round(x.e).toLocaleString() + '</title></rect>';
+      svg += '<rect class="be" x="' + (cx - sw / 2).toFixed(2) + '" y="' + (T + ph - he).toFixed(2) + '" width="' + sw.toFixed(2) + '" height="' + Math.max(he, x.e > 0 ? 1 : 0).toFixed(2) + '" rx="1.5"><title>' + esc(fmtD(x.k)) + ': ' + Math.round(x.e).toLocaleString(grpLoc()) + '</title></rect>';
       var wd = x.d.getDay(), wl = N <= 16 ? x.d.toLocaleDateString(undefined, { weekday: 'short' }) : x.d.toLocaleDateString(undefined, { weekday: 'narrow' });
       svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle" style="font-size:' + (N <= 16 ? 10 : 8) + 'px' + (wd === 0 || wd === 6 ? ';fill:var(--fg)' : '') + '">' + wl + '</text>';
       var showL = N <= 16 || i === 0 || dn % 5 === 0;
       if (showL) svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle"' + (x.k === tdy ? ' style="fill:var(--fg);font-weight:700"' : '') + '>' + dn + '</text>';
-      if (x.e > 0 && x.e === mx) svg += '<text class="vl" x="' + Math.min(Math.max(cx, L + 14), W - R - 14).toFixed(1) + '" y="' + (T + ph - he - 4).toFixed(1) + '" text-anchor="middle">' + Math.round(x.e).toLocaleString() + '</text>';
+      if (x.e > 0 && x.e === mx) svg += '<text class="vl" x="' + Math.min(Math.max(cx, L + 14), W - R - 14).toFixed(1) + '" y="' + (T + ph - he - 4).toFixed(1) + '" text-anchor="middle">' + Math.round(x.e).toLocaleString(grpLoc()) + '</text>';
     });
     svg += '</svg>';
     var te = days.reduce(function (a, x) { return a + x.e; }, 0), elapsedD = days.filter(function (x) { return x.k <= tdy; }).length || N;
